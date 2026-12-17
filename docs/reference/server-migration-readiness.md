@@ -6,10 +6,10 @@ This workspace is designed today so that when you later migrate away from OneDri
 
 | Layer | Today (Zero Extra Cost) | Future Self-Hosted Server + Cloud Backup | Migration Effort |
 | :--- | :--- | :--- | :--- |
-| **Code & AI Workspace Repos** | Local `Projects/` + GitHub (Public Template + Private Hub) | Add a second Git remote (e.g., self-hosted **Gitea / Forgejo** over Tailscale/WireGuard) while keeping GitHub as off-site mirror | **~5 minutes** (`git remote add`) |
+| **Code & AI Workspace Repos** | Local `Projects/` + GitHub (public & private repos) | Add a second Git remote (e.g., self-hosted **Gitea / Forgejo** over Tailscale/WireGuard) while keeping GitHub as off-site mirror | **~5 minutes** (`git remote add`) |
 | **Private Non-Git Data (`data/private/`)** | `OneDrive/Private-App-Data/` (SSD-safe, outside `.git`) | Replace OneDrive with self-hosted **Syncthing / Nextcloud** on home server + encrypted off-site backup (**Restic / Borg** to Backblaze B2 or cloud drive) | **Copy folder, update 1 `.env` path** |
 | **Configurable Portfolio Apps** | Local browser / static or hosted **PWAs** (Windows, Mac, Linux, Phone) | Package as lightweight Docker containers or static sites served by your home server (Caddy/Nginx + HTTPS) + off-site DB/file backup | **Clean containerization — no platform lock-in** |
-| **Mobile Access** | GitHub Mobile + Antigravity Web Remote PWA + installed app PWAs | Same PWAs pointed at your server URL (via Tailscale/Cloudflare Tunnel or public HTTPS domain) | **Zero app rewrite** |
+| **Mobile Access** | GitHub Mobile + remote web/mobile access + installed app PWAs | Same PWAs pointed at your server URL (via Tailscale/Cloudflare Tunnel or public HTTPS domain) | **Zero app rewrite** |
 
 ## Design Habits That Keep Migration Painless
 

@@ -1,10 +1,10 @@
 # Optional Module: Google Colab Cloud GPU Offload (`colab-mcp`)
 
-> **Modular & Removable:** Plug this in while you have a paid **Google AI Pro** or **Google AI Ultra** plan (which secretly bundle monthly NVIDIA cloud GPU compute units + Google AI Studio developer credits). If you ever cancel Google AI Pro later, simply remove the `colab-mcp` entry from your `mcp_config.json` — zero impact on the rest of your workspace.
+> **Modular & Removable:** Plug this in while you have a paid **Google AI Pro** or **Google AI Ultra** plan (which include monthly NVIDIA cloud GPU compute units and Google AI Studio developer credits, subject to Google's current plan terms). If you ever cancel Google AI Pro later, simply remove the `colab-mcp` entry from your `mcp_config.json` — zero impact on the rest of your workspace.
 
 ## Prerequisites
 
-- Paid Google AI Pro (includes ~200 Colab compute units/mo, 90-day rollover, hard cap with $0 overages, + $10/mo Google AI Studio credits) or Google AI Ultra.
+- Paid Google AI Pro or Google AI Ultra plan with Colab cloud GPU compute units (check Google's current plan terms for exact monthly quotas and AI Studio credit limits).
 - **Python + `uv`** installed locally (so `uvx` can launch the MCP server).
 - Official Google repo: `https://github.com/googlecolab/colab-mcp` (Apache 2.0).
 

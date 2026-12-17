@@ -21,13 +21,20 @@ AI coding reliability is driven by **`Agent = Model + Harness`** — pairing **F
 
 ```mermaid
 flowchart TD
-    U["Builder (Windows / macOS / Linux)"] --> M1["Full X-Ray Mode (VS Code / Software Eng Layout)"]
-    U --> M2["Simple Mode (START-HERE.md + guide.html + Knowledge Work Layout)"]
-    M1 --> R["Canonical Plain-Markdown Git Workspace"]
+    U["`Builder
+Win / Mac / Linux`"] --> M1["`Full X-Ray Mode
+VS Code / Eng Layout`"]
+    U --> M2["`Simple Mode
+guide.html / Knowledge`"]
+    M1 --> R["`Plain-Markdown Git Repo
+Zero Lock-In`"]
     M2 --> R
-    R --> G["Feed-Forward Guides (Thin AGENTS.md + Lifespan docs/ + GLOSSARY.md + 9 Auto-Trigger Skills)"]
-    R --> S["Feedback Sensors (TDD, Two-Desk Fresh Review, Proof-Before-Done, Two-Pass Security, 4-Layer Alignment Audit)"]
-    G --> H["Any AI Harness (Antigravity, Claude Code, Codex, Cursor, Copilot, Local Pi)"]
+    R --> G["`Feed-Forward Guides
+AGENTS.md + 9 Skills`"]
+    R --> S["`Feedback Sensors
+Tests, Review, Audits`"]
+    G --> H["`Any AI Harness
+Switch Models Anytime`"]
     S --> H
 ```
 

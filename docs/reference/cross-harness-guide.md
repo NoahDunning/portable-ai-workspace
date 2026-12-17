@@ -7,7 +7,7 @@ This workspace uses open standards so you can switch AI tools or models at any t
 | Harness | What It Reads Automatically | Global Preferences Path | Global Skills Path |
 | :--- | :--- | :--- | :--- |
 | **Google Antigravity** | `AGENTS.md` (and `GEMINI.md`), `.agents/skills/*/SKILL.md` | `~/.gemini/GEMINI.md` | `~/.gemini/config/skills/<name>/SKILL.md` |
-| **Claude Code** | `CLAUDE.md` (1-line `@AGENTS.md` pointer -> reads `AGENTS.md` seamlessly on old & new versions), `.agents/skills/` | `~/.claude/CLAUDE.md` | `~/.claude/skills/<name>/SKILL.md` |
+| **Claude Code** | `CLAUDE.md` (1-line `@AGENTS.md` pointer -> reads `AGENTS.md` & `.agents/skills/` seamlessly on old & new versions; native project dir is `.claude/skills/`) | `~/.claude/CLAUDE.md` | `~/.claude/skills/<name>/SKILL.md` |
 | **OpenAI Codex / ChatGPT Desktop** | `AGENTS.md`, `.agents/skills/*/SKILL.md` | `~/.codex/AGENTS.md` | `~/.agents/skills/<name>/SKILL.md` |
 | **Cursor** | `AGENTS.md`, `.agents/skills/*/SKILL.md` | Cursor User Rules | `~/.agents/skills/<name>/SKILL.md` |
 | **GitHub Copilot** | `AGENTS.md`, `.agents/skills/*/SKILL.md` | VS Code User Instructions | Workspace `.agents/skills/` |
