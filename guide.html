@@ -267,7 +267,7 @@
     <header>
       <div>
         <h1>Portable AI Workspace</h1>
-        <p class="subtitle">Offline Interactive Guide &middot; Works on Windows, macOS &amp; Linux &middot; Zero Installs</p>
+        <p class="subtitle">Makes It Easier to Build Projects With AI &middot; Switch AI Tools Anytime &middot; Offline &amp; Zero Installs</p>
       </div>
       <div class="mode-switch" role="group" aria-label="Interface Mode">
         <button id="btn-simple" class="mode-btn active" type="button">Simple Mode</button>
@@ -278,8 +278,7 @@
     <!-- SIMPLE MODE -->
     <main id="view-simple">
       <div class="banner">
-        <strong>Simple Mode (Non-Tech Friendly):</strong> You never need to memorize commands or edit hidden files.
-        Open this folder in a local AI coding app (like <strong>Google Antigravity</strong>, Claude Desktop Code tab, ChatGPT Desktop, or Cursor) and click any prompt below to copy &amp; paste it.
+        <strong>Simple Mode (Everyday Plain English):</strong> This folder is a <strong>workbench for building projects with AI</strong> (apps, websites, research, or plans — strongest for software). Everything is plain text, so you can switch between <strong>Google Antigravity</strong>, Claude Desktop, ChatGPT Desktop, or Cursor anytime without starting over.
         <br /><br />
         <strong>Tip for Google Antigravity users:</strong> Want a cleaner screen without code diffs? Go to <code>Settings &gt; General</code> and pick the <strong>Knowledge Work</strong> layout.
       </div>
@@ -306,10 +305,10 @@
 
         <div class="card">
           <div>
-            <h3>Start a New Project or Feature</h3>
-            <p>Stops the AI from guessing wrong by having it ask you smart clarifying questions (with recommended answers) first.</p>
+            <h3>Start &amp; Plan a New Project</h3>
+            <p>Stops the AI from guessing wrong: asks clear questions one at a time, writes a plan, and repeats until you are 100% happy before changing files.</p>
           </div>
-          <div class="prompt-box" id="p-plan">I want to build [describe your idea in 1-2 sentences]. Interview me one question at a time with recommended answers before creating any files.</div>
+          <div class="prompt-box" id="p-plan">I want to build [describe your idea in 1-2 sentences]. Interview me one question at a time with recommended answers, draft a plan, and keep refining it until I confirm I'm satisfied.</div>
           <button class="copy-btn" type="button" data-copy="p-plan">Copy Prompt</button>
         </div>
 
@@ -338,6 +337,15 @@
           </div>
           <div class="prompt-box" id="p-research">Research [topic or paste links/playlist]. Propose a short research plan first, cross-check claims against official docs and independent sources, and give me corroborated findings plus an Audit Queue.</div>
           <button class="copy-btn" type="button" data-copy="p-research">Copy Prompt</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Check If Everything Is Aligned</h3>
+            <p>Runs a read-only check across the whole folder to catch stale docs, broken links, wrong counts, or files drifting outside your project's goal.</p>
+          </div>
+          <div class="prompt-box" id="p-align">Run a read-only project alignment audit across this repo. Show me any scope drift, stale docs, broken links, or naming mismatches before editing anything.</div>
+          <button class="copy-btn" type="button" data-copy="p-align">Copy Prompt</button>
         </div>
 
         <div class="card">
@@ -388,7 +396,7 @@
         <div class="inspector" id="file-inspector"></div>
       </div>
 
-      <h2 class="section-title">8 Auto-Triggering Skills (<code>.agents/skills/</code>)</h2>
+      <h2 class="section-title">9 Auto-Triggering Skills (<code>.agents/skills/</code>)</h2>
       <table>
         <thead>
           <tr>
@@ -401,12 +409,17 @@
           <tr>
             <td><code>evidence-based-research</code></td>
             <td>"research this topic/playlist", "fact-check", "is this video congruent with our research?"</td>
-            <td>4-way cross-verified research (independent-source counting, Audit Queue, Parking Lot) + single-source Congruence Audits.</td>
+            <td>4-way cross-verified research (independent-source counting, Audit Queue, Parking Lot, publish-ready <code>ATTRIBUTION.md</code>) + Congruence Audits.</td>
           </tr>
           <tr>
-            <td><code>design-interview</code></td>
-            <td>"help me plan this", "ask me questions first", ambiguous features</td>
-            <td>One-question-at-a-time decision-tree spec interview (defers to native <code>/grill-me</code> on Antigravity).</td>
+            <td><code>interview-and-plan</code></td>
+            <td>"help me plan this", "ask me questions first", "grill me", "make a plan", ambiguous features</td>
+            <td>One-question-at-a-time decision-tree interview + concrete plan loop repeating until you are 100% satisfied (works identically across all harnesses).</td>
+          </tr>
+          <tr>
+            <td><code>project-alignment-audit</code></td>
+            <td>"check if everything is aligned", "audit for drift", before major releases/refactors</td>
+            <td>Read-only 4-layer audit (Scope, Docs vs. Reality &amp; links, <code>GLOSSARY.md</code> naming, Repo Hygiene) with approval gate before any fix.</td>
           </tr>
           <tr>
             <td><code>workspace-architect</code></td>
@@ -565,7 +578,7 @@
         },
         {
           path: ".agents/skills/",
-          badge: "8 Auto-Triggering Skills",
+          badge: "9 Auto-Triggering Skills",
           summary: "Open-standard progressive-disclosure playbooks (SKILL.md).",
           why: "Only the short YAML name and description load at startup; full playbooks load strictly when triggered by natural speech or task context — preventing Context Rot.",
           rule: "Always inspect third-party SKILL.md files and repo owners before adding new skills."
