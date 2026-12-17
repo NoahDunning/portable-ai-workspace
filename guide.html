@@ -333,6 +333,15 @@
 
         <div class="card">
           <div>
+            <h3>Research &amp; Fact-Check a Topic</h3>
+            <p>Analyzes playlists, videos, articles, or papers thoroughly, counts independent sources (no echo chambers), and separates proven facts from an Audit Queue.</p>
+          </div>
+          <div class="prompt-box" id="p-research">Research [topic or paste links/playlist]. Propose a short research plan first, cross-check claims against official docs and independent sources, and give me corroborated findings plus an Audit Queue.</div>
+          <button class="copy-btn" type="button" data-copy="p-research">Copy Prompt</button>
+        </div>
+
+        <div class="card">
+          <div>
             <h3>Translate Tech Jargon</h3>
             <p>Did the AI just say something confusing? Paste this anytime to get an instant plain-English explanation.</p>
           </div>
@@ -379,7 +388,7 @@
         <div class="inspector" id="file-inspector"></div>
       </div>
 
-      <h2 class="section-title">7 Auto-Triggering Skills (<code>.agents/skills/</code>)</h2>
+      <h2 class="section-title">8 Auto-Triggering Skills (<code>.agents/skills/</code>)</h2>
       <table>
         <thead>
           <tr>
@@ -389,6 +398,11 @@
           </tr>
         </thead>
         <tbody>
+          <tr>
+            <td><code>evidence-based-research</code></td>
+            <td>"research this topic/playlist", "fact-check", "is this video congruent with our research?"</td>
+            <td>4-way cross-verified research (independent-source counting, Audit Queue, Parking Lot) + single-source Congruence Audits.</td>
+          </tr>
           <tr>
             <td><code>design-interview</code></td>
             <td>"help me plan this", "ask me questions first", ambiguous features</td>
@@ -551,7 +565,7 @@
         },
         {
           path: ".agents/skills/",
-          badge: "7 Auto-Triggering Skills",
+          badge: "8 Auto-Triggering Skills",
           summary: "Open-standard progressive-disclosure playbooks (SKILL.md).",
           why: "Only the short YAML name and description load at startup; full playbooks load strictly when triggered by natural speech or task context — preventing Context Rot.",
           rule: "Always inspect third-party SKILL.md files and repo owners before adding new skills."

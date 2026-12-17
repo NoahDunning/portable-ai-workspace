@@ -29,6 +29,7 @@ Open a brand-new chat inside this folder and type:
 The AI will automatically walk you through a short plain-English Q&A (asking whether you're starting fresh or want it to **safely clean up an existing messy folder without deleting anything**, and whether you want **Simple plain-English explanations** or the **Full Technical Picture**).
 
 After that, just tell the AI what you want to do in normal English — no commands to memorize!
+- *"Research [this topic/playlist] and fact-check the claims."* -> Cross-verified report + Audit Queue (never fooled by one creator repeating themselves).
 - *"What's going on here again?"* -> Instant 4-part status catch-up (**Level Set**).
 - *"Wait what? Explain that in plain English."* -> Instant zero-jargon translation.
 - *"Check my work before I share it."* -> Automatic quality & privacy check.
@@ -43,7 +44,7 @@ Nothing is hidden from you. Here is every real moving part inside this repositor
 | :--- | :--- |
 | `AGENTS.md` | Canonical thin router (<=120 lines) auto-injected at session start by Antigravity, Codex, Cursor, Copilot, and local harnesses. |
 | `CLAUDE.md` | 1-line `@AGENTS.md` pointer giving old and new Claude Code versions identical instructions with zero duplication and zero Windows symlinks. |
-| `.agents/skills/*/SKILL.md` | 7 zero-dependency, auto-triggering open-standard skills (`design-interview`, `workspace-architect`, `tdd-and-minimal-code`, `deslop-and-review`, `verify-work`, `security-audit`, `onboard-workspace`). |
+| `.agents/skills/*/SKILL.md` | 8 zero-dependency, auto-triggering open-standard skills (`evidence-based-research`, `design-interview`, `workspace-architect`, `tdd-and-minimal-code`, `deslop-and-review`, `verify-work`, `security-audit`, `onboard-workspace`). |
 | `docs/active/` | Living in-flight plans (prompted to archive automatically when finished). |
 | `docs/decisions/` | Short Architecture Decision Records (`YYYY-MM-DD-topic.md`) explaining *what + why*. |
 | `docs/reference/` | Evergreen architecture docs, `GLOSSARY.md` (canonical terms + banned synonyms), cross-harness guide, resume guide, and future server roadmap. |

@@ -22,7 +22,7 @@ flowchart TD
     U --> M2["Optional Simple Wrapper (START-HERE.md + guide.html + Knowledge Work Layout)"]
     M1 --> R["Canonical Plain-Markdown Git Workspace"]
     M2 --> R
-    R --> G["Feed-Forward Guides (Thin AGENTS.md + Lifespan docs/ + GLOSSARY.md + 7 Auto-Trigger Skills)"]
+    R --> G["Feed-Forward Guides (Thin AGENTS.md + Lifespan docs/ + GLOSSARY.md + 8 Auto-Trigger Skills)"]
     R --> S["Feedback Sensors (TDD, Two-Desk Fresh Review, Proof-Before-Done, Two-Pass Security Audit)"]
     G --> H["Any AI Harness (Antigravity, Claude Code, Codex, Cursor, Copilot, Local Pi)"]
     S --> H
@@ -54,14 +54,15 @@ flowchart TD
 
 - `START-HERE.md` & `guide.html` — Dual-mode entry point (offline visual dashboard with live **Simple Mode <-> Full X-Ray Mode** switch and copy-paste starter prompts).
 - `AGENTS.md` & `CLAUDE.md` — Thin canonical router + 1-line cross-harness pointer.
-- `.agents/skills/` — **7 zero-dependency auto-triggering skills** with natural-speech triggers:
-  1. `design-interview` — Portable spec & decision-tree interviewer (defers cleanly to native `/grill-me` on Antigravity).
-  2. `workspace-architect` — Lifespan doc hygiene, **Level Set** (*"what's going on here again?"*), **Safe Migration Mode** (`legacy/` quarantine for existing messy setups), **Post-Workflow Retro & Skillify**, **Walk Test**, **Markdown Mutation Test**, and **6-Month Anti-Hobbling A/B Audit**.
-  3. `tdd-and-minimal-code` — Test-first vertical slices, YAGNI minimalism, and root-cause debugging.
-  4. `deslop-and-review` — **Two-Desk Fresh Review** (Spec Reviewer + Standards & Smells Reviewer).
-  5. `verify-work` — Proof-before-done checks, per-app verification generator, **Merge Danger** card, and automatic finished-plan archive prompt.
-  6. `security-audit` — Two-pass adversarial security review + third-party `SKILL.md` supply-chain audit.
-  7. `onboard-workspace` — Guided plain-English setup checking Local Agent Harness vs. Web Chat (with honest upsides/downsides), Safe Migration for messy folders, and Simple vs. Full depth preference.
+- `.agents/skills/` — **8 zero-dependency auto-triggering skills** with natural-speech triggers:
+  1. `evidence-based-research` — Cross-verified, anti-echo-chamber multi-source research (4-bucket report + Audit Queue) and single-source Congruence Audits (*"does this video/article hold up?"*).
+  2. `design-interview` — Portable spec & decision-tree interviewer (defers cleanly to native `/grill-me` on Antigravity).
+  3. `workspace-architect` — Lifespan doc hygiene, **Level Set** (*"what's going on here again?"*), **Safe Migration Mode** (`legacy/` quarantine for existing messy setups), **Post-Workflow Retro & Skillify**, **Walk Test**, **Markdown Mutation Test**, and **6-Month Anti-Hobbling A/B Audit**.
+  4. `tdd-and-minimal-code` — Test-first vertical slices, YAGNI minimalism, and root-cause debugging.
+  5. `deslop-and-review` — **Two-Desk Fresh Review** (Spec Reviewer + Standards & Smells Reviewer).
+  6. `verify-work` — Proof-before-done checks, per-app verification generator, **Merge Danger** card, and automatic finished-plan archive prompt.
+  7. `security-audit` — Two-pass adversarial security review + third-party `SKILL.md` supply-chain audit.
+  8. `onboard-workspace` — Guided plain-English setup checking Local Agent Harness vs. Web Chat (with honest upsides/downsides), Safe Migration for messy folders, and Simple vs. Full depth preference.
 - `docs/` — Lifespan-sorted documentation (`active/`, `decisions/`, `reference/` including `GLOSSARY.md`, and `archive/` stamped `ARCHIVED — DO NOT FOLLOW`).
 - `data/sample/` vs. `data/private/` — Built-in separation keeping public demo data on GitHub while `.gitignore` blocks real personal numbers.
 - `optional-modules/` — Dormant plug-in guides (Frontend UI anti-slop, Visual Architecture/Excalidraw, Research MCPs, Google Colab GPU) kept strictly out of the zero-dependency core.
