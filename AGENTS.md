@@ -33,6 +33,7 @@ A cross-OS (Windows, macOS, Linux), model-agnostic AI software workspace starter
 | Task / Intent | Read First | Skip |
 | :--- | :--- | :--- |
 | First-time setup or cleaning an existing messy workspace | `.agents/skills/onboard-workspace/SKILL.md` | `docs/archive/`, `optional-modules/` |
+| Deep research, analyzing playlists/videos/papers, or auditing a new source against prior findings | `.agents/skills/evidence-based-research/SKILL.md` | `docs/archive/` |
 | Planning a new project or ambiguous feature | `.agents/skills/design-interview/SKILL.md` (defer to native `/grill-me` on Antigravity) | `docs/archive/` |
 | Implementing features or fixing bugs | `.agents/skills/tdd-and-minimal-code/SKILL.md` + `docs/reference/GLOSSARY.md` | `docs/archive/`, `optional-modules/` |
 | Reviewing finished code or cleaning AI slop | `.agents/skills/deslop-and-review/SKILL.md` (run in fresh pass) | Implementer scratch history |
