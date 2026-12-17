@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portable AI Workspace — Interactive Guide (Simple &amp; Full X-Ray)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162033;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-alt: #f1f5f9;
+        --border: #cbd5e1;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0284c7;
+        --accent-soft: rgba(2, 132, 199, 0.1);
+        --ok: #059669;
+        --warn: #d97706;
+        --danger: #dc2626;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .mode-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      font-size: 0.94rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card h2, .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .prompt-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-btn {
+      align-self: flex-start;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .copy-btn.copied {
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .section-title {
+      font-size: 1.2rem;
+      margin: 28px 0 12px;
+      letter-spacing: -0.01em;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      margin-right: 6px;
+    }
+    .pill.ok { border-color: var(--ok); color: var(--ok); }
+    .pill.warn { border-color: var(--warn); color: var(--warn); }
+    .pill.danger { border-color: var(--danger); color: var(--danger); }
+
+    /* X-Ray Explorer */
+    .explorer {
+      display: grid;
+      grid-template-columns: minmax(250px, 320px) 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 760px) {
+      .explorer { grid-template-columns: 1fr; }
+    }
+    .tree {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tree-item {
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .tree-item:hover { background: var(--surface-alt); }
+    .tree-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .inspector {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .inspector code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+    .hidden { display: none !important; }
+    footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Portable AI Workspace</h1>
+        <p class="subtitle">Offline Interactive Guide &middot; Works on Windows, macOS &amp; Linux &middot; Zero Installs</p>
+      </div>
+      <div class="mode-switch" role="group" aria-label="Interface Mode">
+        <button id="btn-simple" class="mode-btn active" type="button">Simple Mode</button>
+        <button id="btn-xray" class="mode-btn" type="button">Full X-Ray Mode</button>
+      </div>
+    </header>
+
+    <!-- SIMPLE MODE -->
+    <main id="view-simple">
+      <div class="banner">
+        <strong>Simple Mode (Non-Tech Friendly):</strong> You never need to memorize commands or edit hidden files.
+        Open this folder in a local AI coding app (like <strong>Google Antigravity</strong>, Claude Desktop Code tab, ChatGPT Desktop, or Cursor) and click any prompt below to copy &amp; paste it.
+        <br /><br />
+        <strong>Tip for Google Antigravity users:</strong> Want a cleaner screen without code diffs? Go to <code>Settings &gt; General</code> and pick the <strong>Knowledge Work</strong> layout.
+      </div>
+
+      <h2 class="section-title">1-Click Starter Prompts</h2>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <h3>First-Time Setup</h3>
+            <p>Checks which AI app you are using, asks how simple or technical you want explanations, and gets you ready in 2 minutes.</p>
+          </div>
+          <div class="prompt-box" id="p-onboard">Help me set this workspace up. Ask me one question at a time in plain English.</div>
+          <button class="copy-btn" type="button" data-copy="p-onboard">Copy Prompt</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Clean Up an Existing Messy Folder</h3>
+            <p>Never deletes your old files! Audits your setup, shows a plan first, and safely moves old files into a backup <code>legacy/</code> folder.</p>
+          </div>
+          <div class="prompt-box" id="p-migrate">I already have an existing messy folder/AI setup. Audit it first without changing anything, show me a cleanup plan, and use safe non-destructive migration.</div>
+          <button class="copy-btn" type="button" data-copy="p-migrate">Copy Prompt</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Start a New Project or Feature</h3>
+            <p>Stops the AI from guessing wrong by having it ask you smart clarifying questions (with recommended answers) first.</p>
+          </div>
+          <div class="prompt-box" id="p-plan">I want to build [describe your idea in 1-2 sentences]. Interview me one question at a time with recommended answers before creating any files.</div>
+          <button class="copy-btn" type="button" data-copy="p-plan">Copy Prompt</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Catch Me Up ("Level Set")</h3>
+            <p>Forgot where you left off after a few days? Get a crisp 4-part status card without scrolling through old chats.</p>
+          </div>
+          <div class="prompt-box" id="p-levelset">What's going on here again? Give me a Level Set summary and the single best next step.</div>
+          <button class="copy-btn" type="button" data-copy="p-levelset">Copy Prompt</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Check My Work &amp; Privacy</h3>
+            <p>Verifies everything actually works and double-checks that no private info or passwords accidentally snuck in before sharing.</p>
+          </div>
+          <div class="prompt-box" id="p-verify">Verify that everything works, check for any private data or security issues, and tell me if this is safe to share.</div>
+          <button class="copy-btn" type="button" data-copy="p-verify">Copy Prompt</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Translate Tech Jargon</h3>
+            <p>Did the AI just say something confusing? Paste this anytime to get an instant plain-English explanation.</p>
+          </div>
+          <div class="prompt-box" id="p-plain">Wait what? Explain what you just said in plain English with zero jargon.</div>
+          <button class="copy-btn" type="button" data-copy="p-plain">Copy Prompt</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">Three Golden Safety Rules</h2>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="pill ok">Local App &gt; Web Chat</span>
+            <h3>Use a Folder-Reading AI App When Possible</h3>
+            <p>Apps like Google Antigravity, Claude Desktop (Code), or Codex read your rules and skills automatically. Regular browser chats work too, but require manual copy-pasting.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <span class="pill danger">Privacy First</span>
+            <h3>Keep Real Numbers Out of Public Folders</h3>
+            <p>Fake demo data belongs in <code>data/sample/</code>. Real personal numbers belong in <code>data/private/</code> (automatically hidden from GitHub).</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <span class="pill warn">No Blind Changes</span>
+            <h3>Always Review the Plan First</h3>
+            <p>This workspace instructs the AI to ask before changing core rules or moving existing files. You are always the decision-maker.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FULL X-RAY MODE -->
+    <main id="view-xray" class="hidden">
+      <div class="banner">
+        <strong>Full X-Ray Mode (Complete Technical Picture):</strong> Every file, hidden dot-folder, skill trigger, and cross-OS safeguard is visible below. Click any item in the folder tree to inspect its exact role and research rationale.
+      </div>
+
+      <h2 class="section-title">Interactive Architecture Explorer</h2>
+      <div class="explorer">
+        <div class="tree" id="file-tree" role="tablist" aria-label="Workspace Files"></div>
+        <div class="inspector" id="file-inspector"></div>
+      </div>
+
+      <h2 class="section-title">7 Auto-Triggering Skills (<code>.agents/skills/</code>)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Skill Folder</th>
+            <th>Natural-Speech Auto-Triggers</th>
+            <th>Core Job</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>design-interview</code></td>
+            <td>"help me plan this", "ask me questions first", ambiguous features</td>
+            <td>One-question-at-a-time decision-tree spec interview (defers to native <code>/grill-me</code> on Antigravity).</td>
+          </tr>
+          <tr>
+            <td><code>workspace-architect</code></td>
+            <td>"what's going on here again?", "clean up my messy folder", "retro", "audit my skills"</td>
+            <td>Level Set, Safe Migration (<code>legacy/</code> quarantine), Post-Workflow Retro/Skillify, Walk &amp; Mutation Tests, 6-Month Anti-Hobbling A/B Audit.</td>
+          </tr>
+          <tr>
+            <td><code>tdd-and-minimal-code</code></td>
+            <td>"build this feature", "implement this", "fix this bug"</td>
+            <td>YAGNI minimalism ladder, red-green-refactor vertical-slice TDD, root-cause debugging.</td>
+          </tr>
+          <tr>
+            <td><code>deslop-and-review</code></td>
+            <td>"review my code", "clean up slop", before commit/PR</td>
+            <td>Two-Desk Fresh Review: Desk 1 Spec Reviewer + Desk 2 Standards &amp; Code Smells Reviewer.</td>
+          </tr>
+          <tr>
+            <td><code>verify-work</code></td>
+            <td>"prove it works", "is this safe to merge?", before claiming done</td>
+            <td>Proof-before-done checks, per-app <code>verification.md</code>, Merge Danger card, automatic finished-plan archive prompt.</td>
+          </tr>
+          <tr>
+            <td><code>security-audit</code></td>
+            <td>auth/secrets/paths, publishing to GitHub, "check this skill before installing"</td>
+            <td>Two-pass adversarial vulnerability/privacy audit + mandatory third-party <code>SKILL.md</code> supply-chain check.</td>
+          </tr>
+          <tr>
+            <td><code>onboard-workspace</code></td>
+            <td>"help me set this up", "I'm new here", first run</td>
+            <td>Step 1 Coding Harness vs. Web Chat check, Safe Migration routing, Simple vs. Full preference saved locally.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 class="section-title">Cross-Harness &amp; Cross-OS Quick Reference</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Harness</th>
+            <th>Repo Entrypoint</th>
+            <th>Global Rules Path</th>
+            <th>Cross-OS Safeguards Active</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Google Antigravity</td>
+            <td><code>AGENTS.md</code> + <code>.agents/skills/</code></td>
+            <td><code>~/.gemini/GEMINI.md</code></td>
+            <td>Forced <code>LF</code> via <code>.gitattributes</code></td>
+          </tr>
+          <tr>
+            <td>Claude Code (Old &amp; New)</td>
+            <td><code>CLAUDE.md</code> (<code>@AGENTS.md</code>) + <code>.agents/skills/</code></td>
+            <td><code>~/.claude/CLAUDE.md</code></td>
+            <td>Zero Windows symlinks (<code>core.symlinks=false</code> safe)</td>
+          </tr>
+          <tr>
+            <td>OpenAI Codex / ChatGPT</td>
+            <td><code>AGENTS.md</code> + <code>.agents/skills/</code></td>
+            <td><code>~/.codex/AGENTS.md</code></td>
+            <td>Zero mandatory Node/Python/Bash in core</td>
+          </tr>
+          <tr>
+            <td>Cursor / Copilot / Local Pi</td>
+            <td><code>AGENTS.md</code> + <code>.agents/skills/</code></td>
+            <td>Harness user rules</td>
+            <td>Keep live <code>.git</code> repos outside OneDrive/Dropbox!</td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+
+    <footer>
+      <span>Portable AI Workspace &middot; Clean-room original architecture</span>
+      <span>PolyForm Noncommercial 1.0.0 + Recruiter Evaluation Permission &middot; See LICENSE &amp; ATTRIBUTION.md</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "portable-ai-workspace-guide-mode";
+      var btnSimple = document.getElementById("btn-simple");
+      var btnXray = document.getElementById("btn-xray");
+      var viewSimple = document.getElementById("view-simple");
+      var viewXray = document.getElementById("view-xray");
+
+      function setMode(mode) {
+        var isXray = mode === "xray";
+        btnSimple.classList.toggle("active", !isXray);
+        btnXray.classList.toggle("active", isXray);
+        viewSimple.classList.toggle("hidden", isXray);
+        viewXray.classList.toggle("hidden", !isXray);
+        try { localStorage.setItem(STORAGE_KEY, mode); } catch (e) {}
+      }
+
+      btnSimple.addEventListener("click", function () { setMode("simple"); });
+      btnXray.addEventListener("click", function () { setMode("xray"); });
+
+      try {
+        var saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === "xray" || saved === "simple") setMode(saved);
+      } catch (e) {}
+
+      // Copy prompt buttons with safe file:/// fallback
+      var copyButtons = document.querySelectorAll("[data-copy]");
+      copyButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = document.getElementById(btn.getAttribute("data-copy"));
+          if (!target) return;
+          var text = target.textContent;
+          function markCopied() {
+            btn.textContent = "Copied!";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = "Copy Prompt";
+              btn.classList.remove("copied");
+            }, 1600);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+              fallbackCopy(text, markCopied);
+            });
+          } else {
+            fallbackCopy(text, markCopied);
+          }
+        });
+      });
+
+      function fallbackCopy(text, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); cb(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // Interactive X-Ray File Tree
+      var nodes = [
+        {
+          path: "AGENTS.md",
+          badge: "Core Router (<=120 lines)",
+          summary: "Always-on canonical map auto-loaded by Antigravity, Codex, Cursor, Copilot, and local harnesses.",
+          why: "ETH Zurich (arXiv:2602.11988) proved bloated context files hurt coding accuracy and add 20%+ token cost. Keeping AGENTS.md thin and hyper-specific (commands, guardrails, routing table) maximizes obedience and survives long-chat truncation.",
+          rule: "Standing Rule #1: AI must ask before editing this file."
+        },
+        {
+          path: "CLAUDE.md",
+          badge: "1-Line Compatibility Pointer",
+          summary: "Contains strictly '@AGENTS.md'.",
+          why: "Claude Code v2.1.277+ only falls back to AGENTS.md if no CLAUDE.md exists, while older versions require CLAUDE.md. A 1-line @AGENTS.md pointer covers every version without duplicating rules or using Windows-breaking symlinks.",
+          rule: "Never duplicate rules here — edit AGENTS.md only."
+        },
+        {
+          path: ".agents/skills/",
+          badge: "7 Auto-Triggering Skills",
+          summary: "Open-standard progressive-disclosure playbooks (SKILL.md).",
+          why: "Only the short YAML name and description load at startup; full playbooks load strictly when triggered by natural speech or task context — preventing Context Rot.",
+          rule: "Always inspect third-party SKILL.md files and repo owners before adding new skills."
+        },
+        {
+          path: "docs/active/",
+          badge: "Lifespan: In Flight",
+          summary: "Living implementation plans currently being worked on.",
+          why: "Splitting docs by lifespan (instead of topic) stops AI from accidentally following finished plans.",
+          rule: "verify-work automatically offers to archive completed plans into docs/archive/."
+        },
+        {
+          path: "docs/decisions/",
+          badge: "Lifespan: Permanent Why",
+          summary: "Short Architecture Decision Records (ADRs) recording what we chose and WHY.",
+          why: "Code shows what you built, never why you rejected alternatives. Prevents future AI sessions from undoing deliberate architectural choices.",
+          rule: "Copy 0000-adr-template.md (~90 seconds per major decision)."
+        },
+        {
+          path: "docs/reference/",
+          badge: "Lifespan: Evergreen",
+          summary: "GLOSSARY.md (canonical terms + banned synonyms), architecture.md, cross-harness-guide.md, resume-portfolio-guide.md, and server-migration-readiness.md.",
+          why: "Looked up on demand instead of re-deriving architecture or inventing inconsistent domain terms.",
+          rule: "Add project-specific terms to GLOSSARY.md whenever spawning a new app."
+        },
+        {
+          path: "docs/archive/",
+          badge: "ARCHIVED — DO NOT FOLLOW",
+          summary: "Historical storage box for completed or superseded plans.",
+          why: "Explicitly stamped and placed in AGENTS.md's Skip column so AI tools never steer toward outdated finished specs.",
+          rule: "Stamp moved files with 'ARCHIVED — DO NOT FOLLOW' at line 1."
+        },
+        {
+          path: "data/sample/ & data/private/",
+          badge: "Public vs. Private Split",
+          summary: "Fake sanitized demo datasets (tracked in Git) vs. real personal data (strictly gitignored).",
+          why: "Lets recruiters and friends run your portfolio apps immediately with realistic sample data while guaranteeing real financial/personal numbers never touch GitHub.",
+          rule: "Back up real data/private/ files outside Git (e.g., OneDrive or future encrypted server)."
+        },
+        {
+          path: ".gitattributes & .gitignore",
+          badge: "Cross-OS & Secret Guards",
+          summary: "Forces LF line endings across Windows/macOS/Linux and blocks .env, data/private/, personal/, and legacy/.",
+          why: "Eliminates CRLF line-ending bugs when switching operating systems and prevents accidental secret commits.",
+          rule: "Verify with 'git check-ignore' before publishing any new repo."
+        },
+        {
+          path: "optional-modules/",
+          badge: "Dormant Plug-In Shelf",
+          summary: "Opt-in guides for Frontend UI anti-slop, Excalidraw/Archify diagrams, Firecrawl/Supadata MCPs, and Google Colab GPU offload.",
+          why: "Keeps your core workspace 100% zero-dependency (no Node.js or Python needed) until a specific project actually requires them.",
+          rule: "Plug in per project; unplug cleanly anytime."
+        }
+      ];
+
+      var treeEl = document.getElementById("file-tree");
+      var inspEl = document.getElementById("file-inspector");
+
+      function selectNode(idx) {
+        var n = nodes[idx];
+        var buttons = treeEl.querySelectorAll(".tree-item");
+        buttons.forEach(function (b, i) { b.classList.toggle("active", i === idx); });
+        inspEl.innerHTML =
+          '<span class="pill ok">' + n.badge + '</span>' +
+          '<h3 style="margin:10px 0 8px;font-family:var(--mono);">' + n.path + '</h3>' +
+          '<p style="margin:0 0 12px;"><strong>What it is:</strong> ' + n.summary + '</p>' +
+          '<p style="margin:0 0 12px;color:var(--muted);"><strong>Why it exists:</strong> ' + n.why + '</p>' +
+          '<p style="margin:0;"><strong>Key guardrail:</strong> ' + n.rule + '</p>';
+      }
+
+      nodes.forEach(function (n, idx) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tree-item";
+        btn.textContent = n.path;
+        btn.addEventListener("click", function () { selectNode(idx); });
+        treeEl.appendChild(btn);
+      });
+      selectNode(0);
+    })();
+  </script>
+</body>
+</html>

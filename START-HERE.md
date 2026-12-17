@@ -1,0 +1,59 @@
+# START HERE — Welcome to Your Portable AI Workspace
+
+> **Want a visual, clickable guide with a Simple Mode <-> Full X-Ray Mode toggle?**
+> Double-click **`guide.html`** in this folder to open it in any web browser (works completely offline on Windows, macOS, and Linux — zero installs!).
+
+Choose the track that fits you right now — both tracks use the **exact same folder** underneath, and you can switch anytime:
+
+---
+
+## Track A: Simple Mode (Non-Technical Friends & Quick Start)
+
+You don't need to know Git, code, or hidden config files to use this workspace.
+
+### 1. Get the Folder on Your Computer
+- On GitHub, click the green **Code** button -> **Download ZIP**, and unzip it into a normal folder on your computer (Windows, Mac, or Linux).
+- *(Tip: avoid putting live Git code repos inside OneDrive/Dropbox — plain unzipped folders are fine, and if you use Git later, let GitHub be your cloud backup!)*
+
+### 2. Open It in an AI Coding App (Recommended)
+Open this folder inside an AI app that can actually read your local folders:
+- **Google Antigravity** (Desktop App): Open this folder as your workspace. Want a cleaner, less technical screen? Go to **`Settings > General`** and switch Layout to **`Knowledge Work`**.
+- **Claude Desktop (Code tab) / ChatGPT Desktop / Cursor:** Open or point the app at this folder.
+
+*(Stuck in a regular web browser chat like chatgpt.com or gemini.google.com? You can still use this! Just paste `AGENTS.md` into your chat, though web chat won't edit files or auto-trigger skills automatically.)*
+
+### 3. Say One Sentence to Get Started
+Open a brand-new chat inside this folder and type:
+> **`Help me set this up.`**
+
+The AI will automatically walk you through a short plain-English Q&A (asking whether you're starting fresh or want it to **safely clean up an existing messy folder without deleting anything**, and whether you want **Simple plain-English explanations** or the **Full Technical Picture**).
+
+After that, just tell the AI what you want to do in normal English — no commands to memorize!
+- *"What's going on here again?"* -> Instant 4-part status catch-up (**Level Set**).
+- *"Wait what? Explain that in plain English."* -> Instant zero-jargon translation.
+- *"Check my work before I share it."* -> Automatic quality & privacy check.
+
+---
+
+## Track B: Full Technical Picture (Developers & Curious Learners)
+
+Nothing is hidden from you. Here is every real moving part inside this repository:
+
+| Path | What It Actually Does |
+| :--- | :--- |
+| `AGENTS.md` | Canonical thin router (<=120 lines) auto-injected at session start by Antigravity, Codex, Cursor, Copilot, and local harnesses. |
+| `CLAUDE.md` | 1-line `@AGENTS.md` pointer giving old and new Claude Code versions identical instructions with zero duplication and zero Windows symlinks. |
+| `.agents/skills/*/SKILL.md` | 7 zero-dependency, auto-triggering open-standard skills (`design-interview`, `workspace-architect`, `tdd-and-minimal-code`, `deslop-and-review`, `verify-work`, `security-audit`, `onboard-workspace`). |
+| `docs/active/` | Living in-flight plans (prompted to archive automatically when finished). |
+| `docs/decisions/` | Short Architecture Decision Records (`YYYY-MM-DD-topic.md`) explaining *what + why*. |
+| `docs/reference/` | Evergreen architecture docs, `GLOSSARY.md` (canonical terms + banned synonyms), cross-harness guide, resume guide, and future server roadmap. |
+| `docs/archive/` | Historical finished work explicitly stamped `ARCHIVED — DO NOT FOLLOW`. |
+| `data/sample/` vs. `data/private/` | Public fake demo datasets (`data/sample/`) vs. strictly gitignored real personal numbers (`data/private/`). |
+| `personal/` & `legacy/` | Strictly gitignored local scratchpad (`personal/`) and non-destructive Safe Migration quarantine (`legacy/`). |
+| `.gitattributes`, `.gitignore`, `.env.example`, `.vscode/settings.json` | Cross-OS `LF` line-ending hygiene, secret blocking, and clean VS Code defaults. |
+| `optional-modules/` | Dormant plug-in guides (Frontend UI anti-slop, Visual Diagrams/Excalidraw, Research MCPs, Google Colab GPU) with zero core dependencies. |
+
+### Developer Quick Start (GitHub Template)
+1. Click **Use this template** on GitHub -> clone locally into a clean non-OneDrive folder (e.g., `~/Projects/` or `C:\Users\<you>\Projects\`).
+2. Open in **Google Antigravity** (`Settings > General > Software Engineering`) and/or **VS Code**.
+3. Update the 1-sentence **Purpose** and **Commands** block in `AGENTS.md` for your new project, add project terms to `docs/reference/GLOSSARY.md`, and just describe what you want to build in a new chat!

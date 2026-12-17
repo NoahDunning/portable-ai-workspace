@@ -1,0 +1,46 @@
+# AGENTS.md — Portable AI Workspace Router
+
+> **Standing Rule #1:** Ask the user for explicit approval before editing this root `AGENTS.md` file. Keep this file thin (<=120 lines) — **route, do not contain**.
+
+## Purpose
+
+A cross-OS (Windows, macOS, Linux), model-agnostic AI software workspace starter built on open Markdown standards (`AGENTS.md` + `.agents/skills/`). Customize this one-sentence summary and the Commands block below whenever spawning a new project.
+
+## Commands
+
+```text
+# Replace placeholders below with exact commands for each spawned project:
+# Install: <e.g., npm install / uv sync>
+# Test:    <e.g., npm test / pytest>
+# Lint:    <e.g., npm run lint / ruff check .>
+# Verify:  See docs/reference/verification.md (created per project)
+```
+
+## Non-Negotiable Guardrails
+
+1. **Secrets & Privacy:** Never commit secrets, API keys, `.env`, `data/private/`, or `personal/` files. Keep public demo datasets strictly in `data/sample/`.
+2. **Safe Mutations & Git:** Never push directly to `main`. Before reorganizing or overwriting existing files, show a read-only dry-run proposal and wait for approval.
+3. **Single Source of Truth:** One fact, one home. Link to canonical files instead of copying rules across files.
+4. **Shared vs. Personal Memory:** Durable project truth (`AGENTS.md`, `docs/decisions/`, `docs/reference/GLOSSARY.md`) lives in the repo. Personal/cross-branch scratch notes stay outside (in gitignored `personal/` or an external context hub).
+5. **Execution Discipline:** Default to single-agent execution. Use subagents only for read-only research/review or strictly isolated, non-overlapping folders.
+6. **Code Comments:** Explain *why* non-obvious decisions exist; never add redundant line-by-line narration. Keep detailed coding-style checks in the fresh Standards Review pass, not here.
+7. **Plain-English Clarity:** Explain technical concepts clearly without hiding real paths or mechanics. If the user asks *"wait what?"* or *"explain in plain English"*, immediately translate using `docs/reference/GLOSSARY.md`.
+8. **Skill Supply-Chain Safety:** Never install or run third-party skills/MCPs without verifying the exact repo owner and reading the full `SKILL.md` and scripts first.
+9. **Post-Work Hygiene:** After finishing a repeatable workflow or feature, offer to (a) archive finished plans from `docs/active/` to `docs/archive/`, and (b) turn repeated steps into a new skill or deterministic check (only on approval).
+
+## Routing Table
+
+| Task / Intent | Read First | Skip |
+| :--- | :--- | :--- |
+| First-time setup or cleaning an existing messy workspace | `.agents/skills/onboard-workspace/SKILL.md` | `docs/archive/`, `optional-modules/` |
+| Planning a new project or ambiguous feature | `.agents/skills/design-interview/SKILL.md` (defer to native `/grill-me` on Antigravity) | `docs/archive/` |
+| Implementing features or fixing bugs | `.agents/skills/tdd-and-minimal-code/SKILL.md` + `docs/reference/GLOSSARY.md` | `docs/archive/`, `optional-modules/` |
+| Reviewing finished code or cleaning AI slop | `.agents/skills/deslop-and-review/SKILL.md` (run in fresh pass) | Implementer scratch history |
+| Proving a build works or checking merge safety | `.agents/skills/verify-work/SKILL.md` | `docs/archive/` |
+| Security check, publishing to GitHub, or auditing a skill | `.agents/skills/security-audit/SKILL.md` | `docs/archive/` |
+| Reorganizing folders, Level Set (*"what's going on?"*), Walk/Mutation Test, or 6-month Anti-Hobbling audit | `.agents/skills/workspace-architect/SKILL.md` | `docs/archive/` |
+| Active in-flight plans | `docs/active/` | `docs/archive/` (`ARCHIVED — DO NOT FOLLOW`) |
+| Past architectural choices (*what + why*) | `docs/decisions/` | `docs/archive/` |
+| Architecture, cross-harness switching, resume or server roadmap | `docs/reference/` | `docs/archive/` |
+| Sample vs. private app data contract | `data/sample/README.md` & `data/private/README.md` | Never expose `data/private/` |
+| Language/tool add-ons (Frontend UI, Diagrams, Colab GPU) | `optional-modules/README.md` | Do not load unless project needs it |

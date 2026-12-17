@@ -1,0 +1,37 @@
+---
+name: tdd-and-minimal-code
+description: >-
+  Use automatically whenever writing new application code, implementing a
+  feature, fixing a bug, or refactoring logic (e.g., "build this feature",
+  "implement this", "fix this bug"). Enforces YAGNI minimalism, vertical-slice
+  test-first development, and root-cause debugging.
+---
+
+# TDD & Minimal Code (YAGNI + Test-First + Root-Cause Debugging)
+
+Build clean, boring, verifiable software — never bloated AI boilerplate.
+
+## 1. The YAGNI Minimalism Ladder (Check Before Writing Code)
+
+Before creating new files, helper wrappers, or installing packages, walk this checklist:
+1. **Do we actually need this right now?** Skip speculative abstractions, unused config flags, and "just in case" factory classes.
+2. **Does the platform or standard library already do this?** Prefer native HTML/CSS/JS, standard library functions, or existing repo utilities over adding a new dependency.
+3. **Is there one obvious home for this logic?** Follow existing directory boundaries and canonical names in `docs/reference/GLOSSARY.md`.
+4. **Keep security and validation intact:** Minimal code NEVER means skipping input validation, error boundaries at untrusted edges, or tests.
+
+## 2. Vertical-Slice Test-Driven Development (Red -> Green -> Refactor)
+
+For each small, independent vertical slice of behavior (sized cleanly inside a single focused session):
+1. **Red:** Write the smallest failing automated test at the cleanest public seam (testing *behavior*, not private implementation details). Run it and confirm it fails for the expected reason.
+2. **Green:** Write the simplest, most direct code that makes the test pass.
+3. **Verify:** Run the full relevant test suite + linter/typechecker (if configured for this project) to ensure zero regressions.
+4. **Defer deep style polish to Desk 2:** Avoid chasing huge style checklists mid-build; once behavior passes cleanly, run `.agents/skills/deslop-and-review/SKILL.md` in a fresh pass.
+
+## 3. Systematic Root-Cause Debugging (When Fixing Bugs)
+
+Never apply blind trial-and-error patches or suppress errors with empty `try/catch` blocks:
+1. **Reproduce:** Capture the exact failing input, error message, or test case first.
+2. **Isolate Root Cause:** Trace the actual data flow/state transition until you can explain *why* the bug happens in 1–2 plain sentences.
+3. **Regression Test First:** Write a failing test proving the bug exists.
+4. **Fix & Verify:** Fix the root cause cleanly and prove the regression test (plus existing tests) now pass.
+5. **Escalate to Deterministic Check:** If this bug class could happen again, note whether a linter rule or type constraint should ban it permanently.

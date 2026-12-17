@@ -1,0 +1,33 @@
+---
+name: security-audit
+description: >-
+  Use automatically whenever touching authentication, user input, file paths,
+  environment variables/secrets, external APIs, before publishing a repo to
+  GitHub, or before installing any third-party AI skill or MCP server (e.g.,
+  "is this safe?", "check for secrets", "audit this skill before installing").
+---
+
+# Security Audit (Two-Pass Adversarial Review + Skill Supply-Chain Check)
+
+Addresses the documented industry blind spot where ~85% of repository instruction files omit security guardrails.
+
+## Workflow A: Two-Pass Code & Repo Security Audit
+
+### Pass 1 — Vulnerability & Privacy Leak Hunt
+Scan modified or public-bound files specifically for:
+1. **Secrets & Personal Data Leaks:** API keys, tokens, passwords, `.env` files, personal emails/addresses, real financial/career data inside public folders (`data/sample/`, `README.md`, committed logs), or hardcoded machine paths (`C:\Users\...`, `/Users/...`).
+2. **`.gitignore` Verification:** Run `git status` and `git check-ignore` on `.env`, `data/private/`, and `personal/` to confirm Git deterministically blocks private files.
+3. **Common AI-Generated Vulnerabilities:** Path traversal (`../` unvalidated file access), SQL/command injection, unsafe `eval`/shell interpolation, XSS/unsanitized HTML injection, missing auth checks, and overly permissive CORS/permissions.
+
+### Pass 2 — Independent False-Positive Verification
+Before alarming the user, re-inspect **every** Pass 1 finding from a skeptical verifier perspective (ideally in a fresh read-only subagent):
+- Verify the exact line of code, reachable execution path, and real exploitability.
+- Drop speculative/hallucinated findings; rank confirmed issues strictly by severity (**Critical / High / Medium / Low**) with exact file paths, line numbers, and minimal fixes.
+
+## Workflow B: Mandatory Third-Party Skill & MCP Supply-Chain Audit
+
+Because AI skills and MCP servers inherit the broad file and terminal permissions of your coding harness, **NEVER install or run an external skill blindly**. Before adopting any third-party skill:
+1. **Verify Exact Repository Owner:** Watch for lookalike/typosquatted scam repositories copying popular skill names.
+2. **Read Full `SKILL.md` & Bundled Scripts:** Inspect every shell command, download URL, and instruction — reject obfuscated commands or unexpected outbound network calls.
+3. **Check Hidden Side Effects:** Check whether the installer registers `hooks.json` lifecycle hooks, downloads compiled binaries, or enables telemetry by default (for example, `npx skills` requires `DISABLE_TELEMETRY=1` or `DO_NOT_TRACK=1` to opt out).
+4. **Prefer Clean-Room Distillation:** When only a lightweight Markdown workflow is needed from a permissive open-source repo, consider authoring a clean minimal version in `.agents/skills/` with proper attribution in `ATTRIBUTION.md` rather than pulling in an opaque binary installer.
