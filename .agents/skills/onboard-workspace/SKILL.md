@@ -35,9 +35,11 @@ Ask: *"How do you want me to talk to you in this workspace?"*
 
 Save the user's 2-line choice into gitignored `.workspace-mode.local.md` (so personal preference never pollutes shared Git repos).
 
-## Step 4 — OS & Quick Orientation
+## Step 4 — OS, Optional Global Skill Mirroring & Quick Orientation
 
-Ask whether they are on **Windows, macOS, or Linux**, confirm zero extra tools are needed to start, point them to `guide.html` (offline visual launcher with Simple <-> Full X-Ray switch), and confirm they can simply state what they want to do in any new chat from here on out.
+1. Ask whether they are on **Windows, macOS, or Linux**, confirm zero extra tools are needed to start, and point them to `guide.html` (offline visual launcher with Simple <-> Full X-Ray switch).
+2. **Optional Global Availability (Local Harnesses Only):** Ask if they also want the core universal skills mirrored as plain `LF` file copies (zero symlinks) into their local global harness skill folders (`~/.gemini/config/skills/`, `~/.claude/skills/`, `~/.agents/skills/` — see `docs/reference/cross-harness-guide.md`) so the skills work even in chats outside this repository. Only mirror after explicit approval.
+3. Confirm they can simply state what they want to do in plain English in any new chat from here on out.
 
 ## Step 5 — Optional Modules (Only If Needed)
 
