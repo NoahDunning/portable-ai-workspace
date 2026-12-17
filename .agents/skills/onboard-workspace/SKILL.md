@@ -1,7 +1,7 @@
 ---
 name: onboard-workspace
 description: >-
-  Use automatically when a new user or friend opens this workspace for the
+  Use automatically when a new user opens this workspace for the
   first time, asks "help me set this up", "I'm new here", "how do I use this?",
   or brings an existing messy AI setup/folder they want cleaned up without
   doing a scary clean install.
@@ -9,7 +9,7 @@ description: >-
 
 # Onboard Workspace (Friendly Guided Setup & Existing-Harness Cleanup)
 
-Guide both technical learners and non-technical friends through a warm, zero-jargon setup one question at a time.
+Guide both technical learners and non-technical users through a warm, zero-jargon setup one question at a time.
 
 ## Step 1 — Coding Agent Harness vs. Web Chat Check (ALWAYS FIRST!)
 

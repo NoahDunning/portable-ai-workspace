@@ -43,6 +43,6 @@ A cross-OS (Windows, macOS, Linux), model-agnostic project workspace template bu
 | Reorganizing folders, Level Set (*"what's going on?"*), Walk/Mutation Test, or 6-month Anti-Hobbling audit | `.agents/skills/workspace-architect/SKILL.md` | `docs/archive/` |
 | Active in-flight plans | `docs/active/` | `docs/archive/` (`ARCHIVED — DO NOT FOLLOW`) |
 | Past architectural choices (*what + why*) | `docs/decisions/` | `docs/archive/` |
-| Architecture, cross-harness switching, resume or server roadmap | `docs/reference/` | `docs/archive/` |
+| Architecture, terminology glossary, and cross-harness switching | `docs/reference/` | `docs/archive/` |
 | Sample vs. private app data contract | `data/sample/README.md` & `data/private/README.md` | Never expose `data/private/` |
 | Language/tool add-ons (Frontend UI, Diagrams, Colab GPU) | `optional-modules/README.md` | Do not load unless project needs it |

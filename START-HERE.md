@@ -51,7 +51,7 @@ Nothing is hidden from you. Here is every real moving part inside this repositor
 | `.agents/skills/*/SKILL.md` | 9 zero-dependency, auto-triggering open-standard skills (`evidence-based-research`, `interview-and-plan`, `project-alignment-audit`, `workspace-architect`, `tdd-and-minimal-code`, `deslop-and-review`, `verify-work`, `security-audit`, `onboard-workspace`). |
 | `docs/active/` | Living in-flight plans (prompted to archive automatically when finished). |
 | `docs/decisions/` | Short Architecture Decision Records (`YYYY-MM-DD-topic.md`) explaining *what + why*. |
-| `docs/reference/` | Evergreen architecture explainer (`architecture.md`), `GLOSSARY.md`, cross-harness guide, showcase guide, and future server roadmap. |
+| `docs/reference/` | Evergreen architecture explainer (`architecture.md`), `GLOSSARY.md`, and cross-harness switching guide. |
 | `docs/archive/` | Historical finished work explicitly stamped `ARCHIVED — DO NOT FOLLOW`. |
 | `data/sample/` vs. `data/private/` | Public fake demo datasets (`data/sample/`) vs. strictly gitignored real personal numbers (`data/private/`). |
 | `personal/` & `legacy/` | Strictly gitignored local scratchpad (`personal/`) and non-destructive Safe Migration quarantine (`legacy/`). |

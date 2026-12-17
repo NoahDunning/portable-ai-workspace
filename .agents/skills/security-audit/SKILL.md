@@ -15,7 +15,7 @@ Addresses the documented industry blind spot where ~85% of repository instructio
 
 ### Pass 1 — Vulnerability & Privacy Leak Hunt
 Scan modified or public-bound files specifically for:
-1. **Secrets & Personal Data Leaks:** API keys, tokens, passwords, `.env` files, personal emails/addresses, real financial/career data inside public folders (`data/sample/`, `README.md`, committed logs), or hardcoded machine paths (`C:\Users\...`, `/Users/...`).
+1. **Secrets & Personal Data Leaks:** API keys, tokens, passwords, `.env` files, personal emails/addresses, real financial or personal records inside public folders (`data/sample/`, `README.md`, committed logs), or hardcoded machine paths (`C:\Users\...`, `/Users/...`).
 2. **`.gitignore` Verification:** Run `git status` and `git check-ignore` on `.env`, `data/private/`, and `personal/` to confirm Git deterministically blocks private files.
 3. **Common AI-Generated Vulnerabilities:** Path traversal (`../` unvalidated file access), SQL/command injection, unsafe `eval`/shell interpolation, XSS/unsanitized HTML injection, missing auth checks, and overly permissive CORS/permissions.
 

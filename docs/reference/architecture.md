@@ -4,7 +4,7 @@ This document is the full technical explainer behind **Portable AI Workspace**. 
 
 ## Scope & Workbench Philosophy
 
-Portable AI Workspace is a **workbench for building structured projects with AI** (apps, websites, scripts, research reports, or plans) — engineered to build **software** best while remaining approachable for non-code projects. Personal habit trackers, daily life notes, and private career data stay out of this template (they live in a private personal repo or in a dedicated app built *using* this workbench).
+Portable AI Workspace is a **workbench for building structured projects with AI** (apps, websites, scripts, research reports, or plans) — engineered to build **software** best while remaining approachable for non-code projects. Personal habit trackers, daily life notes, and private personal data stay out of this template (they live in a private personal repo or in a dedicated app built *using* this workbench).
 
 ---
 
@@ -71,8 +71,8 @@ See [cross-harness-guide.md](./cross-harness-guide.md) for optional global skill
 
 ## Shared Repo Memory vs. Personal External Memory
 
-- **Inside This Repo (Shared Truth):** `AGENTS.md`, `GLOSSARY.md`, `docs/decisions/`, `docs/reference/`, `.agents/skills/`, and `data/sample/`. Every branch, collaborator, friend, or reviewer sees the exact same clean project truth.
-- **Outside This Repo (Personal / Cross-Branch State):** Personal bio, job-search tracking, multi-branch scratchpads, and raw private datasets belong in a separate private context hub (or gitignored `personal/` / `data/private/` backed up outside public Git).
+- **Inside This Repo (Shared Truth):** `AGENTS.md`, `GLOSSARY.md`, `docs/decisions/`, `docs/reference/`, `.agents/skills/`, and `data/sample/`. Every branch, collaborator, or reviewer sees the exact same clean project truth.
+- **Outside This Repo (Personal / Cross-Branch State):** Personal notes, multi-branch scratchpads, and raw private datasets belong in a separate private context hub (or gitignored `personal/` / `data/private/` backed up outside public Git).
 
 ## Cross-OS Portability Rules (Windows, macOS, Linux)
 

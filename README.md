@@ -29,7 +29,7 @@ Everything in this folder is **plain text (Markdown) and Git** with zero require
 
 ## 3-Minute Quick Start
 
-### For Everyday Users & Non-Technical Friends (Zero Git Needed)
+### For Everyday Users (Zero Git Needed)
 1. Click the green **Code** button above -> **Download ZIP**, and unzip it into a normal folder on your computer.
 2. Double-click **`guide.html`** to open the offline visual guide in your web browser (works completely offline), or read **[START-HERE.md](./START-HERE.md)**.
 3. Open this folder in an AI app that can read local folders (such as **Google Antigravity**, Claude Desktop Code tab, or ChatGPT Desktop) and type:
