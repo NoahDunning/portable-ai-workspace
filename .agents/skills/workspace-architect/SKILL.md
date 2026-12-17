@@ -36,6 +36,8 @@ After completing a repeatable multi-step workflow or whenever the user corrects 
 2. **Propose (never auto-apply blindly!)** the highest-leverage improvement using the **Poteto Pyramid**:
    - *First choice:* Can this become a deterministic test, linter rule, or folder boundary?
    - *Second choice:* Should we package this repeatable workflow as a lean new `.agents/skills/<name>/SKILL.md` (with everyday natural-speech triggers in `description:`)?
+     - Ask whether the new skill is **project-only** (stays strictly inside this repo's `.agents/skills/`), **universal & shareable** (master copy in the template repo's `.agents/skills/`), or **universal & private** (master copy in the user's private context repo).
+     - For **universal** skills, offer to mirror plain `LF` copies (zero Windows symlinks) to the user's local global harness skill folders (`~/.gemini/config/skills/`, `~/.claude/skills/`, `~/.agents/skills/`) — keep universal global skills lean (~<=10–12) and place tool-specific packs under `optional-modules/`.
    - *Third choice:* A tiny 1-line addition to `docs/reference/` or `AGENTS.md` (only with Standing Rule #1 approval!).
 3. Wait for explicit user approval before writing any new skill or rule.
 
@@ -48,4 +50,4 @@ After completing a repeatable multi-step workflow or whenever the user corrects 
 
 Every ~6 months (or after a major frontier model upgrade):
 1. **Constraints Audit:** Scan `AGENTS.md` and `.agents/skills/*/SKILL.md` for overlapping, redundant, contradictory, or low-signal instructions.
-2. **A/B Anti-Hobbling Test:** Pick 1–2 representative tasks and compare outputs **With Skill/Rule** vs. **Without Skill/Rule**. If the newer model performs equally well or better without a prescriptive rule, **propose pruning or deleting it** so legacy babysitting never hobbles smarter models.
+2. **A/B Anti-Hobbling Test:** Pick 1–2 representative tasks and compare outputs **With Skill/Rule** vs. **Without Skill/Rule**. If the newer model performs equally well or better without a prescriptive rule, **propose pruning or deleting it** (from both the repo and any mirrored global harness folders) so legacy babysitting never hobbles smarter models.

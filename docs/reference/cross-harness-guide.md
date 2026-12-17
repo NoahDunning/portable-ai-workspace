@@ -4,14 +4,19 @@ This workspace uses open standards so you can switch AI tools or models at any t
 
 ## 1. Switching AI Harnesses (Zero Rewrite)
 
-| Harness | What It Reads Automatically | Global Personal Preferences Path |
-| :--- | :--- | :--- |
-| **Google Antigravity** | `AGENTS.md` (and `GEMINI.md`), `.agents/skills/*/SKILL.md` | `~/.gemini/GEMINI.md` |
-| **Claude Code** | `CLAUDE.md` (1-line `@AGENTS.md` pointer -> reads `AGENTS.md` seamlessly on old & new versions), `.agents/skills/` | `~/.claude/CLAUDE.md` |
-| **OpenAI Codex / ChatGPT Desktop** | `AGENTS.md`, `.agents/skills/*/SKILL.md` | `~/.codex/AGENTS.md` |
-| **Cursor** | `AGENTS.md`, `.agents/skills/*/SKILL.md` | Cursor User Rules |
-| **GitHub Copilot** | `AGENTS.md`, `.agents/skills/*/SKILL.md` | VS Code User Instructions |
-| **Local Harnesses (`Pi` / LM Studio / Ollama)** | Open folder and point at `AGENTS.md` + `.agents/skills/` | Local harness config |
+| Harness | What It Reads Automatically | Global Preferences Path | Global Skills Path |
+| :--- | :--- | :--- | :--- |
+| **Google Antigravity** | `AGENTS.md` (and `GEMINI.md`), `.agents/skills/*/SKILL.md` | `~/.gemini/GEMINI.md` | `~/.gemini/config/skills/<name>/SKILL.md` |
+| **Claude Code** | `CLAUDE.md` (1-line `@AGENTS.md` pointer -> reads `AGENTS.md` seamlessly on old & new versions), `.agents/skills/` | `~/.claude/CLAUDE.md` | `~/.claude/skills/<name>/SKILL.md` |
+| **OpenAI Codex / ChatGPT Desktop** | `AGENTS.md`, `.agents/skills/*/SKILL.md` | `~/.codex/AGENTS.md` | `~/.agents/skills/<name>/SKILL.md` |
+| **Cursor** | `AGENTS.md`, `.agents/skills/*/SKILL.md` | Cursor User Rules | `~/.agents/skills/<name>/SKILL.md` |
+| **GitHub Copilot** | `AGENTS.md`, `.agents/skills/*/SKILL.md` | VS Code User Instructions | Workspace `.agents/skills/` |
+| **Local Harnesses (`Pi` / LM Studio / Ollama)** | Open folder and point at `AGENTS.md` + `.agents/skills/` | Local harness config | Local harness skills folder |
+
+### Optional: Keeping Universal Skills & Global Preferences Synced Across Harnesses
+- **Project-Only Skills** (e.g., an app's custom database seed or parser) belong **strictly inside that repo's `.agents/skills/`** — never copy them globally.
+- **Universal Skills** (useful even outside this repo — such as research, planning, verification, or security audits) keep their **Git master copy** in your template repo (`.agents/skills/`) and can optionally be mirrored as **plain `LF` file copies** (never Windows symlinks!) into `~/.gemini/config/skills/`, `~/.claude/skills/`, and `~/.agents/skills/` so every installed harness sees them automatically in any chat.
+- **Global Preferences:** Keep one canonical personal preferences file (e.g., in a private context repo) and mirror plain `LF` copies to `~/.gemini/GEMINI.md`, `~/.claude/CLAUDE.md`, and `~/.codex/AGENTS.md` whenever updated. Workspace files always override global copies cleanly when both exist.
 
 > **Why a 1-line `CLAUDE.md` (`@AGENTS.md`)?** Modern Claude Code (v2.1.277+) falls back to `AGENTS.md` only when no `CLAUDE.md` exists, while older Claude setups look only for `CLAUDE.md`. A 1-line `@AGENTS.md` pointer works on **both** without duplicating a single rule or using Windows-breaking symlinks.
 
