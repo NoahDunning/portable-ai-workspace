@@ -15,8 +15,8 @@
 | **Context Rot** | Measurable drop in AI accuracy and rule obedience as conversation history or prompt length grows — occurring long before the advertised token limit. | — |
 | **Feed-Forward Guide** | Context curated *before* the AI acts (`AGENTS.md`, `GLOSSARY.md`, active plans, skills). | — |
 | **Feedback Sensor** | Objective check run *after* the AI acts (tests, linters, typecheckers, browser QA, Two-Desk Fresh Review, two-pass security audit, 4-layer alignment audit). | — |
-| **Sample Data (`data/sample/`)** | Fake, sanitized demo datasets safe to commit publicly to GitHub so recruiters and friends can test an app. | "test prod data" |
-| **Private Data (`data/private/`)** | Real personal/financial/career numbers strictly blocked by `.gitignore` and backed up privately outside public Git (e.g., OneDrive or personal server). | "local sample data" |
+| **Sample Data (`data/sample/`)** | Fake, sanitized demo datasets safe to commit publicly to GitHub so anyone cloning a repo can test an app. | "test prod data" |
+| **Private Data (`data/private/`)** | Real personal or financial numbers strictly blocked by `.gitignore` and backed up privately outside public Git (e.g., OneDrive or personal server). | "local sample data" |
 | **PWA** | *Progressive Web App* — a standard browser web app that runs on Windows, macOS, Linux, and phones (and can be pinned to a phone home screen like a native app). | — |
 
 ## Project-Specific Domain Terms (Customize Per Spawned App)

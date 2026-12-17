@@ -24,9 +24,9 @@ This workspace uses open standards so you can switch AI tools or models at any t
 
 ## 2. Keeping Personal vs. Business Git Identities Separated (`includeIf`)
 
-If you use one computer for both personal/portfolio repos and separate business or work repos, Git can automatically switch your commit email by folder — zero manual switching and zero accidental identity leaks:
+If you use one computer for both personal repos and separate business or work repos, Git can automatically switch your commit email by folder — zero manual switching and zero accidental identity leaks:
 
-1. Set your default personal/career identity in `~/.gitconfig`:
+1. Set your default personal identity in `~/.gitconfig`:
    ```ini
    [user]
        name = Your Name

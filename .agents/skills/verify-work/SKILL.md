@@ -48,7 +48,7 @@ Never push directly to `main`. Whenever verified changes are ready to publish to
 1. **Commit on a Clean Feature Branch:** Create a descriptive branch (`feat/<topic>`, `fix/<topic>`, or `docs/<topic>`) and commit with a Conventional Commit title (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`).
 2. **Provide a Ready-to-Paste PR Handoff:** Give the user:
    - The exact push command (`git push -u origin <branch>`).
-   - A clean, recruiter-ready **PR Title & Markdown Description** (`## Summary`, `## What Changed`, `## Verification`) ready to copy into GitHub before clicking **Create pull request -> Merge pull request -> Delete branch**.
+   - A clear, reviewer-ready **PR Title & Markdown Description** (`## Summary`, `## What Changed`, `## Verification`) ready to copy into GitHub before clicking **Create pull request -> Merge pull request -> Delete branch**.
 3. **Provide the 3-Line Local Sync Cleanup:** Remind the user to sync their local checkout back to `main` afterwards:
    - `git checkout main`
    - `git pull`

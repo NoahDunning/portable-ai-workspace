@@ -1,6 +1,6 @@
 # Optional Module: Visual Architecture & Editable Diagrams
 
-Helpful when onboarding onto an unfamiliar codebase, explaining software architecture on your resume/portfolio, or visualizing user flows.
+Helpful when onboarding onto an unfamiliar codebase, documenting software architecture, or visualizing user flows.
 
 ## Option 1: Zero-Dependency Static HTML Diagrams (Works Everywhere Today)
 
