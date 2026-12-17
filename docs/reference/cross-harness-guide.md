@@ -50,3 +50,14 @@ If you use one computer for both personal repos and separate business or work re
 Instead:
 - Keep live `.git` repos in a normal local folder (e.g., `~/Projects/` or `C:\Users\<you>\Projects\`) and **back them up via GitHub** (public or private repos).
 - Keep non-Git private real datasets (`data/private/` exports, raw financial CSVs, sensitive docs) safely inside your cloud drive (e.g., `OneDrive/Private-App-Data/`).
+
+## 4. Optional: Separate Private Context Hub (The 2-Repo Pattern)
+
+This template stays focused on **one project per repository** so spawned projects stay lean and safe to share publicly. If you also want a durable home for personal AI preferences, cross-project notes, and rough project ideas, keep a **separate Private GitHub repository** alongside your project repos:
+
+- **Suggested minimal layout for your separate private hub:**
+  - `AGENTS.md` + `CLAUDE.md` (`@AGENTS.md`) — private-repo warning and routing table.
+  - `global-preferences.md` — your universal rules mirrored as plain `LF` copies to `~/.gemini/GEMINI.md`, `~/.claude/CLAUDE.md`, and `~/.codex/AGENTS.md`.
+  - `project-ideas/` — rough briefs for future apps and projects before you start coding.
+  - `private-local/` *(gitignored)* — sensitive personal details that stay strictly on disk and never enter Git.
+- **Clean Idea-to-Build Handoff:** Brainstorm and refine a brief in your private hub -> click **Use this template** on `portable-ai-workspace` -> clone into a fresh `Projects/<project-name>` folder -> open that new folder in a fresh AI chat and paste your brief as message #1. Never build public app code inside your private context hub.
