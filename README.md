@@ -1,75 +1,58 @@
 # Portable AI Workspace
 
-A **zero-dependency, cross-OS (Windows, macOS, Linux), model-agnostic AI software workspace template** built on open plain-Markdown standards (`AGENTS.md` + `.agents/skills/`). Designed so any AI coding harness follows rigorous engineering discipline automatically, while offering a switchable **Simple Mode** for non-technical friends and a **Full X-Ray Mode** for developers.
+**This folder makes it easier to build projects with AI — apps, websites, research, or plans — without the AI losing track, guessing wrong, or locking you into one AI tool.**
 
-> **Notice for Recruiters & Hiring Managers:** This repository is published under the [PolyForm Noncommercial License 1.0.0](./LICENSE) with an explicit **Candidate Evaluation Permission** — recruiters, hiring managers, and interviewers are explicitly permitted to view, clone, and run this repository (and any spawned portfolio apps) locally solely to evaluate **Noah Dunning** as a job candidate.
-
----
-
-## Why This Architecture Exists (Research-Backed Harness Engineering)
-
-Modern AI coding performance is driven by **`Agent = Model + Harness`** — pairing **Feed-Forward Guides** (what the model sees before acting) with **Feedback Sensors** (automated verification after acting):
-
-- **Thin Root Router (`AGENTS.md` <= 120 lines):** Empirical software engineering research (*ETH Zurich, `arXiv:2602.11988`*) demonstrated that verbose or auto-generated context files *decrease* task success and add 20%+ token cost, whereas concise, hyper-specific operational maps reduce median runtime by ~28.6% (*Lulla et al., `arXiv:2601.20404`*).
-- **Progressive Disclosure via Open Skills (`.agents/skills/`):** Keeps context tight against *Context Rot* (Chroma 2025) and *Lost in the Middle* (Liu et al. 2024) by loading playbooks only when triggered.
-- **Deterministic Checks Over Prose:** Empirical benchmarks (*SlopCodeBench*, *AIDev*) show iterative agent code accumulates verbosity and smells without automated verification. Coding style standards are enforced in a fresh **Two-Desk Review** (Spec Reviewer + Standards Reviewer) rather than stuffing long "don't" lists into the implementer's context.
-- **Built-In Anti-Hobbling Maintenance:** Includes a 6-month A/B audit (*With Skill vs. Without Skill*) and Constraints Audit so legacy workarounds never hobble smarter future models.
-- **Zero Lock-In & Zero Windows Traps:** Pure Markdown + Git (`.gitattributes` enforcing `LF`), zero symlinks (`core.symlinks=false` safe), and zero mandatory Node.js/Python/Bash scripts in the core.
-
-```mermaid
-flowchart TD
-    U["User (Windows / macOS / Linux)"] --> M1["Full X-Ray Mode (VS Code / Antigravity Software Eng Layout)"]
-    U --> M2["Optional Simple Wrapper (START-HERE.md + guide.html + Knowledge Work Layout)"]
-    M1 --> R["Canonical Plain-Markdown Git Workspace"]
-    M2 --> R
-    R --> G["Feed-Forward Guides (Thin AGENTS.md + Lifespan docs/ + GLOSSARY.md + 8 Auto-Trigger Skills)"]
-    R --> S["Feedback Sensors (TDD, Two-Desk Fresh Review, Proof-Before-Done, Two-Pass Security Audit)"]
-    G --> H["Any AI Harness (Antigravity, Claude Code, Codex, Cursor, Copilot, Local Pi)"]
-    S --> H
-```
+> **License & Evaluation Note:** Free for personal and noncommercial use under the [PolyForm Noncommercial License 1.0.0](./LICENSE). Recruiters, hiring managers, and interviewers are explicitly permitted to view, clone, and run this repository (and any project built from it) locally to evaluate **Noah Dunning** as a candidate.
 
 ---
 
-## Quick Start
+## How It Helps You Build
 
-- **For Non-Technical Friends (Zero Git Required):** Click **Code -> Download ZIP** on GitHub, unzip anywhere, and open **`START-HERE.md`** or double-click **`guide.html`** in your browser (flip the top switch to **Simple Mode**).
-- **For Developers & New Projects:** Click **Use this template** on GitHub (or `git clone`), open the folder in your AI coding harness (Google Antigravity, Claude Code, Codex, Cursor, or VS Code), and say *"Help me set this up"* or state what you want to build in plain English.
+Most AI chats start strong and slowly get messy: the AI forgets your rules, guesses requirements instead of asking, breaks old files, or mixes private data with things you want to share. This folder fixes that automatically with plain-text instructions and 9 built-in playbooks:
 
----
-
-## Cross-Harness & Cross-OS Compatibility
-
-| AI Tool / Harness | Root Entrypoint | Skills Discovery | Works Out of the Box? |
-| :--- | :--- | :--- | :---: |
-| **Google Antigravity** | `AGENTS.md` (native) | `.agents/skills/*/SKILL.md` | Yes |
-| **Claude Code** | `CLAUDE.md` (`@AGENTS.md` 1-line pointer — works on old & new versions) | `.agents/skills/` + `CLAUDE.md` | Yes |
-| **OpenAI Codex / ChatGPT Desktop** | `AGENTS.md` (native) | `.agents/skills/*/SKILL.md` | Yes |
-| **Cursor** | `AGENTS.md` (native) | `.agents/skills/*/SKILL.md` | Yes |
-| **GitHub Copilot** | `AGENTS.md` (native) | `.agents/skills/*/SKILL.md` | Yes |
-| **Local Harnesses (`Pi` / LM Studio)** | `AGENTS.md` (plain Markdown) | Folder-based `SKILL.md` | Yes |
+1. **Researches and fact-checks before guessing:** Checks multiple independent sources, flags questionable claims for you to review, and generates a fair `ATTRIBUTION.md` when you want to publish your work.
+2. **Interviews you and refines the plan until you're happy:** Asks clear questions one at a time (with recommended defaults) and repeats the plan review until you are satisfied — before writing code or changing files.
+3. **Builds cleanly and proves it works:** Writes small, focused pieces with tests first, runs a fresh second-pass review to strip out bloat, and proves everything runs before saying "done."
+4. **Keeps private data out of public folders:** Separates fake demo data (`data/sample/`) from real personal files (`data/private/`, automatically hidden from GitHub) and checks for leaked secrets or unsafe third-party skills.
+5. **Checks that the whole project stays aligned:** Can audit your entire folder read-only to catch stale docs, broken links, or scope drift before they slow you down.
 
 ---
 
-## What's Inside
+## Works With Any AI Tool — Switch Anytime
 
-- `START-HERE.md` & `guide.html` — Dual-mode entry point (offline visual dashboard with live **Simple Mode <-> Full X-Ray Mode** switch and copy-paste starter prompts).
-- `AGENTS.md` & `CLAUDE.md` — Thin canonical router + 1-line cross-harness pointer.
-- `.agents/skills/` — **8 zero-dependency auto-triggering skills** with natural-speech triggers:
-  1. `evidence-based-research` — Cross-verified, anti-echo-chamber multi-source research (4-bucket report + Audit Queue) and single-source Congruence Audits (*"does this video/article hold up?"*).
-  2. `design-interview` — Portable spec & decision-tree interviewer (defers cleanly to native `/grill-me` on Antigravity).
-  3. `workspace-architect` — Lifespan doc hygiene, **Level Set** (*"what's going on here again?"*), **Safe Migration Mode** (`legacy/` quarantine for existing messy setups), **Post-Workflow Retro & Skillify**, **Walk Test**, **Markdown Mutation Test**, and **6-Month Anti-Hobbling A/B Audit**.
-  4. `tdd-and-minimal-code` — Test-first vertical slices, YAGNI minimalism, and root-cause debugging.
-  5. `deslop-and-review` — **Two-Desk Fresh Review** (Spec Reviewer + Standards & Smells Reviewer).
-  6. `verify-work` — Proof-before-done checks, per-app verification generator, **Merge Danger** card, and automatic finished-plan archive prompt.
-  7. `security-audit` — Two-pass adversarial security review + third-party `SKILL.md` supply-chain audit.
-  8. `onboard-workspace` — Guided plain-English setup checking Local Agent Harness vs. Web Chat (with honest upsides/downsides), Safe Migration for messy folders, and Simple vs. Full depth preference.
-- `docs/` — Lifespan-sorted documentation (`active/`, `decisions/`, `reference/` including `GLOSSARY.md`, and `archive/` stamped `ARCHIVED — DO NOT FOLLOW`).
-- `data/sample/` vs. `data/private/` — Built-in separation keeping public demo data on GitHub while `.gitignore` blocks real personal numbers.
-- `optional-modules/` — Dormant plug-in guides (Frontend UI anti-slop, Visual Architecture/Excalidraw, Research MCPs, Google Colab GPU) kept strictly out of the zero-dependency core.
+Everything in this folder is **plain text (Markdown) and Git** with zero required software installs (no Python, Node.js, or special paid apps needed to open it).
+
+- **Use it on Windows, macOS, or Linux** without broken shortcuts or line-ending bugs.
+- **Switch AI tools or models whenever you want** — Google Antigravity, Claude Code, OpenAI Codex / ChatGPT Desktop, Cursor, GitHub Copilot, or local models — without starting your setup over.
 
 ---
 
-## License & Attribution
+## 3-Minute Quick Start
 
-- **License:** [PolyForm Noncommercial License 1.0.0](./LICENSE) + explicit **Candidate Evaluation Permission** for recruiters and hiring managers. Personal, hobby, educational, and noncommercial use by individuals and friends is freely permitted; commercial use requires permission.
-- **Attribution:** All files in this repository are clean-room original works inspired by open-source pioneers, peer-reviewed research, and community educators — see [ATTRIBUTION.md](./ATTRIBUTION.md) for full credit.
+### For Everyday Users & Non-Technical Friends (Zero Git Needed)
+1. Click the green **Code** button above -> **Download ZIP**, and unzip it into a normal folder on your computer.
+2. Double-click **`guide.html`** to open the offline visual guide in your web browser (works completely offline), or read **[START-HERE.md](./START-HERE.md)**.
+3. Open this folder in an AI app that can read local folders (such as **Google Antigravity**, Claude Desktop Code tab, or ChatGPT Desktop) and type:
+   > **`Help me set this up.`**
+
+The AI will walk you through setup one plain-English question at a time (including safely cleaning up an existing messy folder without deleting anything).
+
+### For Developers & New Projects (GitHub Template)
+1. Click **Use this template** on GitHub -> clone the new repo into a local folder outside OneDrive/Dropbox (e.g., `~/Projects/` or `C:\Users\<you>\Projects\`).
+2. Open the folder in your AI coding tool and describe what you want to build in plain English — the rules and playbooks trigger automatically.
+
+---
+
+## What Belongs Here vs. What Doesn't (Scope)
+
+- **In Scope:** Building any structured project with AI — apps, websites, scripts, research reports, or plans. It works for code and non-code projects alike, and is built to handle **software projects best**.
+- **Out of Scope:** This template is the **workbench** for building things, not a pre-stuffed personal life tracker, daily habit coach, or private diary. *(Want to build a habit tracker, budget tool, or meal planner? Use this workbench to build it cleanly in its own separate repo!)*
+
+---
+
+## Go Deeper ("Under the Hood")
+
+- **Full Technical Explainer:** Architecture diagram, empirical research citations (`arXiv`), cross-tool compatibility table, and complete breakdown of all 9 skills -> **[docs/reference/architecture.md](./docs/reference/architecture.md)**
+- **Switching AI Tools & Multi-Account Git Setup:** **[docs/reference/cross-harness-guide.md](./docs/reference/cross-harness-guide.md)**
+- **Optional Add-Ons (UI, Diagrams, Research Tools, Cloud GPU):** **[optional-modules/README.md](./optional-modules/README.md)**
+- **Credits & License:** **[ATTRIBUTION.md](./ATTRIBUTION.md)** and **[LICENSE](./LICENSE)**

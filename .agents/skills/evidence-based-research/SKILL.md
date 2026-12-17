@@ -46,9 +46,10 @@ Use when investigating a new topic, playlist, tool comparison, or architecture q
    - **Bucket 3 — Notable Tools, Repos & Skills Catalog:** Exact links, dependencies, tradeoffs, and a mandatory **supply-chain reminder** (verify exact repo owner and inspect code/`SKILL.md` before adopting — see `.agents/skills/security-audit/SKILL.md`).
    - **Bucket 4 — Out-of-Scope Parking Lot:** Useful tangential discoveries captured cleanly so nothing is lost without derailing the main decision.
 
-5. **Actionable Handoff:**
+5. **Publish-Ready Attributions & Actionable Handoff:**
+   - **Generate Fair Attributions (`ATTRIBUTION.md`):** Whenever research feeds into a shareable or publishable project, create or update a clean 3-part `ATTRIBUTION.md` crediting (1) open-source repositories/tools (exact repo owner + license), (2) academic papers and technical articles, and (3) video/community educators — clearly separating clean-room original work from any directly adapted code so the project can be published fairly and legally.
    - Invite the user to review and comment on the **Audit Queue** first.
-   - Once priorities are settled, transition cleanly into `.agents/skills/design-interview/SKILL.md` (or native `/grill-me` on Antigravity) to lock down an implementation plan before building anything.
+   - Once priorities are settled, transition cleanly into `.agents/skills/interview-and-plan/SKILL.md` to lock down an approved implementation plan before building anything.
 
 ---
 

@@ -4,7 +4,7 @@
 
 ## Purpose
 
-A cross-OS (Windows, macOS, Linux), model-agnostic AI software workspace starter built on open Markdown standards (`AGENTS.md` + `.agents/skills/`). Customize this one-sentence summary and the Commands block below whenever spawning a new project.
+A cross-OS (Windows, macOS, Linux), model-agnostic project workspace template built on plain Markdown (`AGENTS.md` + `.agents/skills/`) — designed to make building structured projects with AI faster and more reliable (engineered for software first; not a personal life/habit OS) while letting you switch AI harnesses anytime. Customize this one-sentence summary and the Commands block below whenever spawning a new project.
 
 ## Commands
 
@@ -34,7 +34,8 @@ A cross-OS (Windows, macOS, Linux), model-agnostic AI software workspace starter
 | :--- | :--- | :--- |
 | First-time setup or cleaning an existing messy workspace | `.agents/skills/onboard-workspace/SKILL.md` | `docs/archive/`, `optional-modules/` |
 | Deep research, analyzing playlists/videos/papers, or auditing a new source against prior findings | `.agents/skills/evidence-based-research/SKILL.md` | `docs/archive/` |
-| Planning a new project or ambiguous feature | `.agents/skills/design-interview/SKILL.md` (defer to native `/grill-me` on Antigravity) | `docs/archive/` |
+| Planning a new project, ambiguous feature, or architecture change | `.agents/skills/interview-and-plan/SKILL.md` | `docs/archive/` |
+| Checking if docs, scope, links, and repo files are aligned | `.agents/skills/project-alignment-audit/SKILL.md` | `docs/archive/` |
 | Implementing features or fixing bugs | `.agents/skills/tdd-and-minimal-code/SKILL.md` + `docs/reference/GLOSSARY.md` | `docs/archive/`, `optional-modules/` |
 | Reviewing finished code or cleaning AI slop | `.agents/skills/deslop-and-review/SKILL.md` (run in fresh pass) | Implementer scratch history |
 | Proving a build works or checking merge safety | `.agents/skills/verify-work/SKILL.md` | `docs/archive/` |
