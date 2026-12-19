@@ -49,7 +49,7 @@ Never push directly to `main`. Always start every copy-paste terminal handoff bl
 1. **Commit on a Clean Feature Branch:** Create a descriptive branch (`feat/<topic>`, `fix/<topic>`, or `docs/<topic>`), run `git status` first, and stage **only** the specific files changed for this task (avoid blind `git add -A`) so unrelated uncommitted work from another chat is never accidentally swept into the commit. Commit with a Conventional Commit title (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`).
 2. **Provide a Ready-to-Paste PR Handoff:** Give the user:
    - The exact push block starting with `cd <repo-path>` followed by `git push -u origin <branch>`.
-   - A clear, reviewer-ready **PR Title & Markdown Description** (`## Summary`, `## What Changed`, `## Verification`) ready to copy into GitHub before clicking **Create pull request -> Merge pull request -> Delete branch**.
+   - A clear, reviewer-ready **PR Title** and **PR Description** (`## Summary`, `## What Changed`, `## Verification`) in **two separate copyable code blocks** so each pastes directly into GitHub before clicking **Create pull request -> Merge pull request -> Delete branch**.
 3. **Provide the Local Sync Cleanup:** Remind the user to sync their local checkout back to `main` afterwards (starting with `cd <repo-path>`):
    - `cd <repo-path>`
    - `git checkout main`
