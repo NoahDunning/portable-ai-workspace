@@ -27,6 +27,7 @@ Hunt strictly for AI-generated slop and structural decay:
 3. **Type & Safety Bypasses:** Flag lazy casts (`as any`, `# type: ignore`, disabled lint rules) used to hide real type errors instead of fixing them.
 4. **Complexity & Nesting:** Simplify deeply nested conditionals with early returns or clean declarative lookup tables.
 5. **Structural Smells:** Flag both extremes — (a) tangled modules where changing one feature leaks into unrelated files, and (b) over-fragmentation where understanding one simple flow requires opening 6 tiny files.
+6. **Markdown & Skill Doc Slop:** When reviewing docs or skill diffs, flag over-escaped punctuation (e.g., `\$` in plain Markdown), hardcoded local machine paths (`C:\Users\...`, `/Users/...`), stale counts across `README.md` or `AGENTS.md`, and filler prose.
 
 ## Guardrails & Output Format
 
