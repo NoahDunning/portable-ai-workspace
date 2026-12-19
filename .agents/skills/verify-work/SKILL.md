@@ -45,12 +45,13 @@ After verification succeeds, inspect `docs/active/`:
 
 ## 5. Safe Git Feature-Branch, PR & Local Sync Flow
 
-Never push directly to `main`. Whenever verified changes are ready to publish to GitHub:
+Never push directly to `main`. Always start every copy-paste terminal handoff block (both the `git push` block and the local sync cleanup block) with `cd <repo-path>` so commands run in the right folder regardless of where the user's terminal is open. Whenever verified changes are ready to publish to GitHub:
 1. **Commit on a Clean Feature Branch:** Create a descriptive branch (`feat/<topic>`, `fix/<topic>`, or `docs/<topic>`), run `git status` first, and stage **only** the specific files changed for this task (avoid blind `git add -A`) so unrelated uncommitted work from another chat is never accidentally swept into the commit. Commit with a Conventional Commit title (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`).
 2. **Provide a Ready-to-Paste PR Handoff:** Give the user:
-   - The exact push command (`git push -u origin <branch>`).
+   - The exact push block starting with `cd <repo-path>` followed by `git push -u origin <branch>`.
    - A clear, reviewer-ready **PR Title & Markdown Description** (`## Summary`, `## What Changed`, `## Verification`) ready to copy into GitHub before clicking **Create pull request -> Merge pull request -> Delete branch**.
-3. **Provide the 3-Line Local Sync Cleanup:** Remind the user to sync their local checkout back to `main` afterwards:
+3. **Provide the Local Sync Cleanup:** Remind the user to sync their local checkout back to `main` afterwards (starting with `cd <repo-path>`):
+   - `cd <repo-path>`
    - `git checkout main`
    - `git pull`
    - `git branch -d <branch>`
