@@ -41,6 +41,10 @@ The AI will walk you through setup one plain-English question at a time (includi
 1. Click **Use this template** on GitHub -> clone the new repo into a local folder outside OneDrive/Dropbox (e.g., `~/Projects/` or `C:\Users\<you>\Projects\`).
 2. Open the folder in your AI coding tool and describe what you want to build in plain English — the rules and playbooks trigger automatically.
 
+> **Publishing a project built from this workspace?**
+> - **Noncommercial use only:** Keep [LICENSE](./LICENSE) and [ATTRIBUTION.md](./ATTRIBUTION.md) intact (never delete or replace `LICENSE`). Commercial use is not permitted under PolyForm Noncommercial 1.0.0.
+> - **Make the README yours:** When publishing your own noncommercial project on GitHub, replace `README.md` with your project's description and keep a short link to `./LICENSE` and `./ATTRIBUTION.md` so visitors don't mistake your project for this template.
+
 ---
 
 ## What Belongs Here vs. What Doesn't (Scope)
@@ -54,5 +58,5 @@ The AI will walk you through setup one plain-English question at a time (includi
 
 - **Full Technical Explainer:** Architecture diagram, empirical research citations (`arXiv`), cross-tool compatibility table, and complete breakdown of all 9 skills -> **[docs/reference/architecture.md](./docs/reference/architecture.md)**
 - **Switching AI Tools & Multi-Account Git Setup:** **[docs/reference/cross-harness-guide.md](./docs/reference/cross-harness-guide.md)**
-- **Optional Add-Ons (UI, Diagrams, Research Tools, Cloud GPU):** **[optional-modules/README.md](./optional-modules/README.md)**
+- **Optional Add-Ons (UI, Diagrams, Research Tools, Cloud GPU, AI Evals):** **[optional-modules/README.md](./optional-modules/README.md)**
 - **Credits & License:** **[ATTRIBUTION.md](./ATTRIBUTION.md)** and **[LICENSE](./LICENSE)**

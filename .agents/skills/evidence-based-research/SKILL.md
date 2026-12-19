@@ -30,6 +30,7 @@ Use when investigating a new topic, playlist, tool comparison, or architecture q
 2. **Extract Primary Sources Completely:**
    - Pull full transcripts, descriptions, linked repositories, and primary docs — never rely solely on video titles, thumbnails, or search snippets.
    - When extracting many independent sources, fan out in **parallel read-only batches** and save raw extraction notes cleanly in scratch/temporary notes so nothing is lost to context truncation.
+   - **Long Playlist / Quota-Saver Funnel:** For large playlists (20+ videos) or tight token budgets, run a metadata-only Stage 1 inventory first (title, channel, date, duration, and URL mapped to topics/modules), then deep-extract full transcripts module-by-module — or accept raw first-pass extractions staged in a dedicated `inbox/<topic>/` folder from an external AI app, clearly marked **unverified** until audited via 4-way cross-verification and promoted to durable research notes.
 
 3. **Run 4-Way Cross-Verification (Anti-Echo-Chamber Rule):**
    - **Independent-Source Counting:** Count corroboration strictly by **independent creators, organizations, or studies**, never by raw link or video count. A claim repeated 10 times by the same author or channel counts as **1 source**, not 10.

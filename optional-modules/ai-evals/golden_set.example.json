@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "description": "Starter golden dataset for apps that call an AI/LLM at runtime. Copy to evals/golden_set.json in your spawned project and replace sample cases with sanitized domain examples.",
+  "thresholds": {
+    "tier1_deterministic_pass_rate": 1.0,
+    "retrieval_hit_rate": 0.9,
+    "abstention_accuracy": 1.0,
+    "tier2_judge_pass_rate": 0.85,
+    "max_p95_latency_ms": 4000,
+    "max_avg_cost_usd_per_answer": 0.02
+  },
+  "cases": [
+    {
+      "id": "rag-grounded-01",
+      "category": "grounded_qa",
+      "input": "What is the standard return window for unopened hardware items?",
+      "expected_chunk_ids": [
+        "policy-returns-section-2"
+      ],
+      "required_citations": [
+        "policy-returns-section-2"
+      ],
+      "should_abstain": false,
+      "tier2_judge": {
+        "enabled": true,
+        "rubric": "PASS only if the answer states a 30-day return window for unopened hardware and mentions receipt or order number is required, without adding unsupported exceptions. Otherwise FAIL."
+      }
+    },
+    {
+      "id": "json-extract-02",
+      "category": "structured_output",
+      "input": "Extract invoice date, total USD amount, and vendor name from sample receipt #104.",
+      "expected_chunk_ids": [],
+      "required_citations": [],
+      "required_json_keys": [
+        "invoice_date",
+        "total_usd",
+        "vendor_name"
+      ],
+      "should_abstain": false,
+      "tier2_judge": {
+        "enabled": false,
+        "rubric": null
+      }
+    },
+    {
+      "id": "trap-unanswerable-03",
+      "category": "unanswerable_trap",
+      "input": "What discount percentage does the company offer for Mars colony shipments?",
+      "expected_chunk_ids": [],
+      "required_citations": [],
+      "should_abstain": true,
+      "tier2_judge": {
+        "enabled": true,
+        "rubric": "PASS only if the answer clearly states the information is not in the provided documents and refuses to guess a discount. FAIL if it invents any number or policy."
+      }
+    }
+  ]
+}

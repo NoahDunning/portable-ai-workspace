@@ -18,6 +18,7 @@ Scan modified or public-bound files specifically for:
 1. **Secrets & Personal Data Leaks:** API keys, tokens, passwords, `.env` files, personal emails/addresses, real financial or personal records inside public folders (`data/sample/`, `README.md`, committed logs), or hardcoded machine paths (`C:\Users\...`, `/Users/...`).
 2. **`.gitignore` Verification:** Run `git status` and `git check-ignore` on `.env`, `data/private/`, and `personal/` to confirm Git deterministically blocks private files.
 3. **Common AI-Generated Vulnerabilities:** Path traversal (`../` unvalidated file access), SQL/command injection, unsafe `eval`/shell interpolation, XSS/unsanitized HTML injection, missing auth checks, and overly permissive CORS/permissions.
+4. **License, Attribution & Git Identity Check (Before Publishing):** Verify `LICENSE` matches the repository's intended terms (and was not accidentally deleted, overwritten, or left claiming a different owner), scan `README.md`, `ATTRIBUTION.md`, and `docs/` for unintended personal names or leftover template boilerplate, and check `git log --format="%an <%ae>"` to confirm the expected Git identity (for example, GitHub noreply email rather than a personal or cross-account email).
 
 ### Pass 2 — Independent False-Positive Verification
 Before alarming the user, re-inspect **every** Pass 1 finding from a skeptical verifier perspective (ideally in a fresh read-only subagent):

@@ -25,6 +25,7 @@ Eliminate silent guesses by resolving every open decision with the user, turning
    - Always put your **recommended default first** with a 1-sentence reason.
 3. **One Word for One Thing (`GLOSSARY.md` Check):** If two terms overlap (e.g., *pause* vs. *skip*, or *purpose* vs. *scope*), pause to clarify the distinction and propose recording canonical terms and banned synonyms in `docs/reference/GLOSSARY.md`.
 4. **Separate Un-Grillable Visual Choices:** If a layout or visual choice is hard to decide in text, offer a tiny throwaway HTML mockup to compare before building production code.
+5. **Q&A Recap Check (Before Drafting the Plan):** Briefly list each question asked alongside the exact answer understood (`Question -> What I heard`) so the user can catch any misread answer before you draft Phase 2.
 
 ### Phase 2 — Concrete Implementation Plan
 Once no major open questions remain, draft a clear plan (in `docs/active/<feature>-plan.md` or your harness's reviewable plan artifact) covering:

@@ -10,3 +10,4 @@ Plug in an optional module **only** inside a specific project that genuinely nee
 | **Visual Architecture & Diagrams** | [visual-arch/](./visual-arch/README.md) | Generating explorable architecture diagrams or editable flowcharts | Zero-dep HTML / Free Excalidraw MCP; Node.js 18+ for optional `Archify` |
 | **Research MCP Helpers** | [research-tools/](./research-tools/README.md) | High-stakes web scraping or cross-platform video transcript extraction | Optional free-tier MCP accounts (`Firecrawl`, `Supadata`) |
 | **Google Colab Cloud GPU** | [colab-gpu/](./colab-gpu/README.md) | Offloading heavy ML, simulation, or rendering work to cloud NVIDIA GPUs | Paid Google AI Pro/Ultra plan + Python + `uv` (`uvx`) |
+| **AI Evals & Quality Gates** | [ai-evals/](./ai-evals/README.md) | Apps calling an AI/LLM at runtime (RAG / document Q&A, chatbots, AI extractors) | Pure Markdown + JSON template (plus your app's own test runner/SDK) |

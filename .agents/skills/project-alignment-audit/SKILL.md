@@ -20,10 +20,12 @@ Never edit or delete files during the audit pass. Inspect the repository read-on
 1. **Layer 1 — Scope & Purpose Alignment:**
    - Read `AGENTS.md` (`Purpose`), `README.md`, and `docs/decisions/`.
    - Check whether folders, skills, modules, and features still fit the project's stated goal and boundaries. Flag anything off-scope or messaging that no longer reflects what the project actually does.
+   - In public or shareable template repositories, flag leftover private-chat wording (e.g., internal phase labels like `"Phase 1"`) or owner-specific phrasing that does not belong in a generic public template.
 2. **Layer 2 — Docs vs. Reality Drift:**
    - Check counts (number of skills, modules, endpoints, or steps) across `README.md`, `START-HERE.md`, `guide.html`, `docs/`, and ADRs against the actual files on disk.
    - Search for references to deleted, renamed, or moved files/skills.
    - Verify every relative Markdown link (`[text](./path)` or `[text](path)`) points to an existing file.
+   - Flag long single-line Mermaid flowchart/diagram node labels (> ~24 characters per line) that clip inside GitHub's fixed-width Mermaid boxes (recommend short 2-line Mermaid Markdown strings without HTML tags).
 3. **Layer 3 — Naming & Terminology Consistency (`GLOSSARY.md`):**
    - Compare key docs and symbols against `docs/reference/GLOSSARY.md`.
    - Flag banned synonyms, inconsistent feature names, or conflicting labels.
@@ -31,6 +33,7 @@ Never edit or delete files during the audit pass. Inspect the repository read-on
    - Confirm root `AGENTS.md` stays <=120 lines (thin router, not a manual).
    - Check `docs/active/` for completed plans that should be stamped `ARCHIVED — DO NOT FOLLOW` and moved to `docs/archive/`.
    - Check for `CRLF` line endings on tracked text files, Windows symlinks, or obvious public-vs-private boundary slips (e.g., personal emails, local user paths, or real data outside `data/private/`).
+   - Explicitly scan tracked Markdown and skill files for hardcoded machine paths or local URI links (`file:///`, `C:\Users\`, `C:/Users/`, or `/Users/`) that break on GitHub Web, macOS, and Linux.
 
 ## Output Format
 
