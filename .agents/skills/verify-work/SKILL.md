@@ -18,13 +18,14 @@ Never claim *"Done!"* or *"Tests pass!"* without concrete, freshly executed evid
 If this repository is a newly spawned software app and `docs/reference/verification.md` does not exist yet, generate it once defining:
 - How to boot/build the app cleanly on Windows, macOS, and Linux (using `data/sample/`).
 - Exact automated test, lint, and typecheck commands.
+- For apps calling an AI/LLM at runtime (e.g., RAG or chatbot features), include the AI eval scorecard command and threshold gates (see `optional-modules/ai-evals/README.md`).
 - Real user flows to exercise (CLI commands, API checks, or browser UI screens) and what proof artifacts (command outputs, screenshots) prove success.
 
 ## 2. Proof-Before-Done Execution Checklist
 
 Before reporting completion on any change:
-1. **Run Objective Checks:** Execute tests, linters, typecheckers, or deterministic file/schema checks and inspect the actual exit code and output.
-2. **Exercise the Real Surface:** For web/UI apps, open the running app in a browser (or headless test) to verify layout, interactions, and zero console errors — don't rely on unit tests alone.
+1. **Run Objective Checks:** Execute tests, linters, typecheckers, or deterministic file/schema checks — plus the project's AI eval scorecard (`optional-modules/ai-evals/README.md`) if the app calls an AI/LLM at runtime — and inspect the actual exit code and output.
+2. **Exercise the Real Surface:** For web/UI apps, open the running app in a browser (or headless test) to verify layout, interactions, and zero console errors — don't rely on unit tests alone. For browser or web-UI edits (settings, forms, custom skills), full-page reload and re-open the saved item to confirm persistence — never trust an in-place "Saved" toast alone.
 3. **Check Cross-OS & Git Hygiene:** Confirm clean `git status`, `LF` line endings, and zero staged files from `.env`, `data/private/`, or `personal/`.
 
 ## 3. Merge Danger Card (Before Committing / Merging Non-Trivial Changes)
@@ -45,7 +46,7 @@ After verification succeeds, inspect `docs/active/`:
 ## 5. Safe Git Feature-Branch, PR & Local Sync Flow
 
 Never push directly to `main`. Whenever verified changes are ready to publish to GitHub:
-1. **Commit on a Clean Feature Branch:** Create a descriptive branch (`feat/<topic>`, `fix/<topic>`, or `docs/<topic>`) and commit with a Conventional Commit title (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`).
+1. **Commit on a Clean Feature Branch:** Create a descriptive branch (`feat/<topic>`, `fix/<topic>`, or `docs/<topic>`), run `git status` first, and stage **only** the specific files changed for this task (avoid blind `git add -A`) so unrelated uncommitted work from another chat is never accidentally swept into the commit. Commit with a Conventional Commit title (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`).
 2. **Provide a Ready-to-Paste PR Handoff:** Give the user:
    - The exact push command (`git push -u origin <branch>`).
    - A clear, reviewer-ready **PR Title & Markdown Description** (`## Summary`, `## What Changed`, `## Verification`) ready to copy into GitHub before clicking **Create pull request -> Merge pull request -> Delete branch**.
@@ -53,3 +54,4 @@ Never push directly to `main`. Whenever verified changes are ready to publish to
    - `git checkout main`
    - `git pull`
    - `git branch -d <branch>`
+4. **Closing Archive & Retro Prompt:** End every PR handoff with a brief closing prompt (reinforcing Section 4) asking (a) whether any finished plan in `docs/active/` should be stamped `ARCHIVED — DO NOT FOLLOW` and moved to `docs/archive/`, and (b) whether any repeated friction from the session is worth updating or turning into a skill.
