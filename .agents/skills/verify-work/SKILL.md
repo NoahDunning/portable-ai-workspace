@@ -26,7 +26,7 @@ If this repository is a newly spawned software app and `docs/reference/verificat
 Before reporting completion on any change:
 1. **Run Objective Checks:** Execute tests, linters, typecheckers, or deterministic file/schema checks — plus the project's AI eval scorecard (`optional-modules/ai-evals/README.md`) if the app calls an AI/LLM at runtime — and inspect the actual exit code and output.
 2. **Exercise the Real Surface:** For web/UI apps, open the running app in a browser (or headless test) to verify layout, interactions, and zero console errors — don't rely on unit tests alone. For browser or web-UI edits (settings, forms, custom skills), full-page reload and re-open the saved item to confirm persistence — never trust an in-place "Saved" toast alone.
-3. **Check Cross-OS & Git Hygiene:** Confirm clean `git status`, `LF` line endings, and zero staged files from `.env`, `data/private/`, or `personal/`.
+3. **Check Cross-OS & Git Hygiene:** Confirm clean `git status`, `LF` line endings, zero staged files from `.env`, `data/private/`, or `personal/`, and that `git config user.name` and `git config user.email` match the repository's intended account before committing (preventing personal/work email leaks in commit history).
 
 ## 3. Merge Danger Card (Before Committing / Merging Non-Trivial Changes)
 
