@@ -2,9 +2,10 @@
 name: project-alignment-audit
 description: >-
   Use when the user asks "check if everything is aligned", "audit for drift",
-  "are all my docs and files in sync?", "alignment check", or before major
-  releases or refactors (not on tiny 1-line edits). Runs a read-only 4-layer
-  alignment audit and waits for approval before fixing anything.
+  "are all my docs and files in sync?", "alignment check", upfront while
+  planning a new skill, module, or cross-doc change, or before major releases
+  or refactors (not on tiny 1-line edits). Runs a read-only 4-layer alignment
+  audit and waits for approval before fixing anything.
 ---
 
 # Project Alignment Audit (Read-Only 4-Layer Drift Check)

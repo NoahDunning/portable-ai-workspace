@@ -19,7 +19,7 @@ Eliminate silent guesses by resolving every open decision with the user, turning
 ## Protocol (Repeat Until Satisfied)
 
 ### Phase 1 — Decision-Tree Interview
-1. **Read First, Ask Second:** If a fact can be answered by reading the existing repository (`AGENTS.md`, `docs/`, source files), inspect the repo first instead of asking the user.
+1. **Read First, Ask Second (Upfront Alignment Check):** If a fact can be answered by reading the existing repository (`AGENTS.md`, `docs/`, source files), inspect the repo first instead of asking the user. When planning a new skill, optional module, or cross-doc/structural change, run a quick read-only `.agents/skills/project-alignment-audit/SKILL.md` pass upfront during planning so any pre-existing drift can be bundled cleanly before editing.
 2. **Walk One Branch at a Time:** Identify unresolved decisions (scope, audience, edge cases, failure modes, data privacy, UI/UX tradeoffs, reversibility).
    - Ask **one focused question at a time** (use your harness's interactive question UI when available, or numbered plain text otherwise).
    - Always put your **recommended default first** with a 1-sentence reason.

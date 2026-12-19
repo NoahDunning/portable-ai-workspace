@@ -43,4 +43,4 @@ Save the user's 2-line choice into gitignored `.workspace-mode.local.md` (so per
 
 ## Step 5 — Optional Modules (Only If Needed)
 
-Keep `optional-modules/` dormant unless they mention building a web UI (`frontend-ui/`), interactive diagrams (`visual-arch/`), high-stakes web/video research (`research-tools/`), or cloud GPU workloads (`colab-gpu/`).
+Keep `optional-modules/` dormant unless they mention building a web UI (`frontend-ui/`), interactive diagrams (`visual-arch/`), high-stakes web/video research (`research-tools/`), cloud GPU workloads (`colab-gpu/`), apps calling an AI/LLM at runtime (`ai-evals/`), or a separate private personal/career Context Hub repo (`context-hub/`).

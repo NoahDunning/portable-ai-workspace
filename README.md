@@ -58,5 +58,5 @@ The AI will walk you through setup one plain-English question at a time (includi
 
 - **Full Technical Explainer:** Architecture diagram, empirical research citations (`arXiv`), cross-tool compatibility table, and complete breakdown of all 9 skills -> **[docs/reference/architecture.md](./docs/reference/architecture.md)**
 - **Switching AI Tools & Multi-Account Git Setup:** **[docs/reference/cross-harness-guide.md](./docs/reference/cross-harness-guide.md)**
-- **Optional Add-Ons (UI, Diagrams, Research Tools, Cloud GPU, AI Evals):** **[optional-modules/README.md](./optional-modules/README.md)**
+- **Optional Add-Ons (UI, Diagrams, Research Tools, Cloud GPU, AI Evals, Private Context Hub):** **[optional-modules/README.md](./optional-modules/README.md)**
 - **Credits & License:** **[ATTRIBUTION.md](./ATTRIBUTION.md)** and **[LICENSE](./LICENSE)**

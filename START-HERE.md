@@ -50,13 +50,13 @@ Nothing is hidden from you. Here is every real moving part inside this repositor
 | `CLAUDE.md` | 1-line `@AGENTS.md` pointer giving old and new Claude Code versions identical instructions with zero duplication and zero Windows symlinks. |
 | `.agents/skills/*/SKILL.md` | 9 zero-dependency, auto-triggering open-standard skills (`evidence-based-research`, `interview-and-plan`, `project-alignment-audit`, `workspace-architect`, `tdd-and-minimal-code`, `deslop-and-review`, `verify-work`, `security-audit`, `onboard-workspace`). |
 | `docs/active/` | Living in-flight plans (prompted to archive automatically when finished). |
-| `docs/decisions/` | Short Architecture Decision Records (`YYYY-MM-DD-topic.md`) explaining *what + why*. |
+| `docs/decisions/` | Short Architecture Decision Records (`0001-topic.md` via `0000-adr-template.md`) explaining *what + why*. |
 | `docs/reference/` | Evergreen architecture explainer (`architecture.md`), `GLOSSARY.md`, and cross-harness switching guide. |
 | `docs/archive/` | Historical finished work explicitly stamped `ARCHIVED — DO NOT FOLLOW`. |
 | `data/sample/` vs. `data/private/` | Public fake demo datasets (`data/sample/`) vs. strictly gitignored real personal numbers (`data/private/`). |
 | `personal/` & `legacy/` | Strictly gitignored local scratchpad (`personal/`) and non-destructive Safe Migration quarantine (`legacy/`). |
 | `.gitattributes`, `.gitignore`, `.env.example`, `.vscode/settings.json` | Cross-OS `LF` line-ending hygiene, secret blocking, and clean VS Code defaults. |
-| `optional-modules/` | Dormant plug-in guides (Frontend UI anti-slop, Visual Diagrams/Excalidraw, Research MCPs, Google Colab GPU, AI Evals) with zero core dependencies. |
+| `optional-modules/` | Dormant plug-in guides (Frontend UI anti-slop, Visual Diagrams/Excalidraw, Research MCPs, Google Colab GPU, AI Evals, Private Context Hub) with zero core dependencies. |
 
 ### Developer Quick Start (GitHub Template)
 1. Click **Use this template** on GitHub -> clone locally into a clean non-OneDrive folder (e.g., `~/Projects/` or `C:\Users\<you>\Projects\`).

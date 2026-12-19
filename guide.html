@@ -438,8 +438,8 @@
           </tr>
           <tr>
             <td><code>verify-work</code></td>
-            <td>"prove it works", "is this safe to merge?", before claiming done</td>
-            <td>Proof-before-done checks, per-app <code>verification.md</code>, Merge Danger card, automatic finished-plan archive prompt.</td>
+            <td>"prove it works", "is this safe to merge?", "push this to GitHub", "open a PR", before claiming done</td>
+            <td>Proof-before-done checks, per-app <code>verification.md</code>, Merge Danger card, safe feature-branch PR &amp; local sync handoff, automatic finished-plan archive prompt.</td>
           </tr>
           <tr>
             <td><code>security-audit</code></td>
@@ -616,7 +616,7 @@
           badge: "Public vs. Private Split",
           summary: "Fake sanitized demo datasets (tracked in Git) vs. real personal data (strictly gitignored).",
           why: "Lets anyone cloning a project run it immediately with realistic sample data while guaranteeing real private numbers never touch GitHub.",
-          rule: "Back up real data/private/ files outside Git (e.g., OneDrive or future encrypted server)."
+          rule: "Back up real data/private/ files outside Git (e.g., OneDrive or personal encrypted server)."
         },
         {
           path: ".gitattributes & .gitignore",
@@ -628,7 +628,7 @@
         {
           path: "optional-modules/",
           badge: "Dormant Plug-In Shelf",
-          summary: "Opt-in guides for Frontend UI anti-slop, Excalidraw/Archify diagrams, Firecrawl/Supadata MCPs, Google Colab GPU offload, and AI Evals.",
+          summary: "Opt-in guides for Frontend UI anti-slop, Excalidraw/Archify diagrams, Firecrawl/Supadata MCPs, Google Colab GPU offload, AI Evals, and a separate Private Context Hub.",
           why: "Keeps your core workspace 100% zero-dependency (no Node.js or Python needed) until a specific project actually requires them.",
           rule: "Plug in per project; unplug cleanly anytime."
         }

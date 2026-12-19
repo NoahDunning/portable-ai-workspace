@@ -53,11 +53,7 @@ Instead:
 
 ## 4. Optional: Separate Private Context Hub (The 2-Repo Pattern)
 
-This template stays focused on **one project per repository** so spawned projects stay lean and safe to share publicly. If you also want a durable home for personal AI preferences, cross-project notes, and rough project ideas, keep a **separate Private GitHub repository** alongside your project repos:
+This template stays focused on **one project per repository** so spawned software repos stay lean and safe to share publicly. If you also want a durable home for personal AI preferences, career summaries, and rough project ideas, keep a **separate Private GitHub repository** alongside your app repos:
 
-- **Suggested minimal layout for your separate private hub:**
-  - `AGENTS.md` + `CLAUDE.md` (`@AGENTS.md`) — private-repo warning and routing table.
-  - `global-preferences.md` — your universal rules mirrored as plain `LF` copies to `~/.gemini/GEMINI.md`, `~/.claude/CLAUDE.md`, and `~/.codex/AGENTS.md`.
-  - `project-ideas/` — rough briefs for future apps and projects before you start coding.
-  - `private-local/` *(gitignored)* — sensitive personal details that stay strictly on disk and never enter Git.
-- **Clean Idea-to-Build Handoff:** Brainstorm and refine a brief in your private hub -> click **Use this template** on `portable-ai-workspace` -> clone into a fresh `Projects/<project-name>` folder -> open that new folder in a fresh AI chat and paste your brief as message #1. Never build public app code inside your private context hub.
+- **Starter folder map, `.gitignore`, harvest playbook, and opt-in sync skill:** See [optional-modules/context-hub/README.md](../../optional-modules/context-hub/README.md) (Single Source of Truth).
+- **Clean Idea-to-Build Handoff:** Brainstorm and refine a brief in your private hub -> click **Use this template** on `portable-ai-workspace` -> clone into a fresh `Projects/<project-name>` folder -> open that new folder in a fresh AI chat and paste your brief as message #1. Never store application source code or high-sensitivity PII/financial/medical/legal records inside your private context hub.
