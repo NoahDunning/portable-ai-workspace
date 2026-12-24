@@ -41,6 +41,10 @@ After completing a repeatable multi-step workflow or whenever the user corrects 
    - *Third choice:* A tiny 1-line addition to `docs/reference/` or `AGENTS.md` (only with Standing Rule #1 approval!).
 3. Wait for explicit user approval before writing any new skill or rule.
 
+### Timeless Procedure vs. Living State
+
+- Never hardcode volatile version numbers, model tags, or single-machine hardware specs inside a reusable skill or architecture guide. Keep living values in one designated version ledger or per-machine profile (stamped `Living State — Subject to Change` with a `Last Verified` date) and have skills and guides point to it.
+
 ### Handoff & Reconciliation Rules
 
 - **Cross-Repo Handoff Prompt:** Never edit across workspace boundaries when a proposed **global** (universal & shareable), **personal** (universal & private), or **project-only** update belongs in another repository. Output a self-contained copy-paste prompt specifying the target repo folder, exact file paths, surgical edits, zero private paths or personal data for shareable/public repos, and matching mirroring scope (mirror global skills across harnesses; keep personal and project-only skills local unless asked).
