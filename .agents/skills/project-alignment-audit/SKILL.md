@@ -27,6 +27,7 @@ Never edit or delete files during the audit pass. Inspect the repository read-on
    - Search for references to deleted, renamed, or moved files/skills.
    - Verify every relative Markdown link (`[text](./path)` or `[text](path)`) points to an existing file.
    - Flag long single-line Mermaid flowchart/diagram node labels (> ~24 characters per line) that clip inside GitHub's fixed-width Mermaid boxes (recommend short 2-line Mermaid Markdown strings without HTML tags).
+   - Flag volatile tool/software version numbers duplicated across timeless skills, blueprints, or guides instead of pointing to a designated living version ledger or manifest.
 3. **Layer 3 — Naming & Terminology Consistency (`GLOSSARY.md`):**
    - Compare key docs and symbols against `docs/reference/GLOSSARY.md`.
    - Flag banned synonyms, inconsistent feature names, or conflicting labels.
@@ -35,6 +36,7 @@ Never edit or delete files during the audit pass. Inspect the repository read-on
    - Check `docs/active/` for completed plans that should be stamped `ARCHIVED — DO NOT FOLLOW` and moved to `docs/archive/`.
    - Check for `CRLF` line endings on tracked text files, Windows symlinks, or obvious public-vs-private boundary slips (e.g., personal emails, local user paths, or real data outside `data/private/`).
    - Explicitly scan tracked Markdown and skill files for hardcoded machine paths or local URI links (`file:///`, `C:\Users\`, `C:/Users/`, or `/Users/`) that break on GitHub Web, macOS, and Linux.
+   - Flag machine-specific hardware specs, hostnames, or single-machine paths leaking into reusable, machine-agnostic skills or shared docs instead of living in per-machine profile files.
 
 ## Output Format
 
