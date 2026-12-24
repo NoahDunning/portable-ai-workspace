@@ -30,7 +30,7 @@ guide.html / Knowledge`"]
 Zero Lock-In`"]
     M2 --> R
     R --> G["`Feed-Forward Guides
-AGENTS.md + 9 Skills`"]
+AGENTS.md + 10 Skills`"]
     R --> S["`Feedback Sensors
 Tests, Review, Audits`"]
     G --> H["`Any AI Harness
@@ -55,7 +55,7 @@ See [cross-harness-guide.md](./cross-harness-guide.md) for optional global skill
 
 ---
 
-## 9 Core Auto-Triggering Skills (`.agents/skills/`)
+## 10 Core Auto-Triggering Skills (`.agents/skills/`)
 
 1. **`evidence-based-research`** — Cross-verified, anti-echo-chamber multi-source research (independent-source counting, Audit Queue, Out-of-Scope Parking Lot, publish-ready `ATTRIBUTION.md`) plus single-source Congruence Audits.
 2. **`interview-and-plan`** — Unified iterative Q&A and concrete implementation planning loop repeating until the user confirms full satisfaction (works identically across all harnesses).
@@ -66,6 +66,7 @@ See [cross-harness-guide.md](./cross-harness-guide.md) for optional global skill
 7. **`verify-work`** — Proof-before-done execution checks, per-project `verification.md`, **Merge Danger** card, safe Git feature-branch PR & local sync handoff, and automatic finished-plan archive prompt.
 8. **`security-audit`** — Two-pass adversarial vulnerability/privacy review plus mandatory third-party `SKILL.md` supply-chain check.
 9. **`onboard-workspace`** — Guided plain-English setup checking Local Agent Harness vs. Web Chat, Safe Migration routing, Simple vs. Full depth preference, and optional global skill mirroring.
+10. **`model-and-escalation-router`** — Machine-agnostic 3-layer execution ladder (deterministic scripts -> local AI with Hard Tool Air-Gap -> PII-sanitized cloud escalation) and living reasoning-effort heuristics.
 
 ---
 

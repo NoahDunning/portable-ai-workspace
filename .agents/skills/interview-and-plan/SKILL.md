@@ -16,6 +16,10 @@ Works identically across Google Antigravity, Claude Code, OpenAI Codex, Cursor, 
 
 Eliminate silent guesses by resolving every open decision with the user, turning the agreed answers into a concrete plan, and looping until the user is completely satisfied — before creating or modifying project files.
 
+> **Effort & Context-Window Heuristics *(living heuristics for both cloud and local models — subject to Mode 5 Anti-Hobbling review in `workspace-architect/SKILL.md`)*:**
+> - Run interview and planning at `high` reasoning effort (see `.agents/skills/model-and-escalation-router/SKILL.md`).
+> - Keep individual implementation threads below a ~150k-token "smart zone" ceiling by decomposing larger specs into self-contained tickets (or isolated parallel Git worktrees) during Phase 2.
+
 ## Protocol (Repeat Until Satisfied)
 
 ### Phase 1 — Decision-Tree Interview

@@ -48,7 +48,7 @@ Nothing is hidden from you. Here is every real moving part inside this repositor
 | :--- | :--- |
 | `AGENTS.md` | Canonical thin router (<=120 lines) auto-injected at session start by Antigravity, Codex, Cursor, Copilot, and local harnesses. |
 | `CLAUDE.md` | 1-line `@AGENTS.md` pointer giving old and new Claude Code versions identical instructions with zero duplication and zero Windows symlinks. |
-| `.agents/skills/*/SKILL.md` | 9 zero-dependency, auto-triggering open-standard skills (`evidence-based-research`, `interview-and-plan`, `project-alignment-audit`, `workspace-architect`, `tdd-and-minimal-code`, `deslop-and-review`, `verify-work`, `security-audit`, `onboard-workspace`). |
+| `.agents/skills/*/SKILL.md` | 10 zero-dependency, auto-triggering open-standard skills (`model-and-escalation-router`, `evidence-based-research`, `interview-and-plan`, `project-alignment-audit`, `workspace-architect`, `tdd-and-minimal-code`, `deslop-and-review`, `verify-work`, `security-audit`, `onboard-workspace`). |
 | `docs/active/` | Living in-flight plans (prompted to archive automatically when finished). |
 | `docs/decisions/` | Short Architecture Decision Records (`0001-topic.md` via `0000-adr-template.md`) explaining *what + why*. |
 | `docs/reference/` | Evergreen architecture explainer (`architecture.md`), `GLOSSARY.md`, and cross-harness switching guide. |

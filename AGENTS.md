@@ -33,6 +33,7 @@ A cross-OS (Windows, macOS, Linux), model-agnostic project workspace template bu
 | Task / Intent | Read First | Skip |
 | :--- | :--- | :--- |
 | First-time setup or cleaning an existing messy workspace | `.agents/skills/onboard-workspace/SKILL.md` | `docs/archive/`, `optional-modules/` |
+| Choosing script vs. local AI vs. cloud model, effort tier, or escalating a stalled local run | `.agents/skills/model-and-escalation-router/SKILL.md` | `docs/archive/` |
 | Deep research, analyzing playlists/videos/papers, or auditing a new source against prior findings | `.agents/skills/evidence-based-research/SKILL.md` | `docs/archive/` |
 | Planning a new project, ambiguous feature, or architecture change | `.agents/skills/interview-and-plan/SKILL.md` | `docs/archive/` |
 | Checking if docs, scope, links, and repo files are aligned | `.agents/skills/project-alignment-audit/SKILL.md` | `docs/archive/` |
