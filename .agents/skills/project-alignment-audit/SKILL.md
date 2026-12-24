@@ -37,6 +37,7 @@ Never edit or delete files during the audit pass. Inspect the repository read-on
    - Check for `CRLF` line endings on tracked text files, Windows symlinks, or obvious public-vs-private boundary slips (e.g., personal emails, local user paths, or real data outside `data/private/`).
    - Explicitly scan tracked Markdown and skill files for hardcoded machine paths or local URI links (`file:///`, `C:\Users\`, `C:/Users/`, or `/Users/`) that break on GitHub Web, macOS, and Linux.
    - Flag machine-specific hardware specs, hostnames, or single-machine paths leaking into reusable, machine-agnostic skills or shared docs instead of living in per-machine profile files.
+   - Check the `Next Review Due` date inside `.agents/skills/workspace-architect/SKILL.md` against today's date and flag whenever the 6-Month Anti-Hobbling Audit is overdue (or when a major new cloud or local model generation has been adopted).
 
 ## Output Format
 

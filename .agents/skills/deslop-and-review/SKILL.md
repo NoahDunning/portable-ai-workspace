@@ -31,6 +31,7 @@ Hunt strictly for AI-generated slop and structural decay:
 
 ## Guardrails & Output Format
 
+- **Single-Pass Review Cap *(living heuristic for both cloud and local models — subject to Mode 5 Anti-Hobbling review in `workspace-architect/SKILL.md`)*:** Run **one** fresh review pass (ideally cross-model or cross-lab when available) and triage findings by `frequency x severity` instead of chaining 3+ recursive AI review loops that hallucinate nitpicks.
 - **Keep behavior unchanged** unless fixing an explicit bug discovered in Desk 1.
 - Prefer minimal, focused cleanup edits over sweeping rewrites.
 - Report findings concisely in two sections (`## Desk 1: Spec Findings` and `## Desk 2: Anti-Slop & Architecture Findings`) with exact file paths, line numbers, and concrete fixes.

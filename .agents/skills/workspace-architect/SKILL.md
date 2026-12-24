@@ -37,9 +37,10 @@ After completing a repeatable multi-step workflow or whenever the user corrects 
    - *First choice:* Can this become a deterministic test, linter rule, or folder boundary?
    - *Second choice:* Should we package this repeatable workflow as a lean new `.agents/skills/<name>/SKILL.md` (with everyday natural-speech triggers in `description:`)?
      - Ask whether the new skill is **project-only** (stays strictly inside this repo's `.agents/skills/`), **universal & shareable** (master copy in the template repo's `.agents/skills/`), or **universal & private** (master copy in the user's private context repo).
-     - For **universal** skills, offer to mirror plain `LF` copies (zero Windows symlinks) to the user's local global harness skill folders (`~/.gemini/config/skills/`, `~/.claude/skills/`, `~/.agents/skills/`) — keep universal global skills lean (~<=10–12) and place tool-specific packs under `optional-modules/`.
+     - For **universal** skills, offer to mirror plain `LF` copies (zero Windows symlinks) to the user's local global harness skill folders (`~/.gemini/config/skills/`, `~/.claude/skills/`, `~/.agents/skills/`) — keep universal global skills lean (~<=10–12; avoid ~50+ skill bloat that degrades context and trigger precision) and place tool-specific packs under `optional-modules/`.
    - *Third choice:* A tiny 1-line addition to `docs/reference/` or `AGENTS.md` (only with Standing Rule #1 approval!).
 3. Wait for explicit user approval before writing any new skill or rule.
+4. **Self-Improvement Memory:** When tuning an existing skill or rule, log a lightweight 4-field entry `(problem, change made, expectation, actual outcome)` in your retro notes so future audits can verify whether the change helped or should be reverted.
 
 ### Timeless Procedure vs. Living State
 
@@ -58,6 +59,10 @@ After completing a repeatable multi-step workflow or whenever the user corrects 
 
 ## Mode 5: 6-Month Anti-Hobbling A/B & Constraints Audit
 
-Every ~6 months (or after a major frontier model upgrade):
+- `Last Anti-Hobbling Audit: 2026-12-23`
+- `Next Review Due: 2027-06-23` *(checked automatically by `.agents/skills/project-alignment-audit/SKILL.md`)*
+
+Every ~6 months (or after adopting a major new cloud or local model generation):
 1. **Constraints Audit:** Scan `AGENTS.md` and `.agents/skills/*/SKILL.md` for overlapping, redundant, contradictory, or low-signal instructions.
-2. **A/B Anti-Hobbling Test:** Pick 1–2 representative tasks and compare outputs **With Skill/Rule** vs. **Without Skill/Rule**. If the newer model performs equally well or better without a prescriptive rule, **propose pruning or deleting it** (from both the repo and any mirrored global harness folders) so legacy babysitting never hobbles smarter models.
+2. **Living Heuristics Re-Test (Cloud & Local Models):** Explicitly re-test all tagged living heuristics for **both cloud and local models** — including context-window ceilings, reasoning effort tiers, routing thresholds, debug-loop caps, and single-pass review caps — and update or prune any threshold that newer models have outgrown.
+3. **A/B Anti-Hobbling Test:** Pick 1–2 representative tasks and compare outputs **With Skill/Rule** vs. **Without Skill/Rule**. If the newer cloud or local model performs equally well or better without a prescriptive rule, **propose pruning or deleting it** (from both the repo and any mirrored global harness folders), then stamp updated `Last Anti-Hobbling Audit` and `Next Review Due` (+6 months) dates.

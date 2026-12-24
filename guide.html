@@ -396,7 +396,7 @@
         <div class="inspector" id="file-inspector"></div>
       </div>
 
-      <h2 class="section-title">9 Auto-Triggering Skills (<code>.agents/skills/</code>)</h2>
+      <h2 class="section-title">10 Auto-Triggering Skills (<code>.agents/skills/</code>)</h2>
       <table>
         <thead>
           <tr>
@@ -450,6 +450,11 @@
             <td><code>onboard-workspace</code></td>
             <td>"help me set this up", "I'm new here", first run</td>
             <td>Step 1 Coding Harness vs. Web Chat check, Safe Migration routing, Simple vs. Full preference saved locally.</td>
+          </tr>
+          <tr>
+            <td><code>model-and-escalation-router</code></td>
+            <td>"which model should I use?", "should this run locally?", "what effort level?", "escalate to cloud"</td>
+            <td>Machine-agnostic 3-layer execution ladder (deterministic scripts &rarr; local AI with Hard Tool Air-Gap &rarr; PII-sanitized cloud escalation) and living effort heuristics.</td>
           </tr>
         </tbody>
       </table>
@@ -578,7 +583,7 @@
         },
         {
           path: ".agents/skills/",
-          badge: "9 Auto-Triggering Skills",
+          badge: "10 Auto-Triggering Skills",
           summary: "Open-standard progressive-disclosure playbooks (SKILL.md).",
           why: "Only the short YAML name and description load at startup; full playbooks load strictly when triggered by natural speech or task context — preventing Context Rot.",
           rule: "Always inspect third-party SKILL.md files and repo owners before adding new skills."

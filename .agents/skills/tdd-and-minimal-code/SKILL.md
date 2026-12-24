@@ -23,6 +23,7 @@ Before creating new files, helper wrappers, or installing packages, walk this ch
 
 For each small, independent vertical slice of behavior (sized cleanly inside a single focused session):
 1. **Red:** Write the smallest failing automated test at the cleanest public seam (testing *behavior*, not private implementation details). Run it and confirm it fails for the expected reason.
+   - **Planted-Bug Proof *(living heuristic for both cloud and local models — subject to Mode 5 Anti-Hobbling review)*:** Verify every new critical invariant/test fails at least once before passing (against the unimplemented path or a temporary planted bug) so tests cannot pass vacuously or mock away real databases/boundaries.
 2. **Green:** Write the simplest, most direct code that makes the test pass.
 3. **Verify:** Run the full relevant test suite + linter/typechecker (if configured for this project) to ensure zero regressions.
 4. **Defer deep style polish to Desk 2:** Avoid chasing huge style checklists mid-build; once behavior passes cleanly, run `.agents/skills/deslop-and-review/SKILL.md` in a fresh pass.
@@ -35,3 +36,4 @@ Never apply blind trial-and-error patches or suppress errors with empty `try/cat
 3. **Regression Test First:** Write a failing test proving the bug exists.
 4. **Fix & Verify:** Fix the root cause cleanly and prove the regression test (plus existing tests) now pass.
 5. **Escalate to Deterministic Check:** If this bug class could happen again, note whether a linter rule or type constraint should ban it permanently.
+6. **Exit Handover on 2x Debug Loops *(living heuristic for both cloud and local models — subject to Mode 5 Anti-Hobbling review)*:** If debugging stalls twice on the same failure without narrowing the root cause, stop burning context — write a compact handover note (changes tried, dead ends ruled out, exact failing command/error) and move to a fresh thread (or escalate via `.agents/skills/model-and-escalation-router/SKILL.md`).
