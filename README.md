@@ -8,7 +8,7 @@
 
 ## How It Helps You Build
 
-Most AI chats start strong and slowly get messy: the AI forgets your rules, guesses requirements instead of asking, breaks old files, or mixes private data with things you want to share. This folder fixes that automatically with plain-text instructions and 10 built-in playbooks:
+Most AI chats start strong and slowly get messy: the AI forgets your rules, guesses requirements instead of asking, breaks old files, or mixes private data with things you want to share. This folder fixes that automatically with plain-text instructions and [10 built-in playbooks](./docs/reference/architecture.md#10-core-auto-triggering-skills-agentsskills). Here are 5 highlights of what they do:
 
 1. **Researches and fact-checks before guessing:** Checks multiple independent sources, flags questionable claims for you to review, and generates a fair `ATTRIBUTION.md` when you want to publish your work.
 2. **Interviews you and refines the plan until you're happy:** Asks clear questions one at a time (with recommended defaults) and repeats the plan review until you are satisfied — before writing code or changing files.
