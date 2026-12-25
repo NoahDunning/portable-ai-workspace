@@ -18,6 +18,7 @@ Build the workspace around **open plain-Markdown standards** and **Harness Engin
 
 - **`AGENTS.md` (<=120 lines)** as the single canonical routing map + **1-line `CLAUDE.md` (`@AGENTS.md`)** pointer (avoiding Windows symlinks since `core.symlinks=false` on standard Windows setups).
 - **9 zero-dependency, auto-triggering skills** under `.agents/skills/*/SKILL.md` with natural-speech trigger descriptions (`evidence-based-research`, `interview-and-plan`, `project-alignment-audit`, `workspace-architect`, `tdd-and-minimal-code`, `deslop-and-review`, `verify-work`, `security-audit`, `onboard-workspace`), plus optional plain-copy global mirroring across harnesses.
+  - *Amendment (2026-12-24):* Expanded to **10** core skills with `model-and-escalation-router` (added in PR #14).
 - **Workbench Scope Boundary:** Designed to make building any structured project with AI easier — engineered for software first — while explicitly keeping personal life/habit trackers and private context outside the public template.
 - **Lifespan-sorted `docs/`** (`active/`, `decisions/`, `reference/`, `archive/` stamped `ARCHIVED — DO NOT FOLLOW`).
 - **Dual-Mode front door** (`START-HERE.md` + zero-install offline `guide.html` with a live Simple <-> Full X-Ray switch).
