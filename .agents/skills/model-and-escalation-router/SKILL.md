@@ -51,12 +51,20 @@ Match effort tier to the phase of work rather than running maximum effort everyw
 3. **Human Review:** Quick human check of diff and behavior.
 4. **Verification & Security Review:** `high` effort (fresh review pass and adversarial checks).
 
-- Avoid blanket `max` effort unless task difficulty genuinely requires it.
+- **Reserve `extra high` / `max` strictly for rare exceptions:** Never use `extra high` / `max` as a default — reserve it strictly for genuinely stuck bugs or high-stakes audits.
+- **Dual-model Planner/Executor routers:** When an auto-routing Planner/Executor mode exposes a Planner effort control, match Planner effort to phase (`low`/`medium` for routine edits and scoped slices; `high` for planning, unfamiliar architecture, and review; rare `extra high` for stuck bugs or high-stakes audits).
 - Respect any model-specific effort caveats documented in the active machine profile (for example, models whose reasoning mode degrades at extreme caps or requires specific flags).
+
+## Per-Subagent Model Routing
+
+Default to single-agent execution (do not spawn subagents unless permitted for read-only research, review, or isolated non-overlapping work). When spawning permitted read-only or review subagents on harnesses that support per-subagent model selection:
+- **Routine read-only lookups:** Route to fast/cheap tiers.
+- **Fresh Two-Desk review & security audits:** Route to deep tiers.
 
 ## Proactive 1-Line Model/Effort Tip
 
 Do not wait to be asked before recommending a cheaper or stronger setup. Append a 1-line `Model/Effort Tip:` at the end of your reply — using generic `Layer 0/1/2` + effort tiers (`low`/`medium`/`high`), or concrete model slots when defined in an active machine profile or global preferences (including `Stay on current model/effort` when the current setup fits) — at:
 - **Task start & clear effort mismatches:** Call out immediately when the active model/effort is visibly overkill (for example, `high` effort on a frontier model for a small docs edit, mechanical PR merge, or boilerplate) or underpowered.
 - **Phase transitions:** Remind when work moves between Planning (`high`), Implementation (`low`/`medium`, or local Layer 1 once a plan is saved), and Fresh Review / Security Audit (`high`).
+- **Auto-routing Planner/Executor modes:** When an automatic Planner/Executor router is already active, skip redundant cloud Planning <-> Implementation switch nags. Confirm staying on the auto-router (calling out Planner effort mismatches if exposed) unless dropping to Layer 0 deterministic scripts / `$0` local AI (privacy/PII or a saved plan ready for local coding), stepping down for a tiny 1-turn task, or escalating to a stronger planner or fresh cross-model review.
 - **Escalation or privacy triggers:** Flag when a local model hits the 2-strike debug cap, live external API/doc verification is needed, or sensitive/private data enters a cloud chat.
