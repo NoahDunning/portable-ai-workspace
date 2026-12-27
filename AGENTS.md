@@ -26,7 +26,7 @@ A cross-OS (Windows, macOS, Linux), model-agnostic project workspace template bu
 6. **Code Comments:** Explain *why* non-obvious decisions exist; never add redundant line-by-line narration. Keep detailed coding-style checks in the fresh Standards Review pass, not here.
 7. **Plain-English Clarity:** Explain technical concepts clearly without hiding real paths or mechanics. If the user asks *"wait what?"* or *"explain in plain English"*, immediately translate using `docs/reference/GLOSSARY.md`.
 8. **Skill Supply-Chain Safety:** Never install or run third-party skills/MCPs without verifying the exact repo owner and reading the full `SKILL.md` and scripts first.
-9. **Post-Work Hygiene:** After finishing a repeatable workflow or feature, offer to (a) archive finished plans from `docs/active/` to `docs/archive/`, and (b) turn repeated steps into a new skill or deterministic check (only on approval).
+9. **Post-Work Hygiene:** Before declaring a multi-step task or chat finished (nothing pending), automatically run a compact retro (what worked, friction, optional rule/skill proposals — never auto-applying) and offer to archive finished plans from `docs/active/` to `docs/archive/`.
 10. **Self-Contained Terminal Commands:** Always start every copy-paste terminal command block meant for the user with `cd <repo-path>` (or use full paths) so commands run cleanly from any freshly opened terminal window.
 11. **Track Pending User Actions:** Whenever you ask the user to perform a manual step (approval, terminal command, PR push/merge, or cross-repo handoff), carry a compact `Pending on You` checklist at the end of subsequent replies in that chat until the user explicitly confirms each item is done or skipped.
 
