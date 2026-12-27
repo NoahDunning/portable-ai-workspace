@@ -77,3 +77,4 @@ Use when the user drops a new video, article, paper, or repo and asks *"does thi
 - **Never fabricate evidence:** Never invent URLs, benchmark numbers, citations, or contents of unread pages. Mark unverifiable claims as unverified.
 - **No unexplained jargon:** Always pair exact technical terms, paths, and commands with clear plain-English explanations.
 - **Respect context budgets:** Keep intermediate raw transcripts in scratch/temporary notes, not inside root `AGENTS.md` or permanent code folders.
+- **Self-contained terminal blocks:** Always start every copy-paste terminal command block meant for the user (e.g., caption download or helper scripts) with `cd <repo-path>` (or use full paths) so commands run cleanly from any freshly opened terminal window.

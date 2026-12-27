@@ -32,14 +32,14 @@ Walk top-to-bottom and stop at the lowest layer that solves the task reliably:
      - **Heavy MoE / reasoning model:** Deeper code generation, math, and multi-step analysis.
      - **Dedicated `-vision` model:** Exact local OCR and private image inspection.
    - **Hard Tool Air-Gap (Non-Negotiable):** Never connect uncensored or abliterated weights to shell execution, file-write tools, `.env`/secrets access, or MCP servers. Connect **stock, vetted weights only** to tool-calling agents.
-3. **Layer 2 — Cloud Frontier Escalation (Explicit & PII-Sanitized):**
+3. **Layer 2 — Cloud Frontier Escalation & De-Escalation (Bidirectional, Always PII-Sanitized):**
    - Strip or anonymize all PII, secrets, and local user paths before sending context to any cloud model.
-   - Escalate explicitly for:
-     - `>20`-step multi-file architecture refactors,
-     - Dense visual charts, layouts, or complex diagrams,
-     - Unfamiliar pipelines, APIs, or frameworks,
-     - Security-critical code or architecture reviews, or
-     - Anytime a local model loops twice on the same failure without narrowing the root cause.
+   - **Local -> Cloud Escalation Triggers:** Escalate explicitly for:
+     1. **Live external API/docs verification** (unfamiliar pipelines, changing APIs, or frameworks needing current doc checks),
+     2. **2-strike debug loop** (anytime a local model loops twice on the same failure without narrowing the root cause),
+     3. **`>20`-step multi-file refactors or complex visual UI** (dense visual charts, layouts, or multi-file architectural changes), or
+     4. **Final pre-merge gate** (fresh `deslop-and-review` + `security-audit` on the PII-sanitized feature-branch diff against `main`).
+   - **Cloud -> Local De-Escalation Rule:** When a task starts in Cloud for planning or live-doc checks, once the approved plan is saved to `docs/active/<feature>-plan.md` with zero live-doc unknowns left, stop coding in Cloud and hand the user a self-contained **"Slice 1 Local Prompt"** pointing at `docs/active/<feature>-plan.md` so implementation drops back to `$0` local AI.
 
 ## Reasoning Effort Heuristic *(Living Heuristic — Cloud & Local)*
 

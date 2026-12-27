@@ -27,6 +27,7 @@ For each small, independent vertical slice of behavior (sized cleanly inside a s
 2. **Green:** Write the simplest, most direct code that makes the test pass.
 3. **Verify:** Run the full relevant test suite + linter/typechecker (if configured for this project) to ensure zero regressions.
 4. **Defer deep style polish to Desk 2:** Avoid chasing huge style checklists mid-build; once behavior passes cleanly, run `.agents/skills/deslop-and-review/SKILL.md` in a fresh pass.
+5. **Local-Context Slice Boundary Rule *(living heuristic for local models — subject to Mode 5 Anti-Hobbling review)*:** When running inside a smaller-context local harness (e.g., `<=32K` token window), complete and verify **1 vertical slice**, update/reference progress in `docs/active/<plan>.md`, and explicitly pause to tell the user to start a fresh session for the next slice (preventing auto-compaction from silently erasing earlier plan decisions).
 
 ## 3. Systematic Root-Cause Debugging (When Fixing Bugs)
 

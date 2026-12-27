@@ -27,13 +27,15 @@ A cross-OS (Windows, macOS, Linux), model-agnostic project workspace template bu
 7. **Plain-English Clarity:** Explain technical concepts clearly without hiding real paths or mechanics. If the user asks *"wait what?"* or *"explain in plain English"*, immediately translate using `docs/reference/GLOSSARY.md`.
 8. **Skill Supply-Chain Safety:** Never install or run third-party skills/MCPs without verifying the exact repo owner and reading the full `SKILL.md` and scripts first.
 9. **Post-Work Hygiene:** After finishing a repeatable workflow or feature, offer to (a) archive finished plans from `docs/active/` to `docs/archive/`, and (b) turn repeated steps into a new skill or deterministic check (only on approval).
+10. **Self-Contained Terminal Commands:** Always start every copy-paste terminal command block meant for the user with `cd <repo-path>` (or use full paths) so commands run cleanly from any freshly opened terminal window.
+11. **Track Pending User Actions:** Whenever you ask the user to perform a manual step (approval, terminal command, PR push/merge, or cross-repo handoff), carry a compact `Pending on You` checklist at the end of subsequent replies in that chat until the user explicitly confirms each item is done or skipped.
 
 ## Routing Table
 
 | Task / Intent | Read First | Skip |
 | :--- | :--- | :--- |
 | First-time setup or cleaning an existing messy workspace | `.agents/skills/onboard-workspace/SKILL.md` | `docs/archive/`, `optional-modules/` |
-| Choosing script vs. local AI vs. cloud model, effort tier, or escalating a stalled local run | `.agents/skills/model-and-escalation-router/SKILL.md` | `docs/archive/` |
+| Choosing script vs. local AI vs. cloud model, effort tier, escalating, or de-escalating | `.agents/skills/model-and-escalation-router/SKILL.md` | `docs/archive/` |
 | Deep research, analyzing playlists/videos/papers, or auditing a new source against prior findings | `.agents/skills/evidence-based-research/SKILL.md` | `docs/archive/` |
 | Planning a new project, ambiguous feature, or architecture change | `.agents/skills/interview-and-plan/SKILL.md` | `docs/archive/` |
 | Checking if docs, scope, links, and repo files are aligned | `.agents/skills/project-alignment-audit/SKILL.md` | `docs/archive/` |
