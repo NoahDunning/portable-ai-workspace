@@ -4,9 +4,9 @@
 
 ## What It Does
 
-`sync_mirrors.py` is a zero-dependency Python 3 standard-library script (`argparse`, `hashlib`, `pathlib`) that replaces manual 4-file edits and copy-paste PowerShell hash checks with one deterministic command:
+`sync_mirrors.py` is a zero-dependency Python 3 standard-library script (`argparse`, `difflib`, `hashlib`, `pathlib`) that replaces manual 4-file edits and copy-paste PowerShell hash checks with one deterministic command:
 
-- **Dry-run by default:** Reports `OK`, `MISSING`, or `DRIFT` with byte size, `HasCR`, `Symlink`, and `SHA-256` without modifying any file.
+- **Dry-run by default:** Reports `OK`, `MISSING`, or `DRIFT` with byte size, `HasCR`, `Symlink`, and `SHA-256` without modifying any file. Add `--diff` to print a unified `mirror -> master` diff on `DRIFT` so you can verify no mirror is ahead before applying.
 - **Explicit writes (`--apply`):** Copies exact `LF` bytes into each target folder and re-reads every written file to verify byte-for-byte `SHA-256` parity.
 - **Built-in safety checks:**
   - Rejects `CRLF` (`\r`) in master source files so line-ending drift is never silently copied.
@@ -31,6 +31,7 @@ Requires Python 3.10+ (`uv run --no-project python` on Windows/macOS/Linux, or `
 ```text
 # Windows (with uv) / Cross-OS:
 uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py verify-work
+uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py verify-work --diff
 uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --all
 uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --prefs ../<your-context-hub>/global-preferences.md
 

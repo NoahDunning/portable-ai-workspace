@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import difflib
 import hashlib
 import sys
 from pathlib import Path
@@ -85,12 +86,54 @@ def _parse_targets(raw: str) -> list[str]:
     return list(dict.fromkeys(targets))
 
 
+def _print_unified_diff(
+    label: str,
+    master_path: Path,
+    master_bytes: bytes,
+    target_name: str,
+    target_path: Path,
+    target_bytes: bytes,
+) -> None:
+    try:
+        master_text = master_bytes.decode("utf-8")
+        target_text = target_bytes.decode("utf-8")
+    except UnicodeDecodeError:
+        print(
+            f"  (non-UTF-8 byte difference between {target_name} mirror and master; "
+            "diff skipped)"
+        )
+        return
+
+    master_norm = master_text.replace("\r\n", "\n").replace("\r", "\n")
+    target_norm = target_text.replace("\r\n", "\n").replace("\r", "\n")
+    master_lines = master_norm.removesuffix("\n").split("\n") if master_norm else []
+    target_lines = target_norm.removesuffix("\n").split("\n") if target_norm else []
+    diff_lines = list(
+        difflib.unified_diff(
+            target_lines,
+            master_lines,
+            fromfile=f"mirror:{target_name} ({target_path})",
+            tofile=f"master:{label} ({master_path})",
+            lineterm="",
+        )
+    )
+    if diff_lines:
+        for line in diff_lines:
+            print(line)
+    else:
+        print(
+            f"  (line-ending-only difference (CRLF/trailing newline) between "
+            f"{target_name} mirror and master)"
+        )
+
+
 def _sync_one_item(
     label: str,
     master_path: Path,
     target_paths: list[tuple[str, Path]],
     home: Path,
     apply: bool,
+    show_diff: bool = False,
 ) -> bool:
     if not master_path.is_file():
         print(f"Error: Master file not found: {master_path}", file=sys.stderr)
@@ -168,6 +211,15 @@ def _sync_one_item(
                         f"DRIFT   | {target_name} | {target_path} | Bytes={len(current)} "
                         f"| HasCR={has_cr} | Symlink={is_link} | SHA256={current_sha}"
                     )
+                    if show_diff:
+                        _print_unified_diff(
+                            label,
+                            master_path,
+                            master_bytes,
+                            target_name,
+                            target_path,
+                            current,
+                        )
                     all_ok = False
         except OSError as exc:
             print(
@@ -219,6 +271,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Read-only dry-run verification (default when --apply is omitted).",
     )
     parser.add_argument(
+        "--diff",
+        action="store_true",
+        help="Show unified mirror -> master diff on DRIFT during dry-run.",
+    )
+    parser.add_argument(
         "--repo",
         type=Path,
         default=None,
@@ -239,6 +296,10 @@ def main(argv: list[str] | None = None) -> int:
         args = parser.parse_args(argv)
     except SystemExit as exc:
         return int(exc.code) if isinstance(exc.code, int) else 2
+
+    if args.diff and args.apply:
+        print("Error: --diff cannot be combined with --apply.", file=sys.stderr)
+        return 2
 
     if not args.skills and not args.all and args.prefs is None:
         print(
@@ -277,14 +338,21 @@ def main(argv: list[str] | None = None) -> int:
     for skill in skill_names:
         master = repo / ".agents" / "skills" / skill / "SKILL.md"
         target_paths = [(t, _skill_target_path(home, t, skill)) for t in targets]
-        if not _sync_one_item(skill, master, target_paths, home, apply=args.apply):
+        if not _sync_one_item(
+            skill, master, target_paths, home, apply=args.apply, show_diff=args.diff
+        ):
             all_ok = False
 
     if args.prefs is not None:
         prefs_master = args.prefs.expanduser()
         target_paths = [(t, _prefs_target_path(home, t)) for t in targets]
         if not _sync_one_item(
-            "global-preferences", prefs_master, target_paths, home, apply=args.apply
+            "global-preferences",
+            prefs_master,
+            target_paths,
+            home,
+            apply=args.apply,
+            show_diff=args.diff,
         ):
             all_ok = False
 
