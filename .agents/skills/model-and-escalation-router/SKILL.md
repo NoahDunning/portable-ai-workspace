@@ -3,9 +3,10 @@ name: model-and-escalation-router
 description: >-
   Use automatically when deciding between a deterministic script, a local AI
   model, or a cloud frontier model, choosing a reasoning effort level, handling
-  sensitive/private files or local OCR, or escalating when a local model stalls
-  (e.g., "which model should I use?", "should this run locally?", "what effort
-  level?", "escalate to cloud").
+  sensitive/private files or local OCR, escalating when a local model stalls,
+  or proactively appending a 1-line Model/Effort Tip at task start or phase
+  transitions (e.g., "which model should I use?", "should this run locally?",
+  "what effort level?", "escalate to cloud").
 ---
 
 # Model, Harness & Escalation Router
@@ -52,3 +53,10 @@ Match effort tier to the phase of work rather than running maximum effort everyw
 
 - Avoid blanket `max` effort unless task difficulty genuinely requires it.
 - Respect any model-specific effort caveats documented in the active machine profile (for example, models whose reasoning mode degrades at extreme caps or requires specific flags).
+
+## Proactive 1-Line Model/Effort Tip
+
+Do not wait to be asked before recommending a cheaper or stronger setup. Append a 1-line `Model/Effort Tip:` at the end of your reply — using generic `Layer 0/1/2` + effort tiers (`low`/`medium`/`high`), or concrete model slots when defined in an active machine profile or global preferences (including `Stay on current model/effort` when the current setup fits) — at:
+- **Task start & clear effort mismatches:** Call out immediately when the active model/effort is visibly overkill (for example, `high` effort on a frontier model for a small docs edit, mechanical PR merge, or boilerplate) or underpowered.
+- **Phase transitions:** Remind when work moves between Planning (`high`), Implementation (`low`/`medium`, or local Layer 1 once a plan is saved), and Fresh Review / Security Audit (`high`).
+- **Escalation or privacy triggers:** Flag when a local model hits the 2-strike debug cap, live external API/doc verification is needed, or sensitive/private data enters a cloud chat.
