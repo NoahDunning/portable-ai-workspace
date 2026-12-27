@@ -282,6 +282,140 @@ class TestSyncMirrors(unittest.TestCase):
         self.assertEqual(err_code, 1)
         self.assertIn("Failed accessing target", err_out)
 
+    def test_diff_shows_unified_delta_on_drift_and_writes_nothing(self) -> None:
+        self._write_skill("verify-work", b"# Verify\nMaster line\n")
+        claude_target = self.home / ".claude" / "skills" / "verify-work" / "SKILL.md"
+        claude_target.parent.mkdir(parents=True, exist_ok=True)
+        claude_target.write_bytes(b"# Verify\nMirror ahead line\n")
+
+        code, out, err = run_cli(
+            [
+                "verify-work",
+                "--repo",
+                str(self.repo),
+                "--home",
+                str(self.home),
+                "--targets",
+                "claude",
+                "--diff",
+            ]
+        )
+
+        self.assertEqual(code, 1, msg=f"stderr={err}\nstdout={out}")
+        self.assertIn("DRIFT", out)
+        self.assertIn("--- mirror:claude", out)
+        self.assertIn("+++ master:verify-work", out)
+        self.assertIn("-Mirror ahead line", out)
+        self.assertIn("+Master line", out)
+        self.assertEqual(claude_target.read_bytes(), b"# Verify\nMirror ahead line\n")
+
+    def test_diff_handles_crlf_only_drift_cleanly(self) -> None:
+        self._write_skill("verify-work", b"# Verify\nLine 2\n")
+        claude_target = self.home / ".claude" / "skills" / "verify-work" / "SKILL.md"
+        claude_target.parent.mkdir(parents=True, exist_ok=True)
+        claude_target.write_bytes(b"# Verify\r\nLine 2\r\n")
+
+        code, out, _ = run_cli(
+            [
+                "verify-work",
+                "--repo",
+                str(self.repo),
+                "--home",
+                str(self.home),
+                "--targets",
+                "claude",
+                "--diff",
+            ]
+        )
+
+        self.assertEqual(code, 1)
+        self.assertIn("DRIFT", out)
+        self.assertIn("line-ending-only", out.lower())
+
+    def test_diff_omits_hunks_on_ok_or_missing_and_rejects_apply(self) -> None:
+        self._write_skill("verify-work", b"# Verify\n")
+        claude_target = self.home / ".claude" / "skills" / "verify-work" / "SKILL.md"
+        claude_target.parent.mkdir(parents=True, exist_ok=True)
+        claude_target.write_bytes(b"# Verify\n")
+
+        ok_code, ok_out, _ = run_cli(
+            [
+                "verify-work",
+                "--repo",
+                str(self.repo),
+                "--home",
+                str(self.home),
+                "--targets",
+                "claude",
+                "--check",
+                "--diff",
+            ]
+        )
+        self.assertEqual(ok_code, 0)
+        self.assertIn("OK", ok_out)
+        self.assertNotIn("--- mirror:", ok_out)
+        self.assertNotIn("line-ending-only", ok_out.lower())
+
+        miss_code, miss_out, _ = run_cli(
+            [
+                "verify-work",
+                "--repo",
+                str(self.repo),
+                "--home",
+                str(self.home),
+                "--targets",
+                "codex",
+                "--diff",
+            ]
+        )
+        self.assertEqual(miss_code, 1)
+        self.assertIn("MISSING", miss_out)
+        self.assertNotIn("--- mirror:", miss_out)
+        self.assertNotIn("line-ending-only", miss_out.lower())
+
+        conflict_code, _, conflict_err = run_cli(
+            [
+                "verify-work",
+                "--repo",
+                str(self.repo),
+                "--home",
+                str(self.home),
+                "--targets",
+                "codex",
+                "--diff",
+                "--apply",
+            ]
+        )
+        self.assertEqual(conflict_code, 2)
+        self.assertIn("--diff", conflict_err)
+        self.assertFalse(
+            (self.home / ".agents" / "skills" / "verify-work" / "SKILL.md").exists()
+        )
+
+    def test_diff_reports_non_utf8_drift_without_mislabeling_line_endings(self) -> None:
+        self._write_skill("verify-work", b"# Verify\nClean UTF-8\n")
+        claude_target = self.home / ".claude" / "skills" / "verify-work" / "SKILL.md"
+        claude_target.parent.mkdir(parents=True, exist_ok=True)
+        claude_target.write_bytes(b"# Verify\n\x92\n")
+
+        code, out, _ = run_cli(
+            [
+                "verify-work",
+                "--repo",
+                str(self.repo),
+                "--home",
+                str(self.home),
+                "--targets",
+                "claude",
+                "--diff",
+            ]
+        )
+
+        self.assertEqual(code, 1)
+        self.assertIn("DRIFT", out)
+        self.assertIn("non-utf-8", out.lower())
+        self.assertNotIn("line-ending-only", out.lower())
+
 
 if __name__ == "__main__":
     unittest.main()
