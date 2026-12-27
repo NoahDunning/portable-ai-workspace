@@ -28,6 +28,11 @@ Before reporting completion on any change:
 2. **Exercise the Real Surface:** For web/UI apps, open the running app in a browser (or headless test) to verify layout, interactions, and zero console errors — don't rely on unit tests alone. For browser or web-UI edits (settings, forms, custom skills), full-page reload and re-open the saved item to confirm persistence — never trust an in-place "Saved" toast alone.
 3. **Check Cross-OS & Git Hygiene:** Confirm clean `git status`, `LF` line endings, zero staged files from `.env`, `data/private/`, or `personal/`, and that `git config user.name` and `git config user.email` match the repository's intended account before committing (preventing personal/work email leaks in commit history).
 
+### Local-to-Cloud Final Gate Handoff
+When a local model finishes the final slice on a feature branch:
+1. Automatically verify `git status` shows zero `.env`, `data/private/*`, or `personal/*` files (and ensure the diff is PII-sanitized).
+2. Print a ready-to-paste **Cloud Review Prompt** instructing a fresh Cloud session to run `.agents/skills/deslop-and-review/SKILL.md` and `.agents/skills/security-audit/SKILL.md` on the feature-branch diff against `main` (`git diff main...HEAD`) before opening a PR.
+
 ## 3. Merge Danger Card (Before Committing / Merging Non-Trivial Changes)
 
 Present a compact 3-part card so the user can approve with confidence:

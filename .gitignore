@@ -18,6 +18,7 @@ legacy/*
 .DS_Store
 Thumbs.db
 desktop.ini
+.obsidian/
 *.swp
 *.swo
 *~
