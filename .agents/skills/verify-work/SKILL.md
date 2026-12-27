@@ -51,16 +51,17 @@ After verification succeeds, inspect `docs/active/`:
 ## 5. Safe Git Feature-Branch, PR & Local Sync Flow
 
 Never push directly to `main`, and never push, open a PR, or merge until the user has reviewed the diff / Merge Danger card and explicitly approved. Always start every copy-paste terminal handoff block with `cd <repo-path>` so commands run in the right folder regardless of where the user's terminal is open. Whenever verified changes are ready to publish to GitHub:
-1. **Commit on a Clean Feature Branch:** Create a descriptive branch (`feat/<topic>`, `fix/<topic>`, or `docs/<topic>`), run `git status` first, and stage **only** the specific files changed for this task (avoid blind `git add -A`) so unrelated uncommitted work from another chat is never accidentally swept into the commit. Commit with a Conventional Commit title (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`).
-2. **Preferred Automated GitHub CLI (`gh`) Flow (When Installed & Account-Verified):**
+1. **Verify Live Remote State & Base Cleanly on `origin/main`:** Before creating a new feature branch or preparing a PR handoff, run `git fetch origin --prune` first to verify live `origin/main` and remote branch status (never branch off stale local refs or guess whether an earlier PR is still open). Branch new work from `origin/main` (`git checkout -b <branch> origin/main`); if the working branch sits behind `origin/main` or on top of an already-merged branch, rebase cleanly onto `origin/main` (`git rebase origin/main`, or `git rebase --onto origin/main <old-base>` if detaching from a squashed/merged parent branch) before pushing or opening the PR so the PR is a single clean diff straight into `main`.
+2. **Commit on a Clean Feature Branch:** Use a descriptive branch name (`feat/<topic>`, `fix/<topic>`, or `docs/<topic>`), run `git status` first, and stage **only** the specific files changed for this task (avoid blind `git add -A`) so unrelated uncommitted work from another chat is never accidentally swept into the commit. Commit with a Conventional Commit title (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`).
+3. **Preferred Automated GitHub CLI (`gh`) Flow (When Installed & Account-Verified):**
    - Check `gh` availability (`gh --version`) and active account (`gh auth status`), and confirm the active GitHub username matches the repository's `origin` remote owner (`git remote get-url origin`) so multi-account users never cross-leak personal, work, or business GitHub accounts.
    - Once the user explicitly approves (e.g., *"looks good, push & merge"*), either run directly on their behalf (using the harness command-approval prompt as execution confirmation) or provide one copy-paste block starting with `cd <repo-path>` that stops on any error:
      1. `git push -u origin <branch>`
      2. `gh pr create --base main --head <branch> --title "..." --body "..."`
      3. `gh pr merge --merge --delete-branch`
    - Follow immediately with a read-only `git status -sb` and `git branch -vv` check confirming the checkout is cleanly back on `main` and the local feature branch is deleted.
-3. **Manual Web-UI Fallback (When `gh` Is Missing or Signed Into a Different Account):**
+4. **Manual Web-UI Fallback (When `gh` Is Missing or Signed Into a Different Account):**
    - Provide the push block starting with `cd <repo-path>` followed by `git push -u origin <branch>`.
    - Provide a reviewer-ready **PR Title** and **PR Description** (`## Summary`, `## What Changed`, `## Verification`) in **two separate copyable code blocks** so each pastes directly into GitHub before clicking **Create pull request -> Merge pull request -> Delete branch**.
    - Provide the 4-line local sync cleanup block starting with `cd <repo-path>`: `cd <repo-path>`, `git checkout main`, `git pull`, `git branch -d <branch>`.
-4. **Closing Archive & Retro Prompt:** Before closing out, run a compact retro (reinforcing Section 4 and `AGENTS.md` Guardrail #9) and check whether any finished plan in `docs/active/` should be stamped `ARCHIVED — DO NOT FOLLOW` and moved to `docs/archive/`.
+5. **Closing Archive & Retro Prompt:** Before closing out, run a compact retro (reinforcing Section 4 and `AGENTS.md` Guardrail #9) and check whether any finished plan in `docs/active/` should be stamped `ARCHIVED — DO NOT FOLLOW` and moved to `docs/archive/`.
