@@ -56,7 +56,7 @@ Nothing is hidden from you. Here is every real moving part inside this repositor
 | `data/sample/` vs. `data/private/` | Public fake demo datasets (`data/sample/`) vs. strictly gitignored real personal numbers (`data/private/`). |
 | `personal/` & `legacy/` | Strictly gitignored local scratchpad (`personal/`) and non-destructive Safe Migration quarantine (`legacy/`). |
 | `.gitattributes`, `.gitignore`, `.env.example`, `.vscode/settings.json` | Cross-OS `LF` line-ending hygiene, secret blocking, and clean VS Code defaults. |
-| `optional-modules/` | Dormant plug-in guides (Frontend UI anti-slop, Visual Diagrams/Excalidraw, Research MCPs, Google Colab GPU, AI Evals, Private Context Hub, Cross-Harness Sync) with zero core dependencies. |
+| `optional-modules/` | Dormant plug-in guides (Frontend UI anti-slop, Visual Diagrams/Excalidraw, Research MCPs, Google Colab GPU, AI Evals, Private Context Hub, Cross-Harness Sync, Repo Hygiene) with zero core dependencies. |
 
 ### Developer Quick Start (GitHub Template)
 1. Click **Use this template** on GitHub -> clone locally into a clean non-OneDrive folder (e.g., `~/Projects/` or `C:\Users\<you>\Projects\`).

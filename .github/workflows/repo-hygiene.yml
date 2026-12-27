@@ -1,0 +1,41 @@
+name: Repo Hygiene
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run repo-hygiene checker and unit tests
+        run: |
+          if [ -f optional-modules/repo-hygiene/check_hygiene.py ]; then
+            python optional-modules/repo-hygiene/check_hygiene.py
+            python -m unittest discover -s optional-modules/repo-hygiene -v
+          else
+            echo "optional-modules/repo-hygiene/ not present; skipping."
+          fi
+
+      - name: Run cross-harness-sync unit tests
+        run: |
+          if [ -f optional-modules/cross-harness-sync/test_sync_mirrors.py ]; then
+            python -m unittest discover -s optional-modules/cross-harness-sync -v
+          else
+            echo "optional-modules/cross-harness-sync/ not present; skipping."
+          fi
