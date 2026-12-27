@@ -28,7 +28,7 @@ A cross-OS (Windows, macOS, Linux), model-agnostic project workspace template bu
 8. **Skill Supply-Chain Safety:** Never install or run third-party skills/MCPs without verifying the exact repo owner and reading the full `SKILL.md` and scripts first.
 9. **Post-Work Hygiene:** Before declaring a multi-step task or chat finished (nothing pending), automatically run a compact retro (what worked, friction, optional rule/skill proposals — never auto-applying) and offer to archive finished plans from `docs/active/` to `docs/archive/`.
 10. **Self-Contained Terminal Commands:** Always start every copy-paste terminal command block meant for the user with `cd <repo-path>` (or use full paths) so commands run cleanly from any freshly opened terminal window.
-11. **Track Pending User Actions:** Whenever you ask the user to perform a manual step (approval, terminal command, PR push/merge, or cross-repo handoff), carry a compact `Pending on You` checklist at the end of subsequent replies in that chat until the user explicitly confirms each item is done or skipped.
+11. **Track Pending User Actions:** Whenever you ask the user to perform a manual step (approval, terminal command, PR push/merge, or cross-repo handoff), carry a compact `Pending on You` checklist at the end of subsequent replies in that chat until the user confirms each item is done or skipped — and read-only verify any locally checkable step (e.g., `git status`/branch/log or mirrored file hashes) before clearing it.
 
 ## Routing Table
 
