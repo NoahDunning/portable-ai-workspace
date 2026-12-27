@@ -49,4 +49,4 @@ A cross-OS (Windows, macOS, Linux), model-agnostic project workspace template bu
 | Past architectural choices (*what + why*) | `docs/decisions/` | `docs/archive/` |
 | Architecture, terminology glossary, and cross-harness switching | `docs/reference/` | `docs/archive/` |
 | Sample vs. private app data contract | `data/sample/README.md` & `data/private/README.md` | Never expose `data/private/` |
-| Optional add-ons (Frontend UI, Diagrams, Research Tools, Colab GPU, AI Evals, Context Hub) | `optional-modules/README.md` | Do not load unless project needs it |
+| Optional add-ons (Frontend UI, Diagrams, Research Tools, Colab GPU, AI Evals, Context Hub, Cross-Harness Sync) | `optional-modules/README.md` | Do not load unless project needs it |

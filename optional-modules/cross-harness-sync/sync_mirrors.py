@@ -1,0 +1,298 @@
+#!/usr/bin/env python3
+"""Mirror universal skills and global preferences across AI harnesses as plain LF copies."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import sys
+from pathlib import Path
+
+VALID_TARGETS = ("antigravity", "claude", "codex")
+
+
+def _default_repo_root() -> Path:
+    candidate = Path(__file__).resolve().parents[2]
+    if (candidate / ".agents" / "skills").is_dir():
+        return candidate
+    return Path.cwd()
+
+
+def _sha256_upper(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest().upper()
+
+
+def _validate_skill_name(name: str) -> bool:
+    if not name or name in {".", ".."}:
+        return False
+    if "/" in name or "\\" in name:
+        return False
+    return Path(name).name == name
+
+
+def _skill_target_path(home: Path, target: str, skill_name: str) -> Path:
+    if target == "antigravity":
+        return home / ".gemini" / "config" / "skills" / skill_name / "SKILL.md"
+    if target == "claude":
+        return home / ".claude" / "skills" / skill_name / "SKILL.md"
+    if target == "codex":
+        return home / ".agents" / "skills" / skill_name / "SKILL.md"
+    raise ValueError(f"Unknown target: {target}")
+
+
+def _prefs_target_path(home: Path, target: str) -> Path:
+    if target == "antigravity":
+        return home / ".gemini" / "GEMINI.md"
+    if target == "claude":
+        return home / ".claude" / "CLAUDE.md"
+    if target == "codex":
+        return home / ".codex" / "AGENTS.md"
+    raise ValueError(f"Unknown target: {target}")
+
+
+def _has_symlink_in_target_chain(home: Path, target_path: Path) -> bool:
+    if target_path.is_symlink():
+        return True
+    current = target_path.parent
+    while current != home and current != current.parent:
+        if current.is_symlink():
+            return True
+        current = current.parent
+    return False
+
+
+def _discover_skills(repo: Path) -> list[str]:
+    skills_dir = repo / ".agents" / "skills"
+    if not skills_dir.is_dir():
+        return []
+    found: list[str] = []
+    for entry in sorted(skills_dir.iterdir(), key=lambda p: p.name):
+        if entry.is_dir() and (entry / "SKILL.md").is_file():
+            found.append(entry.name)
+    return found
+
+
+def _parse_targets(raw: str) -> list[str]:
+    targets = [part.strip().lower() for part in raw.split(",") if part.strip()]
+    if not targets:
+        raise ValueError("No targets specified.")
+    invalid = [t for t in targets if t not in VALID_TARGETS]
+    if invalid:
+        raise ValueError(
+            f"Unknown target(s): {', '.join(invalid)}. Valid targets: {', '.join(VALID_TARGETS)}"
+        )
+    # Preserve order while removing duplicates.
+    return list(dict.fromkeys(targets))
+
+
+def _sync_one_item(
+    label: str,
+    master_path: Path,
+    target_paths: list[tuple[str, Path]],
+    home: Path,
+    apply: bool,
+) -> bool:
+    if not master_path.is_file():
+        print(f"Error: Master file not found: {master_path}", file=sys.stderr)
+        return False
+    if master_path.is_symlink():
+        print(f"Error: Refusing symlink master file: {master_path}", file=sys.stderr)
+        return False
+
+    master_bytes = master_path.read_bytes()
+    if b"\r" in master_bytes:
+        print(
+            f"Error: CRLF detected in master file ({master_path}). Convert to LF first.",
+            file=sys.stderr,
+        )
+        return False
+
+    master_sha = _sha256_upper(master_bytes)
+    print(
+        f"MASTER  | {label} | {master_path} | Bytes={len(master_bytes)} "
+        f"| HasCR=False | Symlink=False | SHA256={master_sha}"
+    )
+
+    all_ok = True
+    for target_name, target_path in target_paths:
+        if _has_symlink_in_target_chain(home, target_path):
+            print(
+                f"Error: Refusing symlink target ({target_name}): {target_path}",
+                file=sys.stderr,
+            )
+            all_ok = False
+            continue
+        if target_path.exists() and not target_path.is_file():
+            print(
+                f"Error: Target exists and is not a regular file ({target_name}): {target_path}",
+                file=sys.stderr,
+            )
+            all_ok = False
+            continue
+
+        try:
+            if apply:
+                target_path.parent.mkdir(parents=True, exist_ok=True)
+                target_path.write_bytes(master_bytes)
+                written = target_path.read_bytes()
+                has_cr = b"\r" in written
+                is_link = target_path.is_symlink()
+                written_sha = _sha256_upper(written)
+                if written != master_bytes or has_cr or is_link:
+                    print(
+                        f"Error: Post-write verification failed for {target_path}",
+                        file=sys.stderr,
+                    )
+                    all_ok = False
+                    continue
+                print(
+                    f"SYNCED  | {target_name} | {target_path} | Bytes={len(written)} "
+                    f"| HasCR={has_cr} | Symlink={is_link} | SHA256={written_sha}"
+                )
+            else:
+                if not target_path.exists():
+                    print(f"MISSING | {target_name} | {target_path}")
+                    all_ok = False
+                    continue
+                current = target_path.read_bytes()
+                has_cr = b"\r" in current
+                is_link = target_path.is_symlink()
+                current_sha = _sha256_upper(current)
+                if current == master_bytes and not has_cr and not is_link:
+                    print(
+                        f"OK      | {target_name} | {target_path} | Bytes={len(current)} "
+                        f"| HasCR={has_cr} | Symlink={is_link} | SHA256={current_sha}"
+                    )
+                else:
+                    print(
+                        f"DRIFT   | {target_name} | {target_path} | Bytes={len(current)} "
+                        f"| HasCR={has_cr} | Symlink={is_link} | SHA256={current_sha}"
+                    )
+                    all_ok = False
+        except OSError as exc:
+            print(
+                f"Error: Failed accessing target ({target_name}) {target_path}: {exc}",
+                file=sys.stderr,
+            )
+            all_ok = False
+
+    return all_ok
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Mirror universal .agents/skills/*/SKILL.md files (and optional global "
+            "preferences) across Antigravity, Claude Code, and Codex as plain LF copies."
+        )
+    )
+    parser.add_argument(
+        "skills",
+        nargs="*",
+        help="Skill folder name(s) under .agents/skills/ (e.g., verify-work).",
+    )
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="Sync or verify every skill under .agents/skills/*/SKILL.md.",
+    )
+    parser.add_argument(
+        "--prefs",
+        type=Path,
+        default=None,
+        help="Optional path to a canonical global preferences Markdown file to mirror.",
+    )
+    parser.add_argument(
+        "--targets",
+        default=",".join(VALID_TARGETS),
+        help="Comma-separated harness targets (default: antigravity,claude,codex).",
+    )
+    mode_group = parser.add_mutually_exclusive_group()
+    mode_group.add_argument(
+        "--apply",
+        action="store_true",
+        help="Write plain LF copies to targets and verify post-write SHA-256 parity.",
+    )
+    mode_group.add_argument(
+        "--check",
+        action="store_true",
+        help="Read-only dry-run verification (default when --apply is omitted).",
+    )
+    parser.add_argument(
+        "--repo",
+        type=Path,
+        default=None,
+        help="Override repository root containing .agents/skills/.",
+    )
+    parser.add_argument(
+        "--home",
+        type=Path,
+        default=None,
+        help="Override user home directory (useful for isolated testing).",
+    )
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    try:
+        args = parser.parse_args(argv)
+    except SystemExit as exc:
+        return int(exc.code) if isinstance(exc.code, int) else 2
+
+    if not args.skills and not args.all and args.prefs is None:
+        print(
+            "Error: Provide at least one skill name, --all, or --prefs <path>.",
+            file=sys.stderr,
+        )
+        return 2
+
+    try:
+        targets = _parse_targets(args.targets)
+    except ValueError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+
+    repo = (args.repo or _default_repo_root()).resolve()
+    home = (args.home or Path.home()).resolve()
+
+    skill_names: list[str] = []
+    if args.all:
+        skill_names.extend(_discover_skills(repo))
+        if not skill_names:
+            print(
+                f"Error: No skills found under {repo / '.agents' / 'skills'}",
+                file=sys.stderr,
+            )
+            return 1
+
+    for name in args.skills:
+        if not _validate_skill_name(name):
+            print(f"Error: Invalid skill name: {name}", file=sys.stderr)
+            return 2
+        if name not in skill_names:
+            skill_names.append(name)
+
+    all_ok = True
+    for skill in skill_names:
+        master = repo / ".agents" / "skills" / skill / "SKILL.md"
+        target_paths = [(t, _skill_target_path(home, t, skill)) for t in targets]
+        if not _sync_one_item(skill, master, target_paths, home, apply=args.apply):
+            all_ok = False
+
+    if args.prefs is not None:
+        prefs_master = args.prefs.expanduser()
+        target_paths = [(t, _prefs_target_path(home, t)) for t in targets]
+        if not _sync_one_item(
+            "global-preferences", prefs_master, target_paths, home, apply=args.apply
+        ):
+            all_ok = False
+
+    if not args.apply and not all_ok:
+        print("Dry-run found missing/drifted targets or errors. Re-run with --apply to sync.")
+
+    return 0 if all_ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
