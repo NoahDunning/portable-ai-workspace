@@ -34,7 +34,7 @@ Never delete or overwrite existing user files blindly! Follow this 5-step safety
 After completing a repeatable multi-step workflow or whenever the user corrects the AI twice on the same issue:
 1. Review the session for hidden friction, repeated corrections, or reusable step sequences.
 2. **Propose (never auto-apply blindly!)** the highest-leverage improvement using the **Poteto Pyramid**:
-   - *First choice:* Can this become a deterministic test, linter rule, or folder boundary?
+   - *First choice:* Can this become a deterministic test, linter rule, folder boundary, or **safe workflow automation** (e.g., an account-verified CLI command or deterministic script with an explicit user approval gate and read-only verification)?
    - *Second choice:* Should we package this repeatable workflow as a lean new `.agents/skills/<name>/SKILL.md` (with everyday natural-speech triggers in `description:`)?
      - Ask whether the new skill is **project-only** (stays strictly inside this repo's `.agents/skills/`), **universal & shareable** (master copy in the template repo's `.agents/skills/`), or **universal & private** (master copy in the user's private context repo).
      - For **universal** skills, offer to mirror plain `LF` copies (zero Windows symlinks) to the user's local global harness skill folders (`~/.gemini/config/skills/`, `~/.claude/skills/`, `~/.agents/skills/`) — keep universal global skills lean (~<=10–12; avoid ~50+ skill bloat that degrades context and trigger precision) and place tool-specific packs under `optional-modules/`.
