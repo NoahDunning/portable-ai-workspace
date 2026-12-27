@@ -67,7 +67,7 @@ Whenever verified changes are ready to publish to GitHub:
      1. `git push -u origin <branch>`
      2. `gh pr create --base main --head <branch> --title "..." --body "..."`
      3. `gh pr merge --merge --delete-branch`
-   - Follow immediately with a read-only `git status -sb` and `git branch -vv` check confirming the checkout is cleanly back on `main` and the local feature branch is deleted.
+   - Follow immediately with a read-only `git status -sb` and `git branch -vv` check confirming the checkout is cleanly back on `main` and the local feature branch is deleted (if `gh pr merge --delete-branch` fails during local cleanup, check `gh pr view <num> --json state` before retrying the merge).
 4. **Manual Web-UI Fallback (When `gh` Is Missing or Signed Into a Different Account):**
    - Provide the push block starting with `cd <repo-path>` followed by `git push -u origin <branch>`.
    - Provide a reviewer-ready **PR Title** and **PR Description** (`## Summary`, `## What Changed`, `## Verification`) in **two separate copyable code blocks** so each pastes directly into GitHub before clicking **Create pull request -> Merge pull request -> Delete branch**.
