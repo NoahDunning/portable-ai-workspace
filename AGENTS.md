@@ -42,7 +42,7 @@ A cross-OS (Windows, macOS, Linux), model-agnostic project workspace template bu
 | Checking if docs, scope, links, and repo files are aligned | `.agents/skills/project-alignment-audit/SKILL.md` | `docs/archive/` |
 | Implementing features or fixing bugs | `.agents/skills/tdd-and-minimal-code/SKILL.md` + `docs/reference/GLOSSARY.md` | `docs/archive/`, `optional-modules/` |
 | Reviewing finished code or cleaning AI slop | `.agents/skills/deslop-and-review/SKILL.md` (run in fresh pass) | Implementer scratch history |
-| Proving a build works or checking merge safety | `.agents/skills/verify-work/SKILL.md` | `docs/archive/` |
+| Proving a build works, checking merge safety, or pushing a PR | `.agents/skills/verify-work/SKILL.md` | `docs/archive/` |
 | Security check, publishing to GitHub, or auditing a skill | `.agents/skills/security-audit/SKILL.md` | `docs/archive/` |
 | Reorganizing folders, Level Set (*"what's going on?"*), Walk/Mutation Test, or 6-month Anti-Hobbling audit | `.agents/skills/workspace-architect/SKILL.md` | `docs/archive/` |
 | Active in-flight plans | `docs/active/` | `docs/archive/` (`ARCHIVED — DO NOT FOLLOW`) |
