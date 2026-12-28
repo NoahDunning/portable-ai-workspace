@@ -62,7 +62,7 @@ class TestCheckHygiene(unittest.TestCase):
             "docs/reference/architecture.md",
             "AGENTS.md + 2 Skills\n## 2 Core Auto-Triggering Skills\n",
         )
-        self._write("docs/guide.md", "# Guide\n")
+        self._write("docs/guide.md", "# Guide\n\n## Top\n\n## Section\n")
 
     def test_clean_minimal_repo_passes(self) -> None:
         self._seed_clean_repo()
@@ -162,6 +162,8 @@ class TestCheckHygiene(unittest.TestCase):
             "docs/links.md",
             "\n".join(
                 [
+                    "# Local",
+                    "",
                     "Valid: [ok](./guide.md#section)",
                     "External: [site](https://example.com)",
                     "Protocol-relative: [cdn](//example.com/a.js)",
@@ -190,6 +192,71 @@ class TestCheckHygiene(unittest.TestCase):
         self.assertNotIn("example.com", out)
         self.assertNotIn("missing-inline.md", out)
         self.assertNotIn("missing-fenced.md", out)
+
+    def test_markdown_heading_anchors_validated(self) -> None:
+        self._seed_clean_repo()
+        self._write(
+            "docs/anchors.md",
+            "\n".join(
+                [
+                    "## 11 Core Auto-Triggering Skills (`.agents/skills/`)",
+                    "## Use `<tag>` here",
+                    "## Notes",
+                    "## Notes",
+                    "## Notes-1",
+                    "```markdown",
+                    "## Fake Heading Inside Fence",
+                    "```",
+                    "",
+                    "Valid cross-file: [ok](./guide.md#top)",
+                    "Valid backticks: [ok](#11-core-auto-triggering-skills-agentsskills)",
+                    "Valid code tag: [ok](#use-tag-here)",
+                    "Valid duplicate: [ok](#notes-1)",
+                    "Valid collision: [ok](#notes-1-1)",
+                    "Broken cross-file: [bad](./guide.md#missing-section)",
+                    "Broken local: [bad](#missing-local)",
+                    "Broken fenced: [bad](#fake-heading-inside-fence)",
+                ]
+            )
+            + "\n",
+        )
+
+        code, out, _ = run_cli(["--repo", str(self.repo), "--today", "2026-12-27"])
+
+        self.assertEqual(code, 1)
+        self.assertIn("./guide.md#missing-section", out)
+        self.assertIn("#missing-local", out)
+        self.assertIn("#fake-heading-inside-fence", out)
+        self.assertNotIn("./guide.md#top", out)
+        self.assertNotIn("#11-core-auto-triggering-skills-agentsskills", out)
+        self.assertNotIn("#use-tag-here", out)
+        self.assertNotIn("#notes-1", out)
+        self.assertNotIn("#notes-1-1", out)
+
+    def test_untracked_non_ignored_files_scanned_via_git(self) -> None:
+        self._seed_clean_repo()
+        self._write("docs/untracked.md", b"line 1\r\nC:\\Users\\alice\\secret\n")
+        seen_cmds: list[list[str]] = []
+
+        def fake_run(cmd: list[str], **kwargs: object) -> subprocess.CompletedProcess[bytes]:
+            seen_cmds.append(cmd)
+            if "-s" in cmd:
+                stdout = b"100644 deadbeef 0\tAGENTS.md\x00"
+                return subprocess.CompletedProcess(cmd, 0, stdout=stdout, stderr=b"")
+            stdout = b"AGENTS.md\x00docs/untracked.md\x00"
+            return subprocess.CompletedProcess(cmd, 0, stdout=stdout, stderr=b"")
+
+        with mock.patch.object(subprocess, "run", side_effect=fake_run):
+            code, out, _ = run_cli(["--repo", str(self.repo), "--today", "2026-12-27"])
+
+        self.assertEqual(code, 1)
+        self.assertTrue(
+            any("-co" in cmd and "--exclude-standard" in cmd for cmd in seen_cmds),
+            msg=f"Expected git ls-files -co --exclude-standard, saw {seen_cmds}",
+        )
+        self.assertIn("docs/untracked.md", out)
+        self.assertIn("crlf", out)
+        self.assertIn("local-paths", out)
 
     def test_local_paths_flagged_and_placeholders_allowed(self) -> None:
         self._seed_clean_repo()

@@ -4,7 +4,7 @@
 
 ## What It Does
 
-`check_hygiene.py` is a zero-dependency, read-only Python 3.10+ standard-library sensor that runs 9 deterministic repository hygiene and alignment checks in one command (and on GitHub pull requests via `.github/workflows/repo-hygiene.yml`):
+`check_hygiene.py` is a zero-dependency, read-only Python 3.10+ standard-library sensor that runs 9 deterministic repository hygiene and alignment checks across tracked and untracked non-ignored files in one command (and on GitHub pull requests via `.github/workflows/repo-hygiene.yml`):
 
 **Hard-Fail Checks (Exit `1`):**
 1. **`agents-length`:** Root `AGENTS.md` stays `<= 120` lines.
@@ -12,7 +12,7 @@
 3. **`gitignore-guardrails`:** `.gitignore` (when present) blocks `.env`, `data/private/`, and `personal/`.
 4. **`symlinks`:** Zero filesystem symlinks **and** zero Git index mode `120000` symlinks (catches symlinks on Windows even when `core.symlinks=false`).
 5. **`crlf`:** Zero `CR`/`CRLF` bytes in text files (binary files and NUL-containing files are skipped automatically).
-6. **`markdown-links`:** Every relative Markdown link points to an existing file or folder (fenced code blocks, inline backticks, external URLs, and pure `#anchors` are skipped).
+6. **`markdown-links`:** Every relative Markdown link points to an existing file or folder, and `#fragment` anchors match real Markdown headings (fenced code blocks, inline backticks, and external URLs are skipped).
 7. **`local-paths`:** Flags leaked local machine paths (`C:\Users\<name>`, `C:/Users/<name>`, `/Users/<name>`, and `file:///<path>`) while allowing documented placeholders (`<you>`, `...`).
 8. **`skill-counts` (template-aware):** Counts `.agents/skills/*/SKILL.md` and checks matching counts in `README.md`, `START-HERE.md`, `guide.html`, and `docs/reference/architecture.md` **only when those files exist and contain template count phrases** (spawned projects that delete or rewrite them skip cleanly).
 

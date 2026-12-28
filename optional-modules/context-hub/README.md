@@ -31,7 +31,8 @@
 |-- migration/                   # Tracked sync checklists & status (no raw dumps)
 |-- private-local/               # GITIGNORED (optional): local-only vault links
 `-- inbox/
-    `-- migration/               # GITIGNORED: raw exports & BEFORE-*.md snapshots
+    |-- migration/               # GITIGNORED: raw exports & BEFORE-*.md snapshots
+    `-- retro-sweeps/            # GITIGNORED: Mode 5 cross-chat batch digests & reports
 ```
 
 ### Copy-Paste Starter `.gitignore`
@@ -41,14 +42,15 @@
 .env.*
 private-local/
 
-# Raw platform exports & pre-edit safety snapshots
+# Raw platform exports, pre-edit safety snapshots & Mode 5 cross-chat digests
 inbox/migration/
+inbox/retro-sweeps/
 BEFORE-*.md
 ```
 
 Verify your ignore rules right after creating the repo:
 ```text
-git check-ignore -v inbox/migration/test.md private-local/test.md .env
+git check-ignore -v inbox/migration/test.md inbox/retro-sweeps/test.md private-local/test.md .env
 ```
 
 ---

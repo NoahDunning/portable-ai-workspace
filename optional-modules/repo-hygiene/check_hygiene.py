@@ -60,6 +60,10 @@ FILE_URI_RE = re.compile(r"file:///([A-Za-z0-9_~./][^\s`\"'|)]*)")
 
 FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 INLINE_CODE_RE = re.compile(r"(`+)(?!`)(?:(?!\n[ \t]*\n).)+?(?<!`)\1", re.DOTALL)
+ATX_HEADING_RE = re.compile(r"^ {0,3}#{1,6}[ \t]+(.+?)(?:[ \t]+#+[ \t]*)?$")
+INLINE_LINK_TEXT_RE = re.compile(r"!?\[([^\]]*)\]\([^)]+\)")
+HTML_TAG_RE = re.compile(r"<[^>]+>")
+SLUG_STRIP_RE = re.compile(r"[^\w\s-]")
 MD_LINK_RE = re.compile(
     r"(?<!!)\[[^\]]+\]\(([^)\s]+)(?:\s+[\"'][^\"']*[\"'])?\)"
 )
@@ -118,7 +122,7 @@ def _discover_files(repo: Path) -> tuple[list[str], set[str]]:
     git_symlinks: set[str] = set()
     try:
         ls_proc = subprocess.run(
-            ["git", "-C", str(repo), "ls-files", "-z"],
+            ["git", "-C", str(repo), "ls-files", "-co", "--exclude-standard", "-z"],
             capture_output=True,
             check=False,
         )
@@ -179,7 +183,7 @@ def _is_placeholder_segment(seg: str) -> bool:
     )
 
 
-def _strip_code_from_markdown(text: str) -> str:
+def _strip_fenced_code(text: str) -> str:
     kept_lines: list[str] = []
     in_fence = False
     fence_char = ""
@@ -203,8 +207,51 @@ def _strip_code_from_markdown(text: str) -> str:
                 kept_lines.append("")
                 continue
         kept_lines.append("" if in_fence else line)
-    joined = "\n".join(kept_lines)
+    return "\n".join(kept_lines)
+
+
+def _strip_code_from_markdown(text: str) -> str:
+    joined = _strip_fenced_code(text)
     return INLINE_CODE_RE.sub(lambda m: " " * len(m.group(0)), joined)
+
+
+def _heading_to_github_slug(heading: str) -> str:
+    # Unwrap inline links/tags only outside backticks, matching GitHub slugs.
+    parts: list[str] = []
+    pos = 0
+    for match in INLINE_CODE_RE.finditer(heading):
+        outside = INLINE_LINK_TEXT_RE.sub(r"\1", heading[pos : match.start()])
+        parts.append(HTML_TAG_RE.sub("", outside))
+        delim_len = len(match.group(1))
+        parts.append(match.group(0)[delim_len:-delim_len])
+        pos = match.end()
+    tail = INLINE_LINK_TEXT_RE.sub(r"\1", heading[pos:])
+    parts.append(HTML_TAG_RE.sub("", tail))
+    plain = SLUG_STRIP_RE.sub("", "".join(parts).strip().lower())
+    return re.sub(r"\s", "-", plain)
+
+
+def _extract_markdown_anchors(text: str) -> set[str]:
+    anchors: set[str] = set()
+    counts: dict[str, int] = {}
+    for line in _strip_fenced_code(text).splitlines():
+        match = ATX_HEADING_RE.match(line)
+        if not match:
+            continue
+        base_slug = _heading_to_github_slug(match.group(1))
+        if not base_slug:
+            continue
+        if base_slug not in anchors:
+            counts.setdefault(base_slug, 0)
+            anchors.add(base_slug)
+            continue
+        # Mirror github-slugger duplicate disambiguation (-1, -2, ...).
+        idx = counts.get(base_slug, 0) + 1
+        while f"{base_slug}-{idx}" in anchors:
+            idx += 1
+        counts[base_slug] = idx
+        anchors.add(f"{base_slug}-{idx}")
+    return anchors
 
 
 def _check_agents_length(repo: Path, findings: list[Finding]) -> None:
@@ -312,6 +359,7 @@ def _check_symlinks_and_crlf(
 def _check_markdown_links(
     repo: Path, files: list[str], git_symlinks: set[str], findings: list[Finding]
 ) -> None:
+    anchor_cache: dict[Path, set[str]] = {}
     for rel in files:
         if rel in git_symlinks:
             continue
@@ -325,30 +373,53 @@ def _check_markdown_links(
             lowered = raw_target.lower()
             if (
                 not raw_target
-                or raw_target.startswith("#")
                 or raw_target.startswith("//")
                 or lowered.startswith(EXTERNAL_SCHEME_PREFIXES)
                 or "<" in raw_target
                 or ">" in raw_target
             ):
                 continue
-            target_no_frag = raw_target.split("#", 1)[0].split("?", 1)[0]
+            target_part, has_frag, raw_frag = raw_target.partition("#")
+            target_no_frag = target_part.split("?", 1)[0]
             if not target_no_frag:
-                continue
-            decoded = unquote(target_no_frag)
-            if decoded.startswith("/"):
-                resolved = repo / decoded.lstrip("/")
+                if not has_frag or not raw_frag:
+                    continue
+                resolved = path
             else:
-                resolved = path.parent / decoded
-            if not resolved.exists():
-                findings.append(
-                    Finding(
-                        "FAIL",
-                        "markdown-links",
-                        rel,
-                        f"Broken relative link target '{raw_target}'.",
+                decoded = unquote(target_no_frag)
+                if decoded.startswith("/"):
+                    resolved = repo / decoded.lstrip("/")
+                else:
+                    resolved = path.parent / decoded
+                if not resolved.exists():
+                    findings.append(
+                        Finding(
+                            "FAIL",
+                            "markdown-links",
+                            rel,
+                            f"Broken relative link target '{raw_target}'.",
+                        )
                     )
-                )
+                    continue
+            if has_frag and raw_frag and resolved.is_file() and resolved.suffix.lower() == ".md":
+                cache_key = resolved.resolve()
+                if cache_key not in anchor_cache:
+                    target_text = (
+                        text
+                        if cache_key == path.resolve()
+                        else resolved.read_text(encoding="utf-8", errors="replace")
+                    )
+                    anchor_cache[cache_key] = _extract_markdown_anchors(target_text)
+                frag = unquote(raw_frag).lower()
+                if frag not in anchor_cache[cache_key]:
+                    findings.append(
+                        Finding(
+                            "FAIL",
+                            "markdown-links",
+                            rel,
+                            f"Broken heading anchor target '{raw_target}'.",
+                        )
+                    )
 
 
 def _is_placeholder_file_uri(rest: str) -> bool:
