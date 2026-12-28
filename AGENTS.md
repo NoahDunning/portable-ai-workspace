@@ -26,9 +26,9 @@ A cross-OS (Windows, macOS, Linux), model-agnostic project workspace template bu
 6. **Code Comments:** Explain *why* non-obvious decisions exist; never add redundant line-by-line narration. Keep detailed coding-style checks in the fresh Standards Review pass, not here.
 7. **Plain-English Clarity:** Explain technical concepts clearly without hiding real paths or mechanics. If the user asks *"wait what?"* or *"explain in plain English"*, immediately translate using `docs/reference/GLOSSARY.md`.
 8. **Skill Supply-Chain Safety:** Never install or run third-party skills/MCPs without verifying the exact repo owner and reading the full `SKILL.md` and scripts first.
-9. **Post-Work Hygiene:** Before declaring a multi-step task or chat finished (nothing pending), automatically run a compact retro (what worked, friction, optional rule/skill proposals — never auto-applying) and offer to archive finished plans from `docs/active/` to `docs/archive/`.
+9. **Post-Work Hygiene:** Before suggesting a GitHub push/PR or declaring a multi-step task or chat finished (nothing pending), automatically run a compact retro (what worked, friction, optional rule/skill proposals — never auto-applying) and offer to archive finished plans from `docs/active/` to `docs/archive/`.
 10. **Self-Contained Terminal Commands:** Always start every copy-paste terminal command block meant for the user with `cd <repo-path>` (or use full paths) so commands run cleanly from any freshly opened terminal window.
-11. **Track Pending User Actions:** Whenever you ask the user to perform a manual step (approval, terminal command, PR push/merge, or cross-repo handoff), carry a compact `Pending on You` checklist at the end of subsequent replies in that chat until the user confirms each item is done or skipped — and read-only verify any locally checkable step (e.g., `git status`/branch/log or mirrored file hashes) before clearing it.
+11. **Track Pending User Actions:** Whenever you ask the user to perform a manual step (approval, terminal command, PR push/merge, or cross-repo handoff) or offer an optional proposal (rule/skill edit, follow-up, or parking decision), carry a compact `Pending on You` checklist listing **Optional** first, then **Required** at the end of subsequent replies in that chat until the user confirms each item is done, parked, or skipped — and read-only verify any locally checkable step (e.g., `git status`/branch/log or mirrored file hashes) before clearing it.
 12. **Proactive Model & Effort Tips:** At task start, phase transitions (Planning -> Implementation -> Review), or whenever the active model/effort is clearly overkill or underpowered, append a 1-line `Model/Effort Tip:` at the end of your reply (see `.agents/skills/model-and-escalation-router/SKILL.md`).
 
 ## Routing Table
@@ -38,6 +38,7 @@ A cross-OS (Windows, macOS, Linux), model-agnostic project workspace template bu
 | First-time setup or cleaning an existing messy workspace | `.agents/skills/onboard-workspace/SKILL.md` | `docs/archive/`, `optional-modules/` |
 | Choosing script vs. local AI vs. cloud model, effort tier, escalating, or de-escalating | `.agents/skills/model-and-escalation-router/SKILL.md` | `docs/archive/` |
 | Deep research, analyzing playlists/videos/papers, or auditing a new source against prior findings | `.agents/skills/evidence-based-research/SKILL.md` | `docs/archive/` |
+| Checking unread project research updates or newer global standards at chat start | `.agents/skills/project-research-lookup/SKILL.md` | `docs/archive/` |
 | Planning a new project, ambiguous feature, or architecture change | `.agents/skills/interview-and-plan/SKILL.md` | `docs/archive/` |
 | Checking if docs, scope, links, and repo files are aligned | `.agents/skills/project-alignment-audit/SKILL.md` | `docs/archive/` |
 | Implementing features or fixing bugs | `.agents/skills/tdd-and-minimal-code/SKILL.md` + `docs/reference/GLOSSARY.md` | `docs/archive/`, `optional-modules/` |

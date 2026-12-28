@@ -396,7 +396,7 @@
         <div class="inspector" id="file-inspector"></div>
       </div>
 
-      <h2 class="section-title">10 Auto-Triggering Skills (<code>.agents/skills/</code>)</h2>
+      <h2 class="section-title">11 Auto-Triggering Skills (<code>.agents/skills/</code>)</h2>
       <table>
         <thead>
           <tr>
@@ -452,9 +452,14 @@
             <td>Step 1 Coding Harness vs. Web Chat check, Safe Migration routing, Simple vs. Full preference saved locally.</td>
           </tr>
           <tr>
+            <td><code>project-research-lookup</code></td>
+            <td>opening an existing repo chat, "any research updates?", "check my research inbox"</td>
+            <td>Reads a user-configured research inbox read-only (quiet 2-line notice when unread items apply), separates unverified triage from cloud-verified findings, never auto-edits repo files.</td>
+          </tr>
+          <tr>
             <td><code>model-and-escalation-router</code></td>
             <td>"which model should I use?", "should this run locally?", "what effort level?", "escalate to cloud"</td>
-            <td>Machine-agnostic 3-layer execution ladder (deterministic scripts &rarr; local AI with Hard Tool Air-Gap &rarr; PII-sanitized cloud escalation) and living effort heuristics.</td>
+            <td>Machine-agnostic 3-layer execution ladder (deterministic scripts &rarr; local AI with Hard Tool Air-Gap &rarr; PII-sanitized cloud escalation), pluggable runtime AI adapter (<code>AI_PROVIDER=local|cloud</code>), and living effort heuristics.</td>
           </tr>
         </tbody>
       </table>
@@ -583,7 +588,7 @@
         },
         {
           path: ".agents/skills/",
-          badge: "10 Auto-Triggering Skills",
+          badge: "11 Auto-Triggering Skills",
           summary: "Open-standard progressive-disclosure playbooks (SKILL.md).",
           why: "Only the short YAML name and description load at startup; full playbooks load strictly when triggered by natural speech or task context — preventing Context Rot.",
           rule: "Always inspect third-party SKILL.md files and repo owners before adding new skills."
