@@ -5,8 +5,9 @@ description: >-
   model, or a cloud frontier model, choosing a reasoning effort level, handling
   sensitive/private files or local OCR, escalating when a local model stalls,
   or proactively appending a 1-line Model/Effort Tip at task start or phase
-  transitions (e.g., "which model should I use?", "should this run locally?",
-  "what effort level?", "escalate to cloud").
+  transitions, or configuring a pluggable local/cloud runtime AI adapter (BYOK)
+  (e.g., "which model should I use?", "should this run locally?", "what effort
+  level?", "escalate to cloud").
 ---
 
 # Model, Harness & Escalation Router
@@ -41,6 +42,19 @@ Walk top-to-bottom and stop at the lowest layer that solves the task reliably:
      3. **`>20`-step multi-file refactors or complex visual UI** (dense visual charts, layouts, or multi-file architectural changes), or
      4. **Final pre-merge gate** (fresh `deslop-and-review` + `security-audit` on the PII-sanitized feature-branch diff against `main`).
    - **Cloud -> Local De-Escalation Rule:** When a task starts in Cloud for planning or live-doc checks, once the approved plan is saved to `docs/active/<feature>-plan.md` with zero live-doc unknowns left, stop coding in Cloud and hand the user a self-contained **"Slice 1 Local Prompt"** pointing at `docs/active/<feature>-plan.md` so implementation drops back to `$0` local AI.
+
+## App-Runtime AI Rule (Pluggable Local/Cloud Adapter)
+
+When a built application genuinely requires AI at runtime (after ruling out Layer 0 deterministic scripts), route all runtime model calls through **one pluggable OpenAI-compatible adapter** configured strictly via environment variables — never hardcode vendor SDK lock-in or specific model names in application code, shared skills, or docs:
+
+- `AI_PROVIDER=local|cloud`
+- `AI_BASE_URL` (endpoint URL for the selected local server or cloud provider)
+- `AI_MODEL` (concrete model ID supplied in local `.env` or per-machine config, never hardcoded in templates)
+- `AI_API_KEY` (placeholder in `.env.example`; real key only in gitignored `.env` or secret store)
+
+**Default Configuration by Context:**
+- **Personal / Self-Hosted Default:** Set `AI_PROVIDER=local` by default so private data stays local at `$0` ongoing API cost, with `AI_PROVIDER=cloud` available as an explicit escalation switch when needed.
+- **Sanitized Public / Portfolio Default:** Default `.env.example` and quickstart docs to `AI_PROVIDER=cloud` (**BYOK** — Bring Your Own Key, placeholder key only) so anyone cloning the repo can run it without local GPU setup, and document `AI_PROVIDER=local` as a **1-setting switch**.
 
 ## Reasoning Effort Heuristic *(Living Heuristic — Cloud & Local)*
 
