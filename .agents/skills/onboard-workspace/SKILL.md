@@ -44,7 +44,11 @@ Save the user's 2-line choice into gitignored `.workspace-mode.local.md` (so per
    - **If you DID mirror universal skills globally and this is a solo/private repo:** Offer to remove the duplicate universal skill copies locally (`optional-modules/cross-harness-sync/sync_mirrors.py --prune-universal <repo>`, which verifies global mirrors exist before deleting anything) so the repo inherits future global mirror updates automatically.
      - *Tip:* After pruning, replace local `.agents/skills/<name>/SKILL.md` paths in `AGENTS.md` with plain skill names so agents load global mirrors without hitting missing local paths.
    - **If this is a public/standalone repo (with or without global mirrors):** Keep local `.agents/skills/` copies so external cloners get a complete standalone workspace, and refresh them anytime via `sync_mirrors.py --all --project <repo>`.
-4. Confirm they can simply state what they want to do in plain English in any new chat from here on out.
+4. **Template Scaffolding Cleanup (Spawned Repos Only):** After setup in a newly spawned repo, show a read-only dry-run list and ask for explicit approval (never delete automatically) to:
+   - Delete template-only front-door files (`START-HERE.md`, `guide.html`) once initialized — or rewrite `START-HERE.md` for the project's own users — and make sure `README.md` and `AGENTS.md` have no leftover links to deleted files.
+   - Replace the template `README.md` (keeping links to `./LICENSE` and `./ATTRIBUTION.md` for public/noncommercial projects), customize `AGENTS.md`'s 1-sentence **Purpose** and **Commands** block, and later overwrite `docs/reference/architecture.md` with the actual project's architecture.
+   - Remove any unused `optional-modules/` folders you do not need.
+5. Confirm they can simply state what they want to do in plain English in any new chat from here on out.
 
 ## Step 5 — Optional Modules (Only If Needed)
 

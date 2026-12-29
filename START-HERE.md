@@ -62,6 +62,7 @@ Nothing is hidden from you. Here is every real moving part inside this repositor
 1. Click **Use this template** on GitHub -> clone locally into a clean non-OneDrive folder (e.g., `~/Projects/` or `C:\Users\<you>\Projects\`).
 2. Open in **Google Antigravity** (`Settings > General > Software Engineering`) and/or **VS Code**.
 3. Update the 1-sentence **Purpose** and **Commands** block in `AGENTS.md` for your new project, add project terms to `docs/reference/GLOSSARY.md`, and describe what you want to build in a new chat.
+4. Once initialized, you can delete template-only front-door files (`START-HERE.md`, `guide.html`) and replace `README.md` (keep `./LICENSE` and `./ATTRIBUTION.md` intact for noncommercial repos, and remove any stale links to deleted files).
 
 ---
 

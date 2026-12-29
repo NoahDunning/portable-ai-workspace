@@ -44,6 +44,7 @@ The AI will walk you through setup one plain-English question at a time (includi
 > **Publishing a project built from this workspace?**
 > - **Noncommercial use only:** Keep [LICENSE](./LICENSE) and [ATTRIBUTION.md](./ATTRIBUTION.md) intact (never delete or replace `LICENSE`). Commercial use is not permitted under PolyForm Noncommercial 1.0.0.
 > - **Make the README yours:** When publishing your own noncommercial project on GitHub, replace `README.md` with your project's description and keep a short link to `./LICENSE` and `./ATTRIBUTION.md` so visitors don't mistake your project for this template.
+> - **Clean up template front-door files:** Once a spawned repo is initialized, you can safely delete `START-HERE.md` and `guide.html` (just make sure your new `README.md` doesn't link to them).
 
 ---
 
