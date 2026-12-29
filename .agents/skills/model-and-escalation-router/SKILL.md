@@ -34,13 +34,15 @@ Walk top-to-bottom and stop at the lowest layer that solves the task reliably:
      - **Heavy MoE / reasoning model:** Deeper code generation, math, and multi-step analysis.
      - **Dedicated `-vision` model:** Exact local OCR and private image inspection.
    - **Hard Tool Air-Gap (Non-Negotiable):** Never connect uncensored or abliterated weights to shell execution, file-write tools, `.env`/secrets access, or MCP servers. Connect **stock, vetted weights only** to tool-calling agents.
+   - **Plain-English Command Guardrail:** Require local agents to print 1 plain-English sentence explaining each terminal command before requesting approval.
 3. **Layer 2 — Cloud Frontier Escalation & De-Escalation (Bidirectional, Always PII-Sanitized):**
    - Strip or anonymize all PII, secrets, and local user paths before sending context to any cloud model.
    - **Local -> Cloud Escalation Triggers:** Escalate explicitly for:
      1. **Live external API/docs verification** (unfamiliar pipelines, changing APIs, or frameworks needing current doc checks),
      2. **2-strike debug loop** (anytime a local model loops twice on the same failure without narrowing the root cause),
-     3. **`>20`-step multi-file refactors or complex visual UI** (dense visual charts, layouts, or multi-file architectural changes), or
-     4. **Final pre-merge gate** (fresh `deslop-and-review` + `security-audit` on the PII-sanitized feature-branch diff against `main`).
+     3. **3-strike repeat-action / compaction-loop cap** (if a local agent repeats the same action/tool call 3 times in a row, or triggers 2 consecutive context compactions while re-reading the same spec file, stop and escalate to Cloud — or re-issue a smaller `<=3`-file inline micro-task with the needed schema pasted directly),
+     4. **`>20`-step multi-file refactors or complex visual UI** (dense visual charts, layouts, or multi-file architectural changes), or
+     5. **Final pre-merge gate** (fresh `deslop-and-review` + `security-audit` on the PII-sanitized feature-branch diff against `main`).
    - **Cloud -> Local De-Escalation Rule:** When a task starts in Cloud for planning or live-doc checks, once the approved plan is saved to `docs/active/<feature>-plan.md` with zero live-doc unknowns left, stop coding in Cloud and hand the user a self-contained **"Slice 1 Local Prompt"** pointing at `docs/active/<feature>-plan.md` so implementation drops back to `$0` local AI.
 
 ## App-Runtime AI Rule (Pluggable Local/Cloud Adapter)
@@ -82,4 +84,4 @@ Do not wait to be asked before recommending a cheaper or stronger setup. Append 
 - **Phase transitions:** Remind when work moves between Planning (`high`), Implementation (`low`/`medium`, or local Layer 1 once a plan is saved), and Fresh Review / Security Audit (`high`).
 - **Never step down before Planning finishes:** Do not recommend dropping from `high` to `low`/`medium` while a new task or non-trivial change is still entering or inside Planning — wait until the plan is finalized and approved so edge cases are caught once instead of triggering re-planning.
 - **Auto-routing Planner/Executor modes:** When an automatic Planner/Executor router is already active, skip redundant cloud Planning <-> Implementation switch nags. Confirm staying on the auto-router (calling out Planner effort mismatches if exposed) unless dropping to Layer 0 deterministic scripts / `$0` local AI (privacy/PII or a saved plan ready for local coding), stepping down for a tiny 1-turn task, or escalating to a stronger planner or fresh cross-model review.
-- **Escalation or privacy triggers:** Flag when a local model hits the 2-strike debug cap, live external API/doc verification is needed, or sensitive/private data enters a cloud chat.
+- **Escalation or privacy triggers:** Flag when a local model hits the 2-strike debug cap or 3-strike repeat-action / compaction-loop cap, live external API/doc verification is needed, or sensitive/private data enters a cloud chat.
