@@ -231,6 +231,162 @@ def _sync_one_item(
     return all_ok
 
 
+def _validate_project_dir(raw_project: Path, repo: Path, action: str) -> Path | None:
+    expanded = raw_project.expanduser()
+    if expanded.is_symlink():
+        print(
+            f"Error: Refusing symlink project directory: {expanded}",
+            file=sys.stderr,
+        )
+        return None
+    if not expanded.is_dir():
+        print(
+            f"Error: Project directory not found: {expanded}",
+            file=sys.stderr,
+        )
+        return None
+    resolved = expanded.resolve()
+    if resolved == repo:
+        print(
+            f"Error: Refusing to {action} template repository against itself ({resolved}).",
+            file=sys.stderr,
+        )
+        return None
+    return resolved
+
+
+def _prune_universal_skills(
+    repo: Path,
+    project_dir: Path,
+    home: Path,
+    skill_names: list[str],
+    apply: bool,
+    show_diff: bool = False,
+) -> bool:
+    skills_root = project_dir / ".agents" / "skills"
+    if _has_symlink_in_target_chain(project_dir, skills_root):
+        print(
+            f"Error: Refusing symlink project skills path: {skills_root}",
+            file=sys.stderr,
+        )
+        return False
+
+    universal_set = set(_discover_skills(repo))
+    if skills_root.is_dir():
+        for entry in sorted(skills_root.iterdir(), key=lambda p: p.name):
+            if entry.is_dir() and entry.name not in universal_set:
+                print(f"KEEP    | project-only | {entry}")
+
+    all_clean = True
+    for skill in skill_names:
+        master = repo / ".agents" / "skills" / skill / "SKILL.md"
+        target_dir = skills_root / skill
+        target_path = target_dir / "SKILL.md"
+        if _has_symlink_in_target_chain(project_dir, target_path):
+            print(
+                f"Error: Refusing symlink target (project): {target_path}",
+                file=sys.stderr,
+            )
+            all_clean = False
+            continue
+        if not target_path.exists():
+            print(f"ABSENT  | project | {target_path}")
+            continue
+        if not target_path.is_file():
+            print(
+                f"Error: Target exists and is not a regular file (project): {target_path}",
+                file=sys.stderr,
+            )
+            all_clean = False
+            continue
+
+        # Refuse to prune a local copy unless at least one real global mirror exists.
+        installed_globals = [
+            target
+            for target in VALID_TARGETS
+            if not _has_symlink_in_target_chain(
+                home, _skill_target_path(home, target, skill)
+            )
+            and _skill_target_path(home, target, skill).is_file()
+        ]
+        if not installed_globals:
+            print(
+                f"Error: Refusing to prune '{skill}' — no global mirror found under "
+                f"{home}. Run sync_mirrors.py --all --apply first so you do not "
+                "delete your only copy.",
+                file=sys.stderr,
+            )
+            all_clean = False
+            continue
+
+        try:
+            current = target_path.read_bytes()
+            current_sha = _sha256_upper(current)
+            master_bytes = (
+                master.read_bytes()
+                if master.is_file() and not master.is_symlink()
+                else None
+            )
+            state = "MATCH" if master_bytes is not None and current == master_bytes else "DRIFT"
+            mirrors_label = ",".join(installed_globals)
+            if apply:
+                target_path.unlink()
+                if target_path.exists():
+                    print(
+                        f"Error: Post-delete verification failed for {target_path}",
+                        file=sys.stderr,
+                    )
+                    all_clean = False
+                    continue
+                if target_dir.is_dir() and not any(target_dir.iterdir()):
+                    target_dir.rmdir()
+                else:
+                    print(f"NOTE    | project | Kept non-empty directory: {target_dir}")
+                print(
+                    f"PRUNED  | project | {target_path} | State={state} "
+                    f"| GlobalMirrors={mirrors_label} | Bytes={len(current)} "
+                    f"| SHA256={current_sha}"
+                )
+            else:
+                print(
+                    f"PRUNE   | project | {target_path} | State={state} "
+                    f"| GlobalMirrors={mirrors_label} | Bytes={len(current)} "
+                    f"| SHA256={current_sha}"
+                )
+                if show_diff and state == "DRIFT" and master_bytes is not None:
+                    _print_unified_diff(
+                        skill,
+                        master,
+                        master_bytes,
+                        "project",
+                        target_path,
+                        current,
+                    )
+                all_clean = False
+        except OSError as exc:
+            print(
+                f"Error: Failed accessing target (project) {target_path}: {exc}",
+                file=sys.stderr,
+            )
+            all_clean = False
+
+    if apply and all_clean:
+        try:
+            if skills_root.is_dir() and not any(skills_root.iterdir()):
+                skills_root.rmdir()
+            agents_root = project_dir / ".agents"
+            if agents_root.is_dir() and not any(agents_root.iterdir()):
+                agents_root.rmdir()
+        except OSError as exc:
+            print(
+                f"Error: Failed cleaning empty .agents directory under {project_dir}: {exc}",
+                file=sys.stderr,
+            )
+            all_clean = False
+
+    return all_clean
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
@@ -255,8 +411,26 @@ def build_parser() -> argparse.ArgumentParser:
         help="Optional path to a canonical global preferences Markdown file to mirror.",
     )
     parser.add_argument(
+        "--project",
+        type=Path,
+        default=None,
+        help=(
+            "Sync or verify universal skills into a spawned project's "
+            ".agents/skills/ without touching project-only skills."
+        ),
+    )
+    parser.add_argument(
+        "--prune-universal",
+        type=Path,
+        default=None,
+        help=(
+            "Dry-run or remove shadowed universal skill copies from a solo/private "
+            "spawned repo after verifying global mirrors exist."
+        ),
+    )
+    parser.add_argument(
         "--targets",
-        default=",".join(VALID_TARGETS),
+        default=None,
         help="Comma-separated harness targets (default: antigravity,claude,codex).",
     )
     mode_group = parser.add_mutually_exclusive_group()
@@ -301,23 +475,125 @@ def main(argv: list[str] | None = None) -> int:
         print("Error: --diff cannot be combined with --apply.", file=sys.stderr)
         return 2
 
-    if not args.skills and not args.all and args.prefs is None:
+    if args.project is not None and args.prune_universal is not None:
+        print(
+            "Error: --project cannot be combined with --prune-universal.",
+            file=sys.stderr,
+        )
+        return 2
+
+    if args.project is not None or args.prune_universal is not None:
+        if args.prefs is not None:
+            print(
+                "Error: --prefs cannot be combined with --project or --prune-universal.",
+                file=sys.stderr,
+            )
+            return 2
+        if args.targets is not None:
+            print(
+                "Error: --targets cannot be combined with --project or --prune-universal.",
+                file=sys.stderr,
+            )
+            return 2
+
+    if args.prune_universal is None and not args.skills and not args.all and args.prefs is None:
         print(
             "Error: Provide at least one skill name, --all, or --prefs <path>.",
             file=sys.stderr,
         )
         return 2
 
+    repo = (args.repo or _default_repo_root()).resolve()
+    home = (args.home or Path.home()).resolve()
+
+    if args.prune_universal is not None:
+        project_dir = _validate_project_dir(args.prune_universal, repo, "prune")
+        if project_dir is None:
+            return 2
+        universal_skills = _discover_skills(repo)
+        if not universal_skills:
+            print(
+                f"Error: No skills found under {repo / '.agents' / 'skills'}",
+                file=sys.stderr,
+            )
+            return 1
+        universal_set = set(universal_skills)
+        skill_names: list[str] = []
+        if not args.skills or args.all:
+            skill_names.extend(universal_skills)
+        for name in args.skills:
+            if not _validate_skill_name(name):
+                print(f"Error: Invalid skill name: {name}", file=sys.stderr)
+                return 2
+            if name not in universal_set:
+                print(
+                    f"Error: Refusing to prune non-universal skill '{name}'. "
+                    "Only universal skills present in --repo/.agents/skills/ can be pruned.",
+                    file=sys.stderr,
+                )
+                return 2
+            if name not in skill_names:
+                skill_names.append(name)
+        all_ok = _prune_universal_skills(
+            repo, project_dir, home, skill_names, apply=args.apply, show_diff=args.diff
+        )
+        if not args.apply and not all_ok:
+            print(
+                "Dry-run found universal skill copies to prune or errors. "
+                "Re-run with --apply to remove them."
+            )
+        return 0 if all_ok else 1
+
+    if args.project is not None:
+        project_dir = _validate_project_dir(args.project, repo, "sync")
+        if project_dir is None:
+            return 2
+        skill_names = []
+        if args.all:
+            skill_names.extend(_discover_skills(repo))
+            if not skill_names:
+                print(
+                    f"Error: No skills found under {repo / '.agents' / 'skills'}",
+                    file=sys.stderr,
+                )
+                return 1
+        for name in args.skills:
+            if not _validate_skill_name(name):
+                print(f"Error: Invalid skill name: {name}", file=sys.stderr)
+                return 2
+            if name not in skill_names:
+                skill_names.append(name)
+        all_ok = True
+        for skill in skill_names:
+            master = repo / ".agents" / "skills" / skill / "SKILL.md"
+            target_paths = [
+                ("project", project_dir / ".agents" / "skills" / skill / "SKILL.md")
+            ]
+            if not _sync_one_item(
+                skill,
+                master,
+                target_paths,
+                project_dir,
+                apply=args.apply,
+                show_diff=args.diff,
+            ):
+                all_ok = False
+        if not args.apply and not all_ok:
+            print(
+                "Dry-run found missing/drifted targets or errors. "
+                "Re-run with --apply to sync."
+            )
+        return 0 if all_ok else 1
+
     try:
-        targets = _parse_targets(args.targets)
+        targets = _parse_targets(
+            args.targets if args.targets is not None else ",".join(VALID_TARGETS)
+        )
     except ValueError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
 
-    repo = (args.repo or _default_repo_root()).resolve()
-    home = (args.home or Path.home()).resolve()
-
-    skill_names: list[str] = []
+    skill_names = []
     if args.all:
         skill_names.extend(_discover_skills(repo))
         if not skill_names:

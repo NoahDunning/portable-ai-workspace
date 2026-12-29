@@ -12,6 +12,7 @@
   - Rejects `CRLF` (`\r`) in master source files so line-ending drift is never silently copied.
   - Refuses to overwrite symlink targets or traverse symlinked target directories (zero Windows symlinks).
   - Blocks path-traversal skill names (e.g., `../`, `/`, `\`).
+  - Supports spawned-repo management via `--project <path>` (refreshes universal skills in public/standalone repos without touching project-only skills; rejects `--prefs` so private preferences never enter an app repo) and `--prune-universal <path>` (verifies at least one valid global harness mirror exists before deleting any local copy; preserves project-only skills and non-empty directories).
 
 ### Target Mirror Paths
 
@@ -52,7 +53,23 @@ uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py -
 uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --prefs ../<your-context-hub>/global-preferences.md --apply
 ```
 
-### 3. Run the Self-Contained Unit Tests
+### 3. Spawned-Repo Sync & Prune
+```text
+# Public/standalone repo keeping local .agents/skills/ (dry-run, then apply):
+uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --all --project ../<public-repo> --diff
+uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --all --project ../<public-repo> --apply
+
+# Solo/private repo inheriting global mirrors (verifies global mirrors exist first):
+uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --prune-universal ../<private-repo> --diff
+uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --prune-universal ../<private-repo> --apply
+```
+
+### 4. Pulling Upstream Template Updates
+1. **Update your base template clone:** Run `git pull` on a direct clone (or click **Sync fork -> Update branch** on GitHub and run `git pull` on a fork).
+2. **Propagate updates locally:** Run `sync_mirrors.py --all --apply` to refresh global mirrors (any pruned solo/private repo inherits them automatically), and run `sync_mirrors.py --all --project ../<repo> --apply` for any repo keeping local `.agents/skills/`.
+3. **Older vs. newer spawned repos:** If you spawn `<project-1>`, upstream updates are published, and later you spawn `<project-2>`, `<project-2>` automatically gets the latest upstream files while `<project-1>` stays on its original snapshot (GitHub's *Use this template* creates an independent Git history). Even if `<project-1>`'s older skills were previously mirrored globally, `<project-2>`'s newer local `.agents/skills/` overrides older global mirrors immediately — while `<project-1>` keeps its older local copies until you refresh your base clone + global mirrors (or run `sync_mirrors.py --all --project ../<project-1>`).
+
+### 5. Run the Self-Contained Unit Tests
 All tests run in isolated temporary directories (`--repo` and `--home` overrides) and never touch your real home folder:
 ```text
 uv run --no-project python -m unittest discover -s optional-modules/cross-harness-sync -v
