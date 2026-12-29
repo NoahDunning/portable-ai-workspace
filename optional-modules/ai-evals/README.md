@@ -44,7 +44,7 @@ Use an LLM judge **only** for open-ended prose answers where naive substring mat
 
 ## 3. Pass/Fail Threshold Gates (`exit 1`)
 
-> **Pluggable Runtime Provider Note:** Run eval scorecards against whichever `AI_PROVIDER` (`local` or `cloud`) is configured through the app's OpenAI-compatible adapter (see [model-and-escalation-router/SKILL.md](../../.agents/skills/model-and-escalation-router/SKILL.md)). Keep sanitized public/portfolio `.env.example` defaults set to `cloud` (BYOK) with `local` documented as a 1-setting switch.
+> **Pluggable Runtime Provider Note:** Run eval scorecards against whichever `AI_PROVIDER` (`local` or `cloud`) is configured through the app's OpenAI-compatible adapter (see the `model-and-escalation-router` skill). Keep sanitized public/portfolio `.env.example` defaults set to `cloud` (BYOK) with `local` documented as a 1-setting switch.
 
 Store your project's minimum passing bars directly in `evals/golden_set.json` under `thresholds` (for example: Tier 1 deterministic pass rate, retrieval hit rate, trap-question abstention accuracy, Tier 2 prose pass rate, max `p95` latency, and max cost per answer).
 

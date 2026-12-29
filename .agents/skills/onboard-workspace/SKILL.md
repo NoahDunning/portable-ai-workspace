@@ -42,6 +42,7 @@ Save the user's 2-line choice into gitignored `.workspace-mode.local.md` (so per
 3. **Universal Skill Inheritance Choice (Spawned Repos Only):**
    - **If you did NOT mirror universal skills globally in item 2:** Keep local `.agents/skills/` intact (it is your only copy). To pull future template updates later, run `sync_mirrors.py --all --project <repo>` from an updated `portable-ai-workspace` clone.
    - **If you DID mirror universal skills globally and this is a solo/private repo:** Offer to remove the duplicate universal skill copies locally (`optional-modules/cross-harness-sync/sync_mirrors.py --prune-universal <repo>`, which verifies global mirrors exist before deleting anything) so the repo inherits future global mirror updates automatically.
+     - *Tip:* After pruning, replace local `.agents/skills/<name>/SKILL.md` paths in `AGENTS.md` with plain skill names so agents load global mirrors without hitting missing local paths.
    - **If this is a public/standalone repo (with or without global mirrors):** Keep local `.agents/skills/` copies so external cloners get a complete standalone workspace, and refresh them anytime via `sync_mirrors.py --all --project <repo>`.
 4. Confirm they can simply state what they want to do in plain English in any new chat from here on out.
 
