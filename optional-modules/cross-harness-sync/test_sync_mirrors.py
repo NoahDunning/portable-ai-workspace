@@ -416,6 +416,468 @@ class TestSyncMirrors(unittest.TestCase):
         self.assertIn("non-utf-8", out.lower())
         self.assertNotIn("line-ending-only", out.lower())
 
+    def _write_project_skill(self, project: Path, name: str, content: bytes) -> Path:
+        skill_path = project / ".agents" / "skills" / name / "SKILL.md"
+        skill_path.parent.mkdir(parents=True, exist_ok=True)
+        skill_path.write_bytes(content)
+        return skill_path
+
+    def test_project_sync_dry_run_and_apply_preserves_project_only_skills(self) -> None:
+        alpha_master = b"# Alpha\nNew master line\n"
+        beta_master = b"# Beta\n"
+        custom_payload = b"# Custom App Skill\n"
+        self._write_skill("alpha", alpha_master)
+        self._write_skill("beta", beta_master)
+
+        project = self.root / "project"
+        alpha_proj = self._write_project_skill(project, "alpha", b"# Alpha\nOld line\n")
+        beta_proj = project / ".agents" / "skills" / "beta" / "SKILL.md"
+        custom_proj = self._write_project_skill(
+            project, "custom-app-skill", custom_payload
+        )
+
+        dry_code, dry_out, dry_err = run_cli(
+            [
+                "--all",
+                "--project",
+                str(project),
+                "--repo",
+                str(self.repo),
+                "--diff",
+            ]
+        )
+        self.assertEqual(dry_code, 1, msg=f"stderr={dry_err}\nstdout={dry_out}")
+        self.assertIn("DRIFT", dry_out)
+        self.assertIn("MISSING", dry_out)
+        self.assertIn("-Old line", dry_out)
+        self.assertIn("+New master line", dry_out)
+        self.assertEqual(alpha_proj.read_bytes(), b"# Alpha\nOld line\n")
+        self.assertFalse(beta_proj.exists())
+        self.assertEqual(custom_proj.read_bytes(), custom_payload)
+
+        apply_code, apply_out, apply_err = run_cli(
+            [
+                "--all",
+                "--project",
+                str(project),
+                "--repo",
+                str(self.repo),
+                "--apply",
+            ]
+        )
+        self.assertEqual(apply_code, 0, msg=f"stderr={apply_err}\nstdout={apply_out}")
+        self.assertEqual(alpha_proj.read_bytes(), alpha_master)
+        self.assertEqual(beta_proj.read_bytes(), beta_master)
+        self.assertEqual(custom_proj.read_bytes(), custom_payload)
+        self.assertIn(hashlib.sha256(alpha_master).hexdigest().upper(), apply_out)
+        self.assertIn(hashlib.sha256(beta_master).hexdigest().upper(), apply_out)
+
+        check_code, check_out, _ = run_cli(
+            [
+                "--all",
+                "--project",
+                str(project),
+                "--repo",
+                str(self.repo),
+                "--check",
+            ]
+        )
+        self.assertEqual(check_code, 0)
+        self.assertIn("OK", check_out)
+
+    def test_project_sync_rejects_self_prefs_targets_and_symlinks(self) -> None:
+        self._write_skill("alpha", b"# Alpha\n")
+        project = self.root / "project"
+        alpha_proj = self._write_project_skill(project, "alpha", b"# Original\n")
+        prefs_file = self.root / "global-preferences.md"
+        prefs_file.write_bytes(b"# Prefs\n")
+        missing_dir = self.root / "does-not-exist"
+
+        self_code, _, self_err = run_cli(
+            [
+                "--all",
+                "--project",
+                str(self.repo),
+                "--repo",
+                str(self.repo),
+            ]
+        )
+        self.assertEqual(self_code, 2)
+        self.assertIn("template repository", self_err.lower())
+
+        prefs_code, _, prefs_err = run_cli(
+            [
+                "--all",
+                "--project",
+                str(project),
+                "--prefs",
+                str(prefs_file),
+                "--repo",
+                str(self.repo),
+            ]
+        )
+        self.assertEqual(prefs_code, 2)
+        self.assertIn("--prefs", prefs_err)
+
+        targets_code, _, targets_err = run_cli(
+            [
+                "--all",
+                "--project",
+                str(project),
+                "--targets",
+                "claude",
+                "--repo",
+                str(self.repo),
+            ]
+        )
+        self.assertEqual(targets_code, 2)
+        self.assertIn("--targets", targets_err)
+
+        missing_code, _, _ = run_cli(
+            [
+                "--all",
+                "--project",
+                str(missing_dir),
+                "--repo",
+                str(self.repo),
+            ]
+        )
+        self.assertEqual(missing_code, 2)
+
+        real_is_symlink = Path.is_symlink
+
+        def fake_dir_symlink(path_obj: Path) -> bool:
+            if path_obj == project:
+                return True
+            return real_is_symlink(path_obj)
+
+        with mock.patch.object(
+            Path, "is_symlink", autospec=True, side_effect=fake_dir_symlink
+        ):
+            sym_dir_code, _, sym_dir_err = run_cli(
+                [
+                    "--all",
+                    "--project",
+                    str(project),
+                    "--repo",
+                    str(self.repo),
+                    "--apply",
+                ]
+            )
+        self.assertEqual(sym_dir_code, 2)
+        self.assertIn("symlink", sym_dir_err.lower())
+        self.assertEqual(alpha_proj.read_bytes(), b"# Original\n")
+
+        def fake_file_symlink(path_obj: Path) -> bool:
+            if path_obj == alpha_proj:
+                return True
+            return real_is_symlink(path_obj)
+
+        with mock.patch.object(
+            Path, "is_symlink", autospec=True, side_effect=fake_file_symlink
+        ):
+            sym_file_code, _, sym_file_err = run_cli(
+                [
+                    "--all",
+                    "--project",
+                    str(project),
+                    "--repo",
+                    str(self.repo),
+                    "--apply",
+                ]
+            )
+        self.assertEqual(sym_file_code, 1)
+        self.assertIn("symlink", sym_file_err.lower())
+        self.assertEqual(alpha_proj.read_bytes(), b"# Original\n")
+
+    def test_prune_universal_dry_run_and_apply_keeps_project_only_and_extra_files(
+        self,
+    ) -> None:
+        self._write_skill("alpha", b"# Alpha\n")
+        self._write_skill("beta", b"# Beta\nMaster beta line\n")
+        self._write_skill("gamma", b"# Gamma\n")
+
+        mirror_code, _, mirror_err = run_cli(
+            [
+                "--all",
+                "--targets",
+                "claude",
+                "--repo",
+                str(self.repo),
+                "--home",
+                str(self.home),
+                "--apply",
+            ]
+        )
+        self.assertEqual(mirror_code, 0, msg=mirror_err)
+
+        project = self.root / "project"
+        alpha_proj = self._write_project_skill(project, "alpha", b"# Alpha\n")
+        beta_proj = self._write_project_skill(
+            project, "beta", b"# Beta\nOld beta line\n"
+        )
+        beta_notes = beta_proj.parent / "notes.md"
+        beta_notes.write_bytes(b"keep me\n")
+        custom_proj = self._write_project_skill(
+            project, "custom-app-skill", b"# Custom App\n"
+        )
+
+        dry_code, dry_out, dry_err = run_cli(
+            [
+                "--prune-universal",
+                str(project),
+                "--diff",
+                "--repo",
+                str(self.repo),
+                "--home",
+                str(self.home),
+            ]
+        )
+        self.assertEqual(dry_code, 1, msg=f"stderr={dry_err}\nstdout={dry_out}")
+        self.assertIn("KEEP    | project-only", dry_out)
+        self.assertIn("custom-app-skill", dry_out)
+        self.assertIn("PRUNE", dry_out)
+        self.assertIn("State=MATCH", dry_out)
+        self.assertIn("State=DRIFT", dry_out)
+        self.assertIn("ABSENT", dry_out)
+        self.assertIn("GlobalMirrors=claude", dry_out)
+        self.assertIn("-Old beta line", dry_out)
+        self.assertIn("+Master beta line", dry_out)
+        self.assertTrue(alpha_proj.exists())
+        self.assertTrue(beta_proj.exists())
+        self.assertTrue(custom_proj.exists())
+
+        apply_code, apply_out, apply_err = run_cli(
+            [
+                "--prune-universal",
+                str(project),
+                "--repo",
+                str(self.repo),
+                "--home",
+                str(self.home),
+                "--apply",
+            ]
+        )
+        self.assertEqual(apply_code, 0, msg=f"stderr={apply_err}\nstdout={apply_out}")
+        self.assertIn("PRUNED", apply_out)
+        self.assertIn("NOTE", apply_out)
+        self.assertFalse(alpha_proj.exists())
+        self.assertFalse(alpha_proj.parent.exists())
+        self.assertFalse(beta_proj.exists())
+        self.assertTrue(beta_proj.parent.is_dir())
+        self.assertEqual(beta_notes.read_bytes(), b"keep me\n")
+        self.assertEqual(custom_proj.read_bytes(), b"# Custom App\n")
+
+        recheck_code, recheck_out, _ = run_cli(
+            [
+                "--prune-universal",
+                str(project),
+                "--repo",
+                str(self.repo),
+                "--home",
+                str(self.home),
+            ]
+        )
+        self.assertEqual(recheck_code, 0)
+        self.assertIn("ABSENT", recheck_out)
+
+        project2 = self.root / "project2"
+        self._write_project_skill(project2, "alpha", b"# Alpha\n")
+        p2_code, _, p2_err = run_cli(
+            [
+                "--prune-universal",
+                str(project2),
+                "--repo",
+                str(self.repo),
+                "--home",
+                str(self.home),
+                "--apply",
+            ]
+        )
+        self.assertEqual(p2_code, 0, msg=p2_err)
+        self.assertFalse((project2 / ".agents" / "skills").exists())
+        self.assertFalse((project2 / ".agents").exists())
+
+    def test_prune_universal_refuses_when_no_global_mirror_exists(self) -> None:
+        self._write_skill("verify-work", b"# Verify\n")
+        project = self.root / "project"
+        proj_skill = self._write_project_skill(project, "verify-work", b"# Verify\n")
+
+        code, _, err = run_cli(
+            [
+                "--prune-universal",
+                str(project),
+                "--repo",
+                str(self.repo),
+                "--home",
+                str(self.home),
+                "--apply",
+            ]
+        )
+        self.assertEqual(code, 1)
+        self.assertIn("no global mirror found", err.lower())
+        self.assertTrue(proj_skill.is_file())
+        self.assertEqual(proj_skill.read_bytes(), b"# Verify\n")
+
+    def test_prune_universal_rejects_self_conflicts_unknown_and_symlinks(self) -> None:
+        self._write_skill("alpha", b"# Alpha\n")
+        run_cli(
+            [
+                "--all",
+                "--targets",
+                "claude",
+                "--repo",
+                str(self.repo),
+                "--home",
+                str(self.home),
+                "--apply",
+            ]
+        )
+        project = self.root / "project"
+        alpha_proj = self._write_project_skill(project, "alpha", b"# Alpha\n")
+        custom_proj = self._write_project_skill(
+            project, "custom-app-skill", b"# Custom\n"
+        )
+        prefs_file = self.root / "global-preferences.md"
+        prefs_file.write_bytes(b"# Prefs\n")
+        missing_dir = self.root / "does-not-exist"
+
+        self.assertEqual(
+            run_cli(
+                [
+                    "--prune-universal",
+                    str(self.repo),
+                    "--repo",
+                    str(self.repo),
+                    "--home",
+                    str(self.home),
+                ]
+            )[0],
+            2,
+        )
+        self.assertEqual(
+            run_cli(
+                [
+                    "--prune-universal",
+                    str(project),
+                    "--project",
+                    str(project),
+                    "--repo",
+                    str(self.repo),
+                    "--home",
+                    str(self.home),
+                ]
+            )[0],
+            2,
+        )
+        self.assertEqual(
+            run_cli(
+                [
+                    "--prune-universal",
+                    str(project),
+                    "--prefs",
+                    str(prefs_file),
+                    "--repo",
+                    str(self.repo),
+                    "--home",
+                    str(self.home),
+                ]
+            )[0],
+            2,
+        )
+        self.assertEqual(
+            run_cli(
+                [
+                    "--prune-universal",
+                    str(project),
+                    "--targets",
+                    "claude",
+                    "--repo",
+                    str(self.repo),
+                    "--home",
+                    str(self.home),
+                ]
+            )[0],
+            2,
+        )
+        self.assertEqual(
+            run_cli(
+                [
+                    "--prune-universal",
+                    str(missing_dir),
+                    "--repo",
+                    str(self.repo),
+                    "--home",
+                    str(self.home),
+                ]
+            )[0],
+            2,
+        )
+
+        unknown_code, _, unknown_err = run_cli(
+            [
+                "custom-app-skill",
+                "--prune-universal",
+                str(project),
+                "--repo",
+                str(self.repo),
+                "--home",
+                str(self.home),
+                "--apply",
+            ]
+        )
+        self.assertEqual(unknown_code, 2)
+        self.assertIn("custom-app-skill", unknown_err)
+        self.assertTrue(custom_proj.is_file())
+
+        real_is_symlink = Path.is_symlink
+
+        def fake_dir_symlink(path_obj: Path) -> bool:
+            if path_obj == project:
+                return True
+            return real_is_symlink(path_obj)
+
+        with mock.patch.object(
+            Path, "is_symlink", autospec=True, side_effect=fake_dir_symlink
+        ):
+            sym_dir_code, _, sym_dir_err = run_cli(
+                [
+                    "--prune-universal",
+                    str(project),
+                    "--repo",
+                    str(self.repo),
+                    "--home",
+                    str(self.home),
+                    "--apply",
+                ]
+            )
+        self.assertEqual(sym_dir_code, 2)
+        self.assertIn("symlink", sym_dir_err.lower())
+        self.assertTrue(alpha_proj.is_file())
+
+        def fake_file_symlink(path_obj: Path) -> bool:
+            if path_obj == alpha_proj:
+                return True
+            return real_is_symlink(path_obj)
+
+        with mock.patch.object(
+            Path, "is_symlink", autospec=True, side_effect=fake_file_symlink
+        ):
+            sym_file_code, _, sym_file_err = run_cli(
+                [
+                    "--prune-universal",
+                    str(project),
+                    "--repo",
+                    str(self.repo),
+                    "--home",
+                    str(self.home),
+                    "--apply",
+                ]
+            )
+        self.assertEqual(sym_file_code, 1)
+        self.assertIn("symlink", sym_file_err.lower())
+        self.assertTrue(alpha_proj.is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
