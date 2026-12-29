@@ -14,10 +14,10 @@
 5. **`crlf`:** Zero `CR`/`CRLF` bytes in text files (binary files and NUL-containing files are skipped automatically).
 6. **`markdown-links`:** Every relative Markdown link points to an existing file or folder, and `#fragment` anchors match real Markdown headings (fenced code blocks, inline backticks, and external URLs are skipped).
 7. **`local-paths`:** Flags leaked local machine paths (`C:\Users\<name>`, `C:/Users/<name>`, `/Users/<name>`, and `file:///<path>`) while allowing documented placeholders (`<you>`, `...`).
-8. **`skill-counts` (template-aware):** Counts `.agents/skills/*/SKILL.md` and checks matching counts in `README.md`, `START-HERE.md`, `guide.html`, and `docs/reference/architecture.md` **only when those files exist and contain template count phrases** (spawned projects that delete or rewrite them skip cleanly).
+8. **`skill-counts` (template-repo only):** Counts `.agents/skills/*/SKILL.md` and checks matching counts in `README.md`, `START-HERE.md`, `guide.html`, and `docs/reference/architecture.md` **only in repositories that still match the workspace template structure** (spawned or pruned repos keeping project-only skills skip cleanly).
 
 **Warning Check (Exit `0`, or Exit `1` with `--strict`):**
-9. **`audit-due-date`:** Checks `Next Review Due: YYYY-MM-DD` in `.agents/skills/workspace-architect/SKILL.md` against today's date (`--today` override supported) and warns when overdue.
+9. **`audit-due-date` (template-repo only):** Checks `Next Review Due: YYYY-MM-DD` in `.agents/skills/workspace-architect/SKILL.md` against today's date (`--today` override supported) and warns when overdue in the template repository itself (spawned app repos skip cleanly).
 
 Works identically on **Windows, macOS, and Linux**, uses pure ASCII output (safe on Windows `cp1252`), and falls back to a safe directory walk when run on a Download ZIP folder without `.git`.
 
@@ -26,6 +26,8 @@ Works identically on **Windows, macOS, and Linux**, uses pure ASCII output (safe
 ## Quick Start
 
 Requires Python 3.10+ (`uv run --no-project python` on Windows/macOS/Linux, or `python3` if installed). Zero `pip` packages needed.
+
+*(Windows tip: if `uv run` hits `os error 448` on a Python junction, invoke the versioned `cpython-3.12.x-...\python.exe` directly or run `uv python install --reinstall`.)*
 
 ### 1. Run the Read-Only Hygiene Check
 ```text

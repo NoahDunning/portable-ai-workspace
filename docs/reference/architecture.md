@@ -45,11 +45,11 @@ Switch Models Anytime`"]
 | AI Tool / Harness | Root Entrypoint | Skills Discovery | Works Out of the Box? |
 | :--- | :--- | :--- | :---: |
 | **Google Antigravity** | `AGENTS.md` (native) | `.agents/skills/*/SKILL.md` | Yes |
-| **Claude Code** | `CLAUDE.md` (`@AGENTS.md` 1-line pointer — works on old & new versions) | `.agents/skills/` + `CLAUDE.md` | Yes |
+| **Claude Code** | `CLAUDE.md` (`@AGENTS.md` 1-line pointer — works on old & new versions) | `.agents/skills/` + `CLAUDE.md` (native project dir is `.claude/skills/`) | Yes |
 | **OpenAI Codex / ChatGPT Desktop** | `AGENTS.md` (native) | `.agents/skills/*/SKILL.md` | Yes |
 | **Cursor** | `AGENTS.md` (native) | `.agents/skills/*/SKILL.md` | Yes |
 | **GitHub Copilot** | `AGENTS.md` (native) | `.agents/skills/*/SKILL.md` | Yes |
-| **Local Harnesses (`Pi` / LM Studio)** | `AGENTS.md` (plain Markdown) | Folder-based `SKILL.md` | Yes |
+| **Local Harnesses (`Pi` open-source coding CLI / LM Studio)** | `AGENTS.md` (plain Markdown) | Folder-based `SKILL.md` | Yes |
 
 See [cross-harness-guide.md](./cross-harness-guide.md) for optional global skill mirroring across harnesses, multi-account Git `includeIf` isolation, and why `.git` folders must stay outside cloud-sync drives.
 

@@ -45,6 +45,7 @@ The AI will walk you through setup one plain-English question at a time (includi
 > - **Noncommercial use only:** Keep [LICENSE](./LICENSE) and [ATTRIBUTION.md](./ATTRIBUTION.md) intact (never delete or replace `LICENSE`). Commercial use is not permitted under PolyForm Noncommercial 1.0.0.
 > - **Make the README yours:** When publishing your own noncommercial project on GitHub, replace `README.md` with your project's description and keep a short link to `./LICENSE` and `./ATTRIBUTION.md` so visitors don't mistake your project for this template.
 > - **Clean up template front-door files:** Once a spawned repo is initialized, you can safely delete `START-HERE.md` and `guide.html` (just make sure your new `README.md` doesn't link to them).
+> - **Manage spawned-repo skills & scaffolding:** Remove any unused `optional-modules/` folders, and optionally use `optional-modules/cross-harness-sync/sync_mirrors.py` to refresh local skills (`--project`), remove duplicate universal skills in solo/private repos once all global mirrors are installed (`--prune-universal`), or audit parity across sibling repos (`--projects-dir`).
 
 ---
 

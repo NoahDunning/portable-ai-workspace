@@ -11,7 +11,7 @@ This workspace uses open standards so you can switch AI tools or models at any t
 | **OpenAI Codex / ChatGPT Desktop** | `AGENTS.md`, `.agents/skills/*/SKILL.md` | `~/.codex/AGENTS.md` | `~/.agents/skills/<name>/SKILL.md` |
 | **Cursor** | `AGENTS.md`, `.agents/skills/*/SKILL.md` | Cursor User Rules | `~/.agents/skills/<name>/SKILL.md` |
 | **GitHub Copilot** | `AGENTS.md`, `.agents/skills/*/SKILL.md` | VS Code User Instructions | Workspace `.agents/skills/` |
-| **Local Harnesses (`Pi` / LM Studio / Ollama)** | Open folder and point at `AGENTS.md` + `.agents/skills/` | Local harness config | Local harness skills folder |
+| **Local Harnesses (`Pi` open-source coding CLI / LM Studio / Ollama)** | Open folder and point at `AGENTS.md` + `.agents/skills/` | Local harness config | Local harness skills folder |
 
 ### Optional: Keeping Universal Skills & Global Preferences Synced Across Harnesses
 - **Project-Only Skills** (e.g., an app's custom database seed or parser) belong **strictly inside that repo's `.agents/skills/`** — never copy them globally.

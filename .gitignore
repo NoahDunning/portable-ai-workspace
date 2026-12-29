@@ -7,12 +7,11 @@
 data/private/*
 !data/private/README.md
 
-# Personal scratchpads, local mode settings & non-destructive migration quarantine
+# Personal scratchpads & non-destructive migration quarantine
 personal/*
 !personal/README.md
 legacy/*
 !legacy/README.md
-.workspace-mode.local.md
 
 # OS metadata junk (Windows / macOS / Linux)
 .DS_Store

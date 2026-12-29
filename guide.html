@@ -494,7 +494,7 @@
             <td>Zero mandatory Node/Python/Bash in core</td>
           </tr>
           <tr>
-            <td>Cursor / Copilot / Local Pi</td>
+            <td>Cursor / Copilot / Local Pi (coding CLI)</td>
             <td><code>AGENTS.md</code> + <code>.agents/skills/</code></td>
             <td>Harness user rules</td>
             <td>Keep live <code>.git</code> repos outside OneDrive/Dropbox!</td>
@@ -591,7 +591,7 @@
           badge: "11 Auto-Triggering Skills",
           summary: "Open-standard progressive-disclosure playbooks (SKILL.md).",
           why: "Only the short YAML name and description load at startup; full playbooks load strictly when triggered by natural speech or task context — preventing Context Rot.",
-          rule: "Always inspect third-party SKILL.md files and repo owners before adding new skills."
+          rule: "Always inspect third-party SKILL.md files and repo owners before adding new skills. Refresh spawned repos with sync_mirrors.py --project, prune duplicates in solo/private repos with --prune-universal (after all 3 global mirrors exist), or audit sibling repos with --projects-dir."
         },
         {
           path: "docs/active/",
@@ -629,6 +629,13 @@
           rule: "Back up real data/private/ files outside Git (e.g., OneDrive or personal encrypted server)."
         },
         {
+          path: "personal/ & legacy/",
+          badge: "Local Only (Gitignored)",
+          summary: "Private scratchpad notes (personal/) and non-destructive Safe Migration quarantine (legacy/).",
+          why: "Keeps personal context and displaced old files safely on disk without deleting them or leaking them into Git history.",
+          rule: "Only README.md placeholders are tracked; everything else inside both folders is blocked by .gitignore."
+        },
+        {
           path: ".gitattributes & .gitignore",
           badge: "Cross-OS & Secret Guards",
           summary: "Forces LF line endings across Windows/macOS/Linux and blocks .env, data/private/, personal/, and legacy/.",
@@ -636,11 +643,32 @@
           rule: "Verify with 'git check-ignore' before publishing any new repo."
         },
         {
+          path: ".env.example",
+          badge: "Environment Template",
+          summary: "Commented placeholders for APP_DATA_DIR, pluggable runtime AI adapter (AI_PROVIDER, AI_BASE_URL, AI_MODEL, AI_API_KEY), and RESEARCH_INBOX_DIR.",
+          why: "Documents every optional environment variable publicly without risking real keys in Git.",
+          rule: "Copy to gitignored .env locally; never commit real secrets."
+        },
+        {
+          path: ".vscode/settings.json",
+          badge: "Cross-OS Editor Defaults",
+          summary: "Workspace VS Code defaults enforcing LF line endings and clean formatting.",
+          why: "Prevents accidental CRLF edits and keeps diffs uniform across Windows, macOS, and Linux contributors.",
+          rule: "Customize per spawned project without adding machine-specific paths."
+        },
+        {
+          path: ".github/workflows/repo-hygiene.yml",
+          badge: "Automated PR Checks",
+          summary: "GitHub Actions workflow running repo-hygiene checks and unit tests for repo-hygiene and cross-harness-sync.",
+          why: "Catches AGENTS.md bloat, CRLF, symlinks, broken links, and leaked local paths automatically on every PR.",
+          rule: "Skips gracefully if optional-modules/repo-hygiene/ or cross-harness-sync/ is removed in a spawned repo."
+        },
+        {
           path: "optional-modules/",
           badge: "Dormant Plug-In Shelf",
-          summary: "Opt-in guides for Frontend UI anti-slop, Excalidraw/Archify diagrams, Firecrawl/Supadata MCPs, Google Colab GPU offload, AI Evals, Private Context Hub, Cross-Harness Mirror Sync, and Repo Hygiene Checker.",
+          summary: "Opt-in guides and scripts for Frontend UI anti-slop, Excalidraw/Archify diagrams, Firecrawl/Supadata MCPs, Google Colab GPU offload, AI Evals, Private Context Hub, Cross-Harness Mirror Sync (--project, --prune-universal, --projects-dir), and Repo Hygiene Checker.",
           why: "Keeps your core workspace 100% zero-dependency (no Node.js or Python needed) until a specific project actually requires them.",
-          rule: "Plug in per project; unplug cleanly anytime."
+          rule: "Plug in per project; remove unused optional-modules/ folders during spawned-repo scaffolding cleanup with zero core impact."
         }
       ];
 

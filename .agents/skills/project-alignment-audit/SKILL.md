@@ -39,7 +39,7 @@ Never edit or delete files during the audit pass. Inspect the repository read-on
    - Explicitly scan tracked Markdown and skill files for hardcoded machine paths or local URI links (`file:///`, `C:\Users\`, `C:/Users/`, or `/Users/`) that break on GitHub Web, macOS, and Linux.
    - Flag machine-specific hardware specs, hostnames, or single-machine paths leaking into reusable, machine-agnostic skills or shared docs instead of living in per-machine profile files.
    - Check the `Next Review Due` date inside `.agents/skills/workspace-architect/SKILL.md` against today's date and flag whenever the 6-Month Anti-Hobbling Audit is overdue (or when a major new cloud or local model generation has been adopted).
-   - When auditing a shared template repo on a machine with mirrored global harness skill folders (`~/.gemini/config/skills/`, `~/.claude/skills/`, `~/.agents/skills/`), compare SHA256 hashes (plus `LF` line endings and non-symlink status) across all universal `.agents/skills/*/SKILL.md` files against those mirrors and report any stale or missing copies in the Alignment Report Table.
+   - When auditing a shared template repo on a machine with mirrored global harness skill folders (see `docs/reference/cross-harness-guide.md`), compare SHA256 hashes (plus `LF` line endings and non-symlink status) across all universal `.agents/skills/*/SKILL.md` files against those mirrors and report any stale or missing copies in the Alignment Report Table.
 
 ## Output Format
 

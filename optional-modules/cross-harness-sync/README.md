@@ -12,7 +12,7 @@
   - Rejects `CRLF` (`\r`) in master source files so line-ending drift is never silently copied.
   - Refuses to overwrite symlink targets or traverse symlinked target directories (zero Windows symlinks).
   - Blocks path-traversal skill names (e.g., `../`, `/`, `\`).
-  - Supports spawned-repo management via `--project <path>` (refreshes universal skills in public/standalone repos without touching project-only skills; rejects `--prefs` so private preferences never enter an app repo) and `--prune-universal <path>` (verifies at least one valid global harness mirror exists before deleting any local copy; preserves project-only skills and non-empty directories).
+  - Supports spawned-repo management via `--project <path>` (refreshes universal skills in public/standalone repos without touching project-only skills; rejects `--prefs` so private preferences never enter an app repo), `--prune-universal <path>` (verifies **all 3** global harness mirrors exist before deleting any local copy, refuses to delete `State=DRIFT` copies on `--apply` unless `--force` is passed, and preserves project-only skills and non-empty directories), and `--projects-dir <path>` (read-only batch parity table across sibling repositories).
 
 ### Target Mirror Paths
 
@@ -27,6 +27,8 @@
 ## Quick Start
 
 Requires Python 3.10+ (`uv run --no-project python` on Windows/macOS/Linux, or `python3` if installed). Zero `pip` packages needed.
+
+*(Windows tip: if `uv run` hits `os error 448` on a Python junction, invoke the versioned `cpython-3.12.x-...\python.exe` directly or run `uv python install --reinstall`.)*
 
 ### 1. Dry-Run / Verify Parity (Default — Zero Writes)
 ```text
@@ -59,9 +61,15 @@ uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py -
 uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --all --project ../<public-repo> --diff
 uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --all --project ../<public-repo> --apply
 
-# Solo/private repo inheriting global mirrors (verifies global mirrors exist first):
+# Solo/private repo inheriting global mirrors (verifies all 3 global mirrors exist first; refuses DRIFT unless --force):
 uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --prune-universal ../<private-repo> --diff
 uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --prune-universal ../<private-repo> --apply
+# Only after inspecting --diff if you intentionally want to discard local edits:
+uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --prune-universal ../<private-repo> --apply --force
+
+# Read-only batch parity scan across sibling repos:
+uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --projects-dir ..
+uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --projects-dir .. --diff
 ```
 
 ### 4. Pulling Upstream Template Updates
