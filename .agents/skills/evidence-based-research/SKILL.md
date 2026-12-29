@@ -74,7 +74,9 @@ Use when the user drops a new video, article, paper, or repo and asks *"does thi
 
 ## Non-Negotiable Quality Rules
 
+- **Author-Neutrality & Disk Verification:** Treat all prior claims — human, prior AI, or external source — as unverified hypotheses until verified against primary docs, disk/Git state, or tests. Always re-read target docs from disk before proposing edits if another session may have merged changes.
+- **Title-Based Links:** Prefer stable titles/slugs over brittle external resource UUIDs in reports and docs.
 - **Never fabricate evidence:** Never invent URLs, benchmark numbers, citations, or contents of unread pages. Mark unverifiable claims as unverified.
 - **No unexplained jargon:** Always pair exact technical terms, paths, and commands with clear plain-English explanations.
 - **Respect context budgets:** Keep intermediate raw transcripts in scratch/temporary notes, not inside root `AGENTS.md` or permanent code folders.
-- **Self-contained terminal blocks:** Always start every copy-paste terminal command block meant for the user (e.g., caption download or helper scripts) with `cd <repo-path>` (or use full paths) so commands run cleanly from any freshly opened terminal window.
+- **Self-contained terminal blocks:** Start every copy-paste terminal command block per `AGENTS.md` Guardrail #10 (`cd <repo-path>`).

@@ -2,10 +2,11 @@
 name: project-research-lookup
 description: >-
   Use automatically when opening an existing project repository chat to check
-  for unread research updates or newer global standards, or when the user asks
-  "any research updates for this project?", "check my research inbox",
-  "updates available?", or "check unread research". Reads a user-configured
-  research inbox read-only and never auto-edits canonical project files.
+  for unread research updates, local `_handoffs/` notices, or newer global
+  standards, or when the user asks "any research updates for this project?",
+  "check my research inbox", "updates available?", or "check unread research".
+  Reads a user-configured research inbox read-only and never auto-edits
+  canonical project files.
 ---
 
 # Project Research Lookup (Read-Only Inbox Digest & Triage Reader)
@@ -16,9 +17,10 @@ Check a user-configured research inbox for unread, project-relevant notes or new
 
 Never hardcode personal filesystem paths, cloud drive locations, or playlist/source IDs inside this skill or any shared repository doc. Resolve the inbox directory at runtime from the user's local configuration:
 1. Environment variable (for example, `RESEARCH_INBOX_DIR`), or
-2. Local gitignored config/workspace notes (for example, `personal/` or a pointer documented in the user's local machine/hub profile).
+2. Local gitignored config/workspace notes (for example, `personal/` or a pointer documented in the user's local machine/hub profile), or
+3. Optional local non-forcing handoff folder (for example, `_handoffs/<slug>/` in a configured sibling hub or workspace root) for upstream->downstream notices or open P0 blockers.
 
-If no inbox path is configured or the folder does not exist on this machine, **stay silent** at chat start (do not nag or error). Only explain how to configure it if the user explicitly asks to check their research inbox.
+If no inbox or `_handoffs/<slug>/` path exists on this machine, **stay silent** at chat start (do not nag or error). Only explain how to configure it if the user explicitly asks to check their research inbox.
 
 ### Expected Inbox Layout
 
@@ -26,14 +28,15 @@ If no inbox path is configured or the folder does not exist on this machine, **s
 | :--- | :--- | :--- |
 | `index.md` | Digest listing per-project unread counts and recent global-standard notices | Read first to check unread counts |
 | `by-project/<slug>.md` | Project-specific research notes and triage cards matched by repository slug | Read when unread items exist for the active repo or when asked |
+| `_handoffs/<slug>/` *(optional)* | Non-forcing upstream->downstream handoff notices and open P0 blockers | Read-only check at startup when present; never auto-apply |
 | `unmatched-ideas.md` | Cross-cutting or unmapped notes not yet assigned to a repository | Read only when asked or reviewing new ideas |
 | `low-signal-log.md` | Filtered, duplicate, or low-signal entries | **Skip** unless the user explicitly asks to inspect it |
 
 ## 2. Quiet 2-Line Chat-Start "Updates Available" Notice
 
 When opening an existing project repository chat:
-1. Check `index.md` (and `by-project/<slug>.md` if present) read-only for unread items matching the active repository, plus any noted updates to shared/global workspace standards that apply to this repo.
-2. If **zero** unread items or applicable standard updates exist (or no inbox is configured), stay completely silent.
+1. Check `index.md`, `by-project/<slug>.md`, and optional `_handoffs/<slug>/` (if present) read-only for unread items matching the active repository, open P0 handoffs, or applicable global-standard notices.
+2. If **zero** unread items, handoffs, or applicable standard updates exist (or none are configured), stay completely silent.
 3. If updates apply, emit a compact **2-line notice** without interrupting the user's main request and **never auto-applying anything**:
    - Line 1: State what is available (e.g., *"Updates Available: `<N>` unread research card(s) for `<slug>` and/or newer global standard notices."*).
    - Line 2: Tell the user how to review them on demand (e.g., *"Ask 'show unread research' to summarize cards before deciding whether to adopt or verify anything."*).

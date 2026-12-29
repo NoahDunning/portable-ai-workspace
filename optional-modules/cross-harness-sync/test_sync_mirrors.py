@@ -600,8 +600,6 @@ class TestSyncMirrors(unittest.TestCase):
         mirror_code, _, mirror_err = run_cli(
             [
                 "--all",
-                "--targets",
-                "claude",
                 "--repo",
                 str(self.repo),
                 "--home",
@@ -640,7 +638,7 @@ class TestSyncMirrors(unittest.TestCase):
         self.assertIn("State=MATCH", dry_out)
         self.assertIn("State=DRIFT", dry_out)
         self.assertIn("ABSENT", dry_out)
-        self.assertIn("GlobalMirrors=claude", dry_out)
+        self.assertIn("GlobalMirrors=antigravity,claude,codex", dry_out)
         self.assertIn("-Old beta line", dry_out)
         self.assertIn("+Master beta line", dry_out)
         self.assertTrue(alpha_proj.exists())
@@ -656,6 +654,7 @@ class TestSyncMirrors(unittest.TestCase):
                 "--home",
                 str(self.home),
                 "--apply",
+                "--force",
             ]
         )
         self.assertEqual(apply_code, 0, msg=f"stderr={apply_err}\nstdout={apply_out}")
@@ -715,17 +714,233 @@ class TestSyncMirrors(unittest.TestCase):
             ]
         )
         self.assertEqual(code, 1)
-        self.assertIn("no global mirror found", err.lower())
+        self.assertIn("missing global mirror(s)", err.lower())
         self.assertTrue(proj_skill.is_file())
         self.assertEqual(proj_skill.read_bytes(), b"# Verify\n")
+
+    def test_prune_universal_refuses_partial_global_mirrors(self) -> None:
+        self._write_skill("verify-work", b"# Verify\n")
+        project = self.root / "project"
+        proj_skill = self._write_project_skill(project, "verify-work", b"# Verify\n")
+
+        run_cli(
+            [
+                "--all",
+                "--targets",
+                "antigravity,claude",
+                "--repo",
+                str(self.repo),
+                "--home",
+                str(self.home),
+                "--apply",
+            ]
+        )
+
+        code, _, err = run_cli(
+            [
+                "--prune-universal",
+                str(project),
+                "--repo",
+                str(self.repo),
+                "--home",
+                str(self.home),
+                "--apply",
+            ]
+        )
+        self.assertEqual(code, 1)
+        self.assertIn("missing global mirror(s) (codex)", err.lower())
+        self.assertTrue(proj_skill.is_file())
+
+    def test_prune_universal_refuses_drift_without_force_and_allows_with_force(
+        self,
+    ) -> None:
+        self._write_skill("alpha", b"# Alpha master\n")
+        self._write_skill("beta", b"# Beta master\n")
+        run_cli(
+            [
+                "--all",
+                "--repo",
+                str(self.repo),
+                "--home",
+                str(self.home),
+                "--apply",
+            ]
+        )
+        project = self.root / "project"
+        alpha_proj = self._write_project_skill(project, "alpha", b"# Alpha local edit\n")
+        beta_proj = self._write_project_skill(project, "beta", b"# Beta master\n")
+
+        self.assertEqual(
+            run_cli(
+                [
+                    "--all",
+                    "--force",
+                    "--repo",
+                    str(self.repo),
+                    "--home",
+                    str(self.home),
+                    "--apply",
+                ]
+            )[0],
+            2,
+        )
+        self.assertEqual(
+            run_cli(
+                [
+                    "--prune-universal",
+                    str(project),
+                    "--force",
+                    "--repo",
+                    str(self.repo),
+                    "--home",
+                    str(self.home),
+                ]
+            )[0],
+            2,
+        )
+
+        refuse_code, _, refuse_err = run_cli(
+            [
+                "--prune-universal",
+                str(project),
+                "--repo",
+                str(self.repo),
+                "--home",
+                str(self.home),
+                "--apply",
+            ]
+        )
+        self.assertEqual(refuse_code, 1)
+        self.assertIn("drifted", refuse_err.lower())
+        self.assertIn("--force", refuse_err)
+        self.assertTrue(alpha_proj.is_file())
+        self.assertTrue(beta_proj.is_file())
+
+        force_code, force_out, force_err = run_cli(
+            [
+                "--prune-universal",
+                str(project),
+                "--repo",
+                str(self.repo),
+                "--home",
+                str(self.home),
+                "--apply",
+                "--force",
+            ]
+        )
+        self.assertEqual(force_code, 0, msg=f"stderr={force_err}\nstdout={force_out}")
+        self.assertIn("PRUNED", force_out)
+        self.assertFalse(alpha_proj.exists())
+        self.assertFalse(beta_proj.exists())
+
+    def test_projects_dir_reports_match_drift_missing_pruned_and_rejects_apply(
+        self,
+    ) -> None:
+        self._write_skill("alpha", b"# Alpha\nMaster\n")
+        self._write_skill("beta", b"# Beta\n")
+
+        projects = self.root / "projects"
+        projects.mkdir()
+        # Non-repo folder should be ignored.
+        (projects / "plain-notes").mkdir()
+
+        # OK repo (all universal skills match)
+        repo_ok = projects / "app-ok"
+        self._write_project_skill(repo_ok, "alpha", b"# Alpha\nMaster\n")
+        self._write_project_skill(repo_ok, "beta", b"# Beta\n")
+
+        # PRUNED repo (no universal skills, keeps project-only skill)
+        repo_pruned = projects / "app-pruned"
+        (repo_pruned / ".git").mkdir(parents=True)
+        self._write_project_skill(repo_pruned, "custom-only", b"# Custom\n")
+
+        # DRIFT + MISSING repo
+        repo_drifted = projects / "app-drifted"
+        self._write_project_skill(repo_drifted, "alpha", b"# Alpha\nOld local\n")
+
+        scan_code, scan_out, scan_err = run_cli(
+            [
+                "--projects-dir",
+                str(projects),
+                "--diff",
+                "--repo",
+                str(self.repo),
+            ]
+        )
+        self.assertEqual(scan_code, 1, msg=f"stderr={scan_err}\nstdout={scan_out}")
+        self.assertIn("REPO", scan_out)
+        self.assertIn("app-ok", scan_out)
+        self.assertIn("OK", scan_out)
+        self.assertIn("app-pruned", scan_out)
+        self.assertIn("PRUNED", scan_out)
+        self.assertIn("app-drifted", scan_out)
+        self.assertIn("DRIFT", scan_out)
+        self.assertIn("-Old local", scan_out)
+        self.assertIn("+Master", scan_out)
+        self.assertNotIn("plain-notes", scan_out)
+        self.assertIn("Scanned 3 repo(s):", scan_out)
+
+        # Clean pass when only OK and PRUNED repos exist.
+        (repo_drifted / ".agents" / "skills" / "alpha" / "SKILL.md").write_bytes(
+            b"# Alpha\nMaster\n"
+        )
+        miss_code, miss_out, _ = run_cli(
+            ["--projects-dir", str(projects), "--repo", str(self.repo)]
+        )
+        self.assertEqual(miss_code, 1)
+        self.assertIn("MISSING", miss_out)
+
+        self._write_project_skill(repo_drifted, "beta", b"# Beta\n")
+        ok_code, ok_out, _ = run_cli(
+            ["--projects-dir", str(projects), "--repo", str(self.repo)]
+        )
+        self.assertEqual(ok_code, 0, msg=ok_out)
+
+        # Subset scan must still flag MISSING when another universal skill exists locally.
+        (repo_drifted / ".agents" / "skills" / "alpha" / "SKILL.md").unlink()
+        subset_code, subset_out, _ = run_cli(
+            ["alpha", "--projects-dir", str(projects), "--repo", str(self.repo)]
+        )
+        self.assertEqual(subset_code, 1, msg=subset_out)
+        self.assertIn("MISSING", subset_out)
+
+        # Non-universal skill name rejected with exit 2.
+        unknown_code, _, unknown_err = run_cli(
+            ["custom-only", "--projects-dir", str(projects), "--repo", str(self.repo)]
+        )
+        self.assertEqual(unknown_code, 2)
+        self.assertIn("custom-only", unknown_err)
+
+        # Regular file at .agents/skills must report ERROR rather than PRUNED.
+        repo_bad_skills = projects / "app-bad-skills"
+        (repo_bad_skills / ".agents").mkdir(parents=True)
+        (repo_bad_skills / ".agents" / "skills").write_bytes(b"not a directory\n")
+        bad_code, bad_out, bad_err = run_cli(
+            ["--projects-dir", str(projects), "--repo", str(self.repo)]
+        )
+        self.assertEqual(bad_code, 1)
+        self.assertIn("ERROR", bad_out)
+        self.assertIn("not a directory", bad_err)
+
+        # --projects-dir must refuse write flags.
+        self.assertEqual(
+            run_cli(
+                [
+                    "--projects-dir",
+                    str(projects),
+                    "--apply",
+                    "--repo",
+                    str(self.repo),
+                ]
+            )[0],
+            2,
+        )
 
     def test_prune_universal_rejects_self_conflicts_unknown_and_symlinks(self) -> None:
         self._write_skill("alpha", b"# Alpha\n")
         run_cli(
             [
                 "--all",
-                "--targets",
-                "claude",
                 "--repo",
                 str(self.repo),
                 "--home",

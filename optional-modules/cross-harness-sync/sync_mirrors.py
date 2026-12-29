@@ -262,6 +262,7 @@ def _prune_universal_skills(
     skill_names: list[str],
     apply: bool,
     show_diff: bool = False,
+    force: bool = False,
 ) -> bool:
     skills_root = project_dir / ".agents" / "skills"
     if _has_symlink_in_target_chain(project_dir, skills_root):
@@ -276,6 +277,37 @@ def _prune_universal_skills(
         for entry in sorted(skills_root.iterdir(), key=lambda p: p.name):
             if entry.is_dir() and entry.name not in universal_set:
                 print(f"KEEP    | project-only | {entry}")
+
+    if apply and not force:
+        drifted: list[tuple[str, Path]] = []
+        for skill in skill_names:
+            target_path = skills_root / skill / "SKILL.md"
+            if (
+                _has_symlink_in_target_chain(project_dir, target_path)
+                or not target_path.is_file()
+            ):
+                continue
+            master = repo / ".agents" / "skills" / skill / "SKILL.md"
+            try:
+                current = target_path.read_bytes()
+                master_bytes = (
+                    master.read_bytes()
+                    if master.is_file() and not master.is_symlink()
+                    else None
+                )
+            except OSError:
+                continue
+            if master_bytes is None or current != master_bytes:
+                drifted.append((skill, target_path))
+        if drifted:
+            for skill, target_path in drifted:
+                print(
+                    f"Error: Refusing to prune drifted universal skill '{skill}' "
+                    f"({target_path}). Re-run with --diff to inspect local edits, "
+                    "or pass --force to delete anyway.",
+                    file=sys.stderr,
+                )
+            return False
 
     all_clean = True
     for skill in skill_names:
@@ -300,7 +332,7 @@ def _prune_universal_skills(
             all_clean = False
             continue
 
-        # Refuse to prune a local copy unless at least one real global mirror exists.
+        # Refuse to prune a local copy unless all target global mirrors exist.
         installed_globals = [
             target
             for target in VALID_TARGETS
@@ -309,11 +341,13 @@ def _prune_universal_skills(
             )
             and _skill_target_path(home, target, skill).is_file()
         ]
-        if not installed_globals:
+        missing_globals = [t for t in VALID_TARGETS if t not in installed_globals]
+        if missing_globals:
             print(
-                f"Error: Refusing to prune '{skill}' — no global mirror found under "
-                f"{home}. Run sync_mirrors.py --all --apply first so you do not "
-                "delete your only copy.",
+                f"Error: Refusing to prune '{skill}' - missing global mirror(s) "
+                f"({','.join(missing_globals)}) under {home}. All "
+                f"{len(VALID_TARGETS)} global mirrors ({','.join(VALID_TARGETS)}) "
+                "must exist first; run sync_mirrors.py --all --apply.",
                 file=sys.stderr,
             )
             all_clean = False
@@ -330,6 +364,15 @@ def _prune_universal_skills(
             state = "MATCH" if master_bytes is not None and current == master_bytes else "DRIFT"
             mirrors_label = ",".join(installed_globals)
             if apply:
+                if state == "DRIFT" and not force:
+                    print(
+                        f"Error: Refusing to prune drifted universal skill '{skill}' "
+                        f"({target_path}). Re-run with --diff to inspect local edits, "
+                        "or pass --force to delete anyway.",
+                        file=sys.stderr,
+                    )
+                    all_clean = False
+                    continue
                 target_path.unlink()
                 if target_path.exists():
                     print(
@@ -387,6 +430,192 @@ def _prune_universal_skills(
     return all_clean
 
 
+def _is_repo_marker_dir(candidate: Path) -> bool:
+    return (
+        (candidate / ".git").exists()
+        or (candidate / "AGENTS.md").is_file()
+        or (candidate / ".agents").is_dir()
+    )
+
+
+def _scan_projects_dir(
+    repo: Path,
+    projects_dir: Path,
+    skill_names: list[str],
+    show_diff: bool = False,
+) -> bool:
+    universal_set = set(_discover_skills(repo))
+    masters: dict[str, tuple[Path, bytes]] = {}
+    for skill in skill_names:
+        master_path = repo / ".agents" / "skills" / skill / "SKILL.md"
+        if not master_path.is_file():
+            print(f"Error: Master file not found: {master_path}", file=sys.stderr)
+            return False
+        if master_path.is_symlink():
+            print(f"Error: Refusing symlink master file: {master_path}", file=sys.stderr)
+            return False
+        master_bytes = master_path.read_bytes()
+        if b"\r" in master_bytes:
+            print(
+                f"Error: CRLF detected in master file ({master_path}). Convert to LF first.",
+                file=sys.stderr,
+            )
+            return False
+        masters[skill] = (master_path, master_bytes)
+
+    rows: list[tuple[str, str, int, int, int, int, int]] = []
+    diffs: list[tuple[str, str, Path, bytes, Path, bytes]] = []
+    error_notes: list[str] = []
+
+    for child in sorted(projects_dir.iterdir(), key=lambda p: p.name):
+        if child.name.startswith("."):
+            continue
+        if child.is_symlink():
+            if child.is_dir() and _is_repo_marker_dir(child):
+                rows.append((child.name, "ERROR", 0, 0, 0, 0, 0))
+                error_notes.append(f"Refusing symlink sibling repo directory: {child}")
+            continue
+        if not child.is_dir():
+            continue
+        if child.resolve() == repo:
+            continue
+        if not _is_repo_marker_dir(child):
+            continue
+
+        skills_root = child / ".agents" / "skills"
+        match_count = 0
+        drift_count = 0
+        missing_count = 0
+        pruned_count = 0
+        project_only_count = 0
+        errors = 0
+
+        if _has_symlink_in_target_chain(child, skills_root):
+            errors += 1
+            error_notes.append(f"Refusing symlink skills path in {child.name}: {skills_root}")
+        elif skills_root.exists() and not skills_root.is_dir():
+            errors += 1
+            error_notes.append(f"Skills path is not a directory in {child.name}: {skills_root}")
+        else:
+            if skills_root.is_dir():
+                for entry in sorted(skills_root.iterdir(), key=lambda p: p.name):
+                    if (
+                        entry.is_dir()
+                        and not entry.is_symlink()
+                        and entry.name not in universal_set
+                        and (entry / "SKILL.md").is_file()
+                    ):
+                        project_only_count += 1
+
+            any_universal_present = any(
+                (skills_root / skill / "SKILL.md").exists()
+                or _has_symlink_in_target_chain(child, skills_root / skill / "SKILL.md")
+                for skill in universal_set
+            )
+
+            for skill in skill_names:
+                master_path, master_bytes = masters[skill]
+                target_path = skills_root / skill / "SKILL.md"
+                if _has_symlink_in_target_chain(child, target_path):
+                    errors += 1
+                    error_notes.append(
+                        f"Refusing symlink skill target in {child.name}: {target_path}"
+                    )
+                    continue
+                if not target_path.exists():
+                    if any_universal_present:
+                        missing_count += 1
+                    else:
+                        pruned_count += 1
+                    continue
+                if not target_path.is_file():
+                    errors += 1
+                    error_notes.append(
+                        f"Skill target is not a regular file in {child.name}: {target_path}"
+                    )
+                    continue
+                try:
+                    current = target_path.read_bytes()
+                except OSError as exc:
+                    errors += 1
+                    error_notes.append(
+                        f"Failed reading target in {child.name} ({target_path}): {exc}"
+                    )
+                    continue
+                if current == master_bytes and b"\r" not in current:
+                    match_count += 1
+                else:
+                    drift_count += 1
+                    if show_diff:
+                        diffs.append(
+                            (child.name, skill, master_path, master_bytes, target_path, current)
+                        )
+
+        if errors:
+            status = "ERROR"
+        elif drift_count:
+            status = "DRIFT"
+        elif missing_count:
+            status = "MISSING"
+        elif pruned_count == len(skill_names):
+            status = "PRUNED"
+        else:
+            status = "OK"
+
+        rows.append(
+            (
+                child.name,
+                status,
+                match_count,
+                drift_count,
+                missing_count,
+                pruned_count,
+                project_only_count,
+            )
+        )
+
+    if not rows:
+        print(f"No sibling repositories found under {projects_dir}.")
+        return True
+
+    repo_width = max(len("REPO"), *(len(r[0]) for r in rows))
+    header = (
+        f"{'REPO':<{repo_width}} | {'STATUS':<7} | {'MATCH':>5} | {'DRIFT':>5} "
+        f"| {'MISSING':>7} | {'PRUNED':>6} | {'PROJECT_ONLY':>12}"
+    )
+    print(header)
+    for name, status, match_c, drift_c, miss_c, pruned_c, proj_c in rows:
+        print(
+            f"{name:<{repo_width}} | {status:<7} | {match_c:>5} | {drift_c:>5} "
+            f"| {miss_c:>7} | {pruned_c:>6} | {proj_c:>12}"
+        )
+
+    for note in error_notes:
+        print(f"Error: {note}", file=sys.stderr)
+
+    for repo_name, skill, master_path, master_bytes, target_path, current in diffs:
+        print(f"\nDIFF [{repo_name}] {skill}:")
+        _print_unified_diff(
+            skill,
+            master_path,
+            master_bytes,
+            f"project:{repo_name}",
+            target_path,
+            current,
+        )
+
+    counts: dict[str, int] = {}
+    for row in rows:
+        counts[row[1]] = counts.get(row[1], 0) + 1
+    summary = ", ".join(
+        f"{counts[key]} {key}"
+        for key in ("OK", "PRUNED", "MISSING", "DRIFT", "ERROR")
+        if counts.get(key)
+    )
+    print(f"Scanned {len(rows)} repo(s): {summary}.")
+    return all(row[1] in {"OK", "PRUNED"} for row in rows)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
@@ -425,7 +654,21 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help=(
             "Dry-run or remove shadowed universal skill copies from a solo/private "
-            "spawned repo after verifying global mirrors exist."
+            "spawned repo after verifying all global mirrors exist."
+        ),
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Allow --prune-universal --apply to delete drifted local universal skills.",
+    )
+    parser.add_argument(
+        "--projects-dir",
+        type=Path,
+        default=None,
+        help=(
+            "Read-only batch parity scan across immediate sibling repositories "
+            "in the given projects directory."
         ),
     )
     parser.add_argument(
@@ -475,6 +718,33 @@ def main(argv: list[str] | None = None) -> int:
         print("Error: --diff cannot be combined with --apply.", file=sys.stderr)
         return 2
 
+    if args.force and (args.prune_universal is None or not args.apply):
+        print(
+            "Error: --force can only be used with --prune-universal and --apply.",
+            file=sys.stderr,
+        )
+        return 2
+
+    if args.projects_dir is not None:
+        if args.apply or args.force:
+            print(
+                "Error: --projects-dir is read-only and cannot be combined with --apply or --force.",
+                file=sys.stderr,
+            )
+            return 2
+        if args.project is not None or args.prune_universal is not None:
+            print(
+                "Error: --projects-dir cannot be combined with --project or --prune-universal.",
+                file=sys.stderr,
+            )
+            return 2
+        if args.prefs is not None or args.targets is not None:
+            print(
+                "Error: --projects-dir cannot be combined with --prefs or --targets.",
+                file=sys.stderr,
+            )
+            return 2
+
     if args.project is not None and args.prune_universal is not None:
         print(
             "Error: --project cannot be combined with --prune-universal.",
@@ -496,15 +766,64 @@ def main(argv: list[str] | None = None) -> int:
             )
             return 2
 
-    if args.prune_universal is None and not args.skills and not args.all and args.prefs is None:
+    if (
+        args.prune_universal is None
+        and args.projects_dir is None
+        and not args.skills
+        and not args.all
+        and args.prefs is None
+    ):
         print(
-            "Error: Provide at least one skill name, --all, or --prefs <path>.",
+            "Error: Provide at least one skill name, --all, --prefs <path>, or --projects-dir <path>.",
             file=sys.stderr,
         )
         return 2
 
     repo = (args.repo or _default_repo_root()).resolve()
     home = (args.home or Path.home()).resolve()
+
+    if args.projects_dir is not None:
+        raw_projects = args.projects_dir.expanduser()
+        if raw_projects.is_symlink():
+            print(
+                f"Error: Refusing symlink projects directory: {raw_projects}",
+                file=sys.stderr,
+            )
+            return 2
+        if not raw_projects.is_dir():
+            print(
+                f"Error: Projects directory not found: {raw_projects}",
+                file=sys.stderr,
+            )
+            return 2
+        universal_skills = _discover_skills(repo)
+        if not universal_skills:
+            print(
+                f"Error: No skills found under {repo / '.agents' / 'skills'}",
+                file=sys.stderr,
+            )
+            return 1
+        universal_set = set(universal_skills)
+        skill_names: list[str] = []
+        if not args.skills or args.all:
+            skill_names.extend(universal_skills)
+        for name in args.skills:
+            if not _validate_skill_name(name):
+                print(f"Error: Invalid skill name: {name}", file=sys.stderr)
+                return 2
+            if name not in universal_set:
+                print(
+                    f"Error: Refusing to scan non-universal skill '{name}'. "
+                    "Only universal skills present in --repo/.agents/skills/ can be scanned.",
+                    file=sys.stderr,
+                )
+                return 2
+            if name not in skill_names:
+                skill_names.append(name)
+        all_ok = _scan_projects_dir(
+            repo, raw_projects.resolve(), skill_names, show_diff=args.diff
+        )
+        return 0 if all_ok else 1
 
     if args.prune_universal is not None:
         project_dir = _validate_project_dir(args.prune_universal, repo, "prune")
@@ -535,7 +854,13 @@ def main(argv: list[str] | None = None) -> int:
             if name not in skill_names:
                 skill_names.append(name)
         all_ok = _prune_universal_skills(
-            repo, project_dir, home, skill_names, apply=args.apply, show_diff=args.diff
+            repo,
+            project_dir,
+            home,
+            skill_names,
+            apply=args.apply,
+            show_diff=args.diff,
+            force=args.force,
         )
         if not args.apply and not all_ok:
             print(

@@ -482,7 +482,19 @@ def _check_local_paths(
                 )
 
 
+def _is_template_repo(repo: Path) -> bool:
+    """Return True only when the repo still has the workspace template structure."""
+    return (
+        (repo / "START-HERE.md").is_file()
+        and (repo / "guide.html").is_file()
+        and (repo / "docs" / "reference" / "architecture.md").is_file()
+        and (repo / ".agents" / "skills" / "workspace-architect" / "SKILL.md").is_file()
+    )
+
+
 def _check_skill_counts(repo: Path, findings: list[Finding]) -> None:
+    if not _is_template_repo(repo):
+        return
     skills_dir = repo / ".agents" / "skills"
     if not skills_dir.is_dir():
         return
@@ -513,6 +525,8 @@ def _check_skill_counts(repo: Path, findings: list[Finding]) -> None:
 def _check_audit_due_date(
     repo: Path, today: datetime.date, findings: list[Finding]
 ) -> None:
+    if not _is_template_repo(repo):
+        return
     architect = repo / ".agents" / "skills" / "workspace-architect" / "SKILL.md"
     if not architect.is_file():
         return

@@ -19,5 +19,5 @@ Post-hoc cleanup skills help, but permanent linters enforce quality *before* cod
 
 ## Privacy & Supply-Chain Reminder
 
-- Run `.agents/skills/security-audit/SKILL.md` (Workflow B) before installing any external skill.
+- Run the `security-audit` skill (Workflow B) before installing any external skill.
 - If you ever use Vercel's `npx skills` CLI installer, opt out of default telemetry by setting `DISABLE_TELEMETRY=1` (or `DO_NOT_TRACK=1`) in your environment first.

@@ -331,6 +331,37 @@ class TestCheckHygiene(unittest.TestCase):
         self.assertEqual(code_strict, 1, msg=out_strict)
         self.assertIn("audit-due-date", out_strict)
 
+    def test_pruned_repo_with_project_only_skill_skips_skill_counts(self) -> None:
+        self._seed_clean_repo()
+        # Remove universal template skills while keeping a project-only skill and template architecture.md.
+        (self.repo / ".agents/skills/alpha/SKILL.md").unlink()
+        (self.repo / ".agents/skills/alpha").rmdir()
+        (self.repo / ".agents/skills/workspace-architect/SKILL.md").unlink()
+        (self.repo / ".agents/skills/workspace-architect").rmdir()
+        self._write(
+            ".agents/skills/my-app-skill/SKILL.md",
+            "---\nname: my-app-skill\n---\n# My App\n",
+        )
+
+        code, out, err = run_cli(
+            ["--repo", str(self.repo), "--today", "2026-12-27", "--strict"]
+        )
+        self.assertEqual(code, 0, msg=f"stderr={err}\nstdout={out}")
+        self.assertNotIn("skill-counts", out)
+
+    def test_spawned_repo_skips_template_audit_due_date(self) -> None:
+        self._seed_clean_repo()
+        # Simulate a spawned app repo that removed template front-door files but kept local skills.
+        (self.repo / "START-HERE.md").unlink()
+        (self.repo / "guide.html").unlink()
+        self._write("README.md", "# Spawned App\n")
+
+        code, out, err = run_cli(
+            ["--repo", str(self.repo), "--today", "2027-07-01", "--strict"]
+        )
+        self.assertEqual(code, 0, msg=f"stderr={err}\nstdout={out}")
+        self.assertNotIn("audit-due-date", out)
+
     def test_fallback_skips_private_and_cache_dirs(self) -> None:
         self._seed_clean_repo()
         for rel in (

@@ -16,4 +16,4 @@ Ask your AI agent to generate a self-contained single-file HTML/SVG diagram insi
 
 - **Repo:** `https://github.com/tt-a1i/archify` (Apache 2.0 / MIT).
 - **Prerequisite:** Requires **Node.js 18+**.
-- Converts a repository or spec into an interactive, explorable HTML architecture diagram (great for visual learners). Audit `SKILL.md` and permissions before installing per `.agents/skills/security-audit/SKILL.md`.
+- Converts a repository or spec into an interactive, explorable HTML architecture diagram (great for visual learners). Audit `SKILL.md` and permissions before installing per the `security-audit` skill.

@@ -33,18 +33,19 @@ Never delete or overwrite existing user files blindly! Follow this 5-step safety
 
 After completing a repeatable multi-step workflow or whenever the user corrects the AI twice on the same issue:
 1. Review the session for hidden friction, repeated corrections, or reusable step sequences.
-2. **Propose (never auto-apply blindly!)** the highest-leverage improvement using the **Poteto Pyramid**:
+2. **Enforced `"codify"` Trigger & Poteto Pyramid (Propose, Never Auto-Apply):** Define **`"codify"`** as **record AND enforce at the strongest practical layer** (skip true 1-off incidents):
    - *First choice:* Can this become a deterministic test, linter rule, folder boundary, or **safe workflow automation** (e.g., an account-verified CLI command or deterministic script with an explicit user approval gate and read-only verification)?
    - *Second choice:* Should we package this repeatable workflow as a lean new `.agents/skills/<name>/SKILL.md` (with everyday natural-speech triggers in `description:`)?
      - Ask whether the new skill is **project-only** (stays strictly inside this repo's `.agents/skills/`), **universal & shareable** (master copy in the template repo's `.agents/skills/`), or **universal & private** (master copy in the user's private context repo).
-     - For **universal** skills, offer to mirror plain `LF` copies (zero Windows symlinks) to the user's local global harness skill folders (`~/.gemini/config/skills/`, `~/.claude/skills/`, `~/.agents/skills/`) — keep universal global skills lean (~<=10–12; avoid ~50+ skill bloat that degrades context and trigger precision) and place tool-specific packs under `optional-modules/`.
+     - For **universal** skills, offer to mirror plain `LF` copies (zero Windows symlinks) to the global harness skill folders listed in `docs/reference/cross-harness-guide.md` — keep universal global skills lean (~<=10–12; avoid ~50+ skill bloat that degrades context and trigger precision) and place tool-specific packs under `optional-modules/`.
    - *Third choice:* A tiny 1-line addition to `docs/reference/` or `AGENTS.md` (only with Standing Rule #1 approval!).
-3. **Write Exact Proposals Upfront & Wait for Approval:** Write the exact proposed rule/doc text or command upfront instead of vague placeholders or back-references. Wait for explicit user approval before writing any new skill or rule, and carry any unanswered optional retro/rule/skill proposals under `Pending on You` (listing **Optional** first, then **Required (Next)** at the bottom of the checklist) until explicitly accepted, parked, or skipped.
+3. **Exact Numbered Proposals (`Do you want to codify:`):** Write the exact proposed rule/doc text or command upfront instead of vague placeholders or back-references, formatted under the exact header **`Do you want to codify:`** followed by numbered items (`1. ...`, `2. ...`) so the user can reply `"1"`, `"1 and 2"`, or `"none"`. Wait for explicit approval before writing any new skill or rule, and carry unanswered items under `Pending on You` per `AGENTS.md` Guardrail #11.
 4. **Self-Improvement Memory:** When tuning an existing skill or rule, log a lightweight 4-field entry `(problem, change made, expectation, actual outcome)` in your retro notes so future audits can verify whether the change helped or should be reverted.
 
 ### Timeless Procedure vs. Living State
 
 - Never hardcode volatile version numbers, model tags, or single-machine hardware specs inside a reusable skill or architecture guide. Keep living values in one designated version ledger or per-machine profile (stamped `Living State — Subject to Change` with a `Last Verified` date) and have skills and guides point to it.
+- **Title-Based Links:** Prefer stable titles/slugs over brittle external resource UUIDs in docs and skills so references survive re-imports or URL churn.
 
 ### Handoff & Reconciliation Rules
 
@@ -63,6 +64,12 @@ After completing a repeatable multi-step workflow or whenever the user corrects 
 - `Next Review Due: 2027-06-23` *(checked automatically by `.agents/skills/project-alignment-audit/SKILL.md`)*
 
 Every ~6 months (or after adopting a major new cloud or local model generation):
+
+**Cross-Repo Baseline Audit & Improvement Loop:**
+- **Author-Neutrality & Disk Re-Read:** Treat all prior claims — human, prior AI, or earlier audit notes — as unverified hypotheses; verify directly against disk, Git history, and tests, and re-read target config/doc files from disk before editing if another session may have merged changes.
+- **Pre-Audit Safety Tag & Sensors:** Tag the clean baseline (`git tag pre-audit-YYYY-MM-DD`), run deterministic hygiene (`check_hygiene.py --strict`) and cross-repo mirror parity (`sync_mirrors.py --projects-dir <projects-dir>`), and check **Meta-Freeze headers** (`ARCHIVED — DO NOT FOLLOW` or explicit scope-freeze headers) so frozen docs are never silently mutated.
+- **Bounded Two-Way Dependency Triggers:** Propagate upstream template fixes downstream only via non-forcing `_handoffs/<slug>/` notices or immutable Git tags (`@v0.1.0`), accept downstream -> upstream changes only for a **Real Bug / Security Hole** or **Rule of Two** (`>=2` projects), and enforce the **One-Hop Stop Rule** (non-urgent polish waits for the next scheduled sweep; see `interview-and-plan` Phase 2).
+
 1. **Cross-Chat Retro Sweep (Since `Last Anti-Hobbling Audit`):** Sweep all accessible chats used since `Last Anti-Hobbling Audit` (including archived chats) to catch recurring friction, stale rules, missed skill triggers, unresolved `Pending on You` items, and unactioned optional suggestions before pruning or updating rules.
    - **When a capable local model is available (preferred):**
      - 3-tier harness-agnostic read-only discovery ladder (conversation API/CLI with archived chats included -> local session/transcript logs -> manual fallback) + explicit coverage badge (`Full` / `Partial` / `Manual Fallback`).

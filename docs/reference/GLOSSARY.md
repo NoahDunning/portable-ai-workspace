@@ -8,8 +8,8 @@
 
 | Canonical Term | Exact Meaning | Banned / Avoided Synonyms |
 | :--- | :--- | :--- |
-| **Model** | The underlying AI neural network (e.g., Gemini 4 Neon, Claude Opus, GPT, local Llama/Qwen) that predicts text. Cannot touch files or run commands alone. | "the app", "the agent" (when referring strictly to weights) |
-| **Harness** | The application wrapping a model that supplies tools (`read`, `write`, `terminal`, `browser`, `MCP`), loads `AGENTS.md`, and manages the agent loop (e.g., Antigravity, Claude Code, Codex, Cursor, Pi). | "the LLM" |
+| **Model** | The underlying AI neural network (e.g., a frontier reasoning model or local open-weights model) that predicts text. Cannot touch files or run commands alone. | "the app", "the agent" (when referring strictly to weights) |
+| **Harness** | The application wrapping a model that supplies tools (`read`, `write`, `terminal`, `browser`, `MCP`), loads `AGENTS.md`, and manages the agent loop (e.g., Antigravity, Claude Code, Codex, Cursor, Pi — an open-source local coding agent CLI). | "the LLM" |
 | **Rule (`AGENTS.md`)** | Always-on repository instruction file loaded automatically at session start. Must stay thin (<=120 lines). | "encyclopedia", "mega-prompt" |
 | **Skill (`SKILL.md`)** | On-demand modular playbook stored in `.agents/skills/<name>/SKILL.md`. Only its short `name` and `description` load upfront (progressive disclosure). | "custom bot", "standalone agent" |
 | **Context Rot** | Measurable drop in AI accuracy and rule obedience as conversation history or prompt length grows — occurring long before the advertised token limit. | — |

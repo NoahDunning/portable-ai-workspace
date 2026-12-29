@@ -28,6 +28,7 @@ For each small, independent vertical slice of behavior (sized cleanly inside a s
 3. **Verify:** Run the full relevant test suite + linter/typechecker (if configured for this project) to ensure zero regressions.
 4. **Defer deep style polish to Desk 2:** Avoid chasing huge style checklists mid-build; once behavior passes cleanly, run `.agents/skills/deslop-and-review/SKILL.md` in a fresh pass.
 5. **Local-Context Slice Boundary Rule *(living heuristic for local models — subject to Mode 5 Anti-Hobbling review)*:** When running inside a smaller-context local harness (e.g., `<=32K` token window), scope each slice as a focused `<=3`-file inline micro-task (with any needed schema pasted directly), complete and verify **1 vertical slice**, update/reference progress in `docs/active/<plan>.md`, and explicitly pause to tell the user to start a fresh session for the next slice (preventing auto-compaction from silently erasing earlier plan decisions; if a repeat-action or compaction loop still occurs, stop and escalate per `.agents/skills/model-and-escalation-router/SKILL.md`).
+6. **Cross-OS Persisted-Path Runtime Invariant:** Never persist raw OS-absolute or backslash paths (e.g., `str(Path(...))`) inside SQLite, JSON, or config state. Route all persisted paths through a POSIX forward-slash relative-path helper and add a unit test asserting persisted values fail `is_absolute()` and contain zero `\`.
 
 ## 3. Systematic Root-Cause Debugging (When Fixing Bugs)
 

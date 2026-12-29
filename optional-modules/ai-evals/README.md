@@ -53,7 +53,7 @@ Your project's eval runner should:
 2. Print a compact scorecard (pass counts, failed case IDs, `p95` latency, average cost).
 3. Exit with code **`1`** (`exit 1`) if **any** threshold fails — turning the eval into a hard Feedback Sensor.
 
-Wire that single eval command into your spawned project's `docs/reference/verification.md` so `.agents/skills/verify-work/SKILL.md` executes it automatically before claiming any prompt, retrieval, or model change is complete.
+Wire that single eval command into your spawned project's `docs/reference/verification.md` so the `verify-work` skill executes it automatically before claiming any prompt, retrieval, or model change is complete.
 
 ---
 
@@ -61,6 +61,6 @@ Wire that single eval command into your spawned project's `docs/reference/verifi
 
 - **Plug In (per AI-enabled project):**
   1. Copy [golden_set.example.json](./golden_set.example.json) to `evals/golden_set.json` in your new repo and replace the sample questions with your app's real test cases.
-  2. Ask your AI agent to generate a minimal eval runner in your project's language and SDK (following `.agents/skills/tdd-and-minimal-code/SKILL.md`).
+  2. Ask your AI agent to generate a minimal eval runner in your project's language and SDK (following the `tdd-and-minimal-code` skill).
   3. Add the eval command to `docs/reference/verification.md`.
 - **Clean Unplug:** Delete `evals/` and remove the eval command from `docs/reference/verification.md`. Zero impact on the core workspace.
