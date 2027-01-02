@@ -18,7 +18,7 @@ Check a user-configured research inbox for unread, project-relevant notes or new
 Never hardcode personal filesystem paths, cloud drive locations, or playlist/source IDs inside this skill or any shared repository doc. Resolve the inbox directory at runtime from the user's local configuration:
 1. Environment variable (for example, `RESEARCH_INBOX_DIR`), or
 2. Local gitignored config/workspace notes (for example, `personal/` or a pointer documented in the user's local machine/hub profile), or
-3. Optional local non-forcing handoff folder (for example, `_handoffs/<slug>/` in a configured sibling hub or workspace root) for upstream->downstream notices or open P0 blockers.
+3. Optional local non-Git cross-repo handoff queue at sibling `../_handoffs/<repo>/` (for example, `<Projects>/_handoffs/<repo>/` alongside your repos) for upstream->downstream notices or open P0 blockers — **NEVER** inside a hub repo's own tracked Git directory (such as `<hub-repo>/_handoffs/`).
 
 If no inbox or `_handoffs/<slug>/` path exists on this machine, **stay silent** at chat start (do not nag or error). Only explain how to configure it if the user explicitly asks to check their research inbox.
 
@@ -28,7 +28,7 @@ If no inbox or `_handoffs/<slug>/` path exists on this machine, **stay silent** 
 | :--- | :--- | :--- |
 | `index.md` | Digest listing per-project unread counts and recent global-standard notices | Read first to check unread counts |
 | `by-project/<slug>.md` | Project-specific research notes and triage cards matched by repository slug | Read when unread items exist for the active repo or when asked |
-| `_handoffs/<slug>/` *(optional)* | Non-forcing upstream->downstream handoff notices and open P0 blockers | Read-only check at startup when present; never auto-apply |
+| `../_handoffs/<repo>/` *(optional, non-Git sibling)* | Non-forcing upstream->downstream handoff notices and open P0 blockers (never inside a tracked hub repo) | Read-only check at startup when present; never auto-apply |
 | `unmatched-ideas.md` | Cross-cutting or unmapped notes not yet assigned to a repository | Read only when asked or reviewing new ideas |
 | `low-signal-log.md` | Filtered, duplicate, or low-signal entries | **Skip** unless the user explicitly asks to inspect it |
 
