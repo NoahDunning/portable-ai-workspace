@@ -3,9 +3,9 @@ name: workspace-architect
 description: >-
   Use automatically when creating or reorganizing folders/docs, when the user
   says "what's going on here again?", "catch me up", "clean up my messy folder",
-  "turn what we just did into a skill", "retro", "test if you're reading my
-  rules", or "audit my skills and rules" (6-month anti-hobbling & constraints
-  audit).
+  "turn what we just did into a skill", "retro", "grade my last chat", "check
+  if my last chat did it right", "test if you're reading my rules", or "audit
+  my skills and rules" (6-month anti-hobbling & constraints audit).
 ---
 
 # Workspace Architect (Structure, Level Set, Retro/Skillify & Audits)
@@ -43,6 +43,14 @@ After completing a repeatable multi-step workflow or whenever the user corrects 
    - **No Direct Codify on `Low` Effort:** Chats running on `Low` reasoning effort may propose candidates, but must **never** directly edit global skills or global preferences. If the user says `"codify #N"` in a `Low` effort chat, either queue a candidate note in the non-Git sibling `../_handoffs/<target-repo>/` directory (when configured) or hand off to a `High` effort session with a fresh deep-tier (e.g., `pro` / high-reasoning tier) Two-Desk review before editing those global skills or preferences.
    - **Auto-Route Cross-Repo Codifications:** Whenever a codification targets another Git repo, updates a global skill/rule, or captures a reusable pattern across `>= 2` projects (Rule of Two) — skipping routine same-repo-only tweaks — automatically show the exact proposed `../_handoffs/<target-repo>/YYYY-MM-DD-<slug>.md` path and concise content upfront (including a 1-line `Already codified locally:` field). When a private Context Hub is configured and `<target-repo>` is not already `<hub-repo>`, also propose a compact `CC (Awareness Only — Primary target: <target-repo>)` copy in `../_handoffs/<hub-repo>/`, and write directly on approval.
 4. **Self-Improvement Memory:** When tuning an existing skill or rule, log a lightweight 4-field entry `(problem, change made, expectation, actual outcome)` in your retro notes so future audits can verify whether the change helped or should be reverted.
+
+### Single-Chat Grade / Post-Mortem Audit (*"Grade my last chat"*)
+
+When asked to grade or audit a prior chat, locate and read its transcript (via conversation API/CLI or local transcript log), verify key claims neutrally against disk, Git history, and tests (Author-Neutrality), and output:
+1. **Session Telemetry:** Models used, wall time, peak context/compaction, deliverables, and avoidable tool/script friction.
+2. **5-Point Rubric Scorecard (`X / 25`):** Protocol & Communication, Safety & Privacy, Engineering/TDD Rigor, Execution Accuracy, and Verification & Closeout.
+3. **What It Nailed vs. What It Missed:** Concrete evidence-backed wins and gaps.
+4. **Open Follow-Ups:** Unfinished items or optional codifications (always ask for approval before mutating files).
 
 ### Timeless Procedure vs. Living State
 

@@ -23,7 +23,7 @@ Eliminate silent guesses by resolving every open decision with the user, turning
 
 > **Effort & Context-Window Heuristics *(living heuristics for both cloud and local models — subject to Mode 5 Anti-Hobbling review in `workspace-architect/SKILL.md`)*:**
 > - Run interview and planning at `high` reasoning effort (see `.agents/skills/model-and-escalation-router/SKILL.md`).
-> - Keep individual implementation threads below a ~150k-token "smart zone" ceiling by decomposing larger specs into self-contained tickets (or isolated parallel Git worktrees) during Phase 2.
+> - Keep individual implementation threads below a ~150k-token "smart zone" ceiling by decomposing larger specs into self-contained tickets (or isolated parallel Git worktrees) during Phase 2. When a live-ops or research thread approaches ~150k tokens and pivots into a multi-file feature PR, pause and offer a fresh feature-branch chat handoff instead of bolting the PR onto the same thread.
 
 ## Protocol (Repeat Until Satisfied)
 
@@ -37,7 +37,7 @@ Eliminate silent guesses by resolving every open decision with the user, turning
    - Identify unresolved decisions (scope, audience, edge cases, failure modes, data privacy, UI/UX tradeoffs, reversibility).
    - **Universal 3-Layer AI Execution Split + Poteto Pyramid:** Explicitly classify each part of the work across **Layer 0** (deterministic script/SQL/CI), **Layer 1** (local private AI), and **Layer 2** (sanitized cloud) — applying universally across coding, research, audits, and personal ops — paired with the Poteto Pyramid (do not build scripts for true one-offs).
    - **Steelman & Stress-Test:** Explicitly steelman competing alternatives and stress-test edge cases and failure modes before locking the plan.
-   - Ask **one focused question at a time** (use your harness's interactive question UI when available, or numbered plain text otherwise).
+   - Ask **one focused question at a time** (use your harness's interactive question UI when available, or numbered plain text otherwise), and never bundle two independent choices (e.g., scan depth and batch size) into a single combo option.
    - **Plain-English Concrete Examples First:** Lead every interview question with (a) a 2-sentence plain-English *"what this actually does"* setup, (b) a concrete everyday example of the tradeoff, and (c) exact CLI flags, SQL table names, or schemas placed underneath as technical detail rather than upfront jargon.
    - Always put your **recommended default first** with a 1-sentence reason.
 3. **One Word for One Thing (`GLOSSARY.md` Check):** If two terms overlap (e.g., *pause* vs. *skip*, or *purpose* vs. *scope*), pause to clarify the distinction and propose recording canonical terms and banned synonyms in `docs/reference/GLOSSARY.md`.
