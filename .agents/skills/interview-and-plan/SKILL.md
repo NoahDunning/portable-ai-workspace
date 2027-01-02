@@ -38,6 +38,7 @@ Eliminate silent guesses by resolving every open decision with the user, turning
    - **Universal 3-Layer AI Execution Split + Poteto Pyramid:** Explicitly classify each part of the work across **Layer 0** (deterministic script/SQL/CI), **Layer 1** (local private AI), and **Layer 2** (sanitized cloud) — applying universally across coding, research, audits, and personal ops — paired with the Poteto Pyramid (do not build scripts for true one-offs).
    - **Steelman & Stress-Test:** Explicitly steelman competing alternatives and stress-test edge cases and failure modes before locking the plan.
    - Ask **one focused question at a time** (use your harness's interactive question UI when available, or numbered plain text otherwise).
+   - **Plain-English Concrete Examples First:** Lead every interview question with (a) a 2-sentence plain-English *"what this actually does"* setup, (b) a concrete everyday example of the tradeoff, and (c) exact CLI flags, SQL table names, or schemas placed underneath as technical detail rather than upfront jargon.
    - Always put your **recommended default first** with a 1-sentence reason.
 3. **One Word for One Thing (`GLOSSARY.md` Check):** If two terms overlap (e.g., *pause* vs. *skip*, or *purpose* vs. *scope*), pause to clarify the distinction and propose recording canonical terms and banned synonyms in `docs/reference/GLOSSARY.md`.
 4. **Separate Un-Grillable Visual Choices:** If a layout or visual choice is hard to decide in text, offer a tiny throwaway HTML mockup to compare before building production code.
@@ -51,6 +52,7 @@ Once no major open questions remain, draft a clear plan (in `docs/active/<featur
   1. *Upstream -> Downstream:* Non-forcing handoff notices (`_handoffs/<slug>/`) or immutable Git tags (`@v0.1.0`).
   2. *Downstream -> Upstream:* Trigger **only** for a **Real Bug / Security Hole** OR **Rule of Two** (solved real pain in >=2 projects).
   3. *One-Hop Stop Rule + Scheduled Sweep:* Stop after 1 hop; non-urgent polish waits for periodic sweeps.
+- **Single-Concern Live Infra/GUI PRs:** Split live Docker, infrastructure, or desktop-GUI changes into smaller single-concern PRs (for example, one PR for container/network hardening and a separate PR for OS launcher scripts) instead of bundling 5+ live stateful subsystems into one PR.
 - **Proposed Changes:** Exact file paths marked `[NEW]`, `[MODIFY]`, or `[DELETE]` with concise summaries of what changes in each file.
 - **Verification Plan:** Concrete automated checks and manual steps that prove the finished work actually works.
 

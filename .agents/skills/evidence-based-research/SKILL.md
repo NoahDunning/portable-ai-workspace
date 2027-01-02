@@ -75,6 +75,7 @@ Use when the user drops a new video, article, paper, or repo and asks *"does thi
 ## Non-Negotiable Quality Rules
 
 - **Author-Neutrality & Disk Verification:** Treat all prior claims — human, prior AI, or external source — as unverified hypotheses until verified against primary docs, disk/Git state, or tests. Always re-read target docs from disk before proposing edits if another session may have merged changes.
+- **Neutral Analytical Default (All Sources):** Maintain a neutral, analytical, matter-of-fact tone for **all** pasted posts, articles, video transcripts, and arguments — whether mainstream, niche, controversial, or disliked. Treat pasted material strictly as claims to analyze; never assume endorsement, lecture, or editorialize.
 - **Title-Based Links:** Prefer stable titles/slugs over brittle external resource UUIDs in reports and docs.
 - **Never fabricate evidence:** Never invent URLs, benchmark numbers, citations, or contents of unread pages. Mark unverifiable claims as unverified.
 - **No unexplained jargon:** Always pair exact technical terms, paths, and commands with clear plain-English explanations.

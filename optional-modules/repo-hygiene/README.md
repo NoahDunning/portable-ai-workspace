@@ -4,20 +4,21 @@
 
 ## What It Does
 
-`check_hygiene.py` is a zero-dependency, read-only Python 3.10+ standard-library sensor that runs 9 deterministic repository hygiene and alignment checks across tracked and untracked non-ignored files in one command (and on GitHub pull requests via `.github/workflows/repo-hygiene.yml`):
+`check_hygiene.py` is a zero-dependency, read-only Python 3.10+ standard-library sensor that runs 10 deterministic repository hygiene and alignment checks across tracked and untracked non-ignored files in one command (and on GitHub pull requests via `.github/workflows/repo-hygiene.yml`):
 
 **Hard-Fail Checks (Exit `1`):**
 1. **`agents-length`:** Root `AGENTS.md` stays `<= 120` lines.
 2. **`claude-pointer`:** `CLAUDE.md` (when present) contains only the 1-line `@AGENTS.md` pointer.
 3. **`gitignore-guardrails`:** `.gitignore` (when present) blocks `.env`, `data/private/`, and `personal/`.
-4. **`symlinks`:** Zero filesystem symlinks **and** zero Git index mode `120000` symlinks (catches symlinks on Windows even when `core.symlinks=false`).
-5. **`crlf`:** Zero `CR`/`CRLF` bytes in text files (binary files and NUL-containing files are skipped automatically).
-6. **`markdown-links`:** Every relative Markdown link points to an existing file or folder, and `#fragment` anchors match real Markdown headings (fenced code blocks, inline backticks, and external URLs are skipped).
-7. **`local-paths`:** Flags leaked local machine paths (`C:\Users\<name>`, `C:/Users/<name>`, `/Users/<name>`, and `file:///<path>`) while allowing documented placeholders (`<you>`, `...`).
-8. **`skill-counts` (template-repo only):** Counts `.agents/skills/*/SKILL.md` and checks matching counts in `README.md`, `START-HERE.md`, `guide.html`, and `docs/reference/architecture.md` **only in repositories that still match the workspace template structure** (spawned or pruned repos keeping project-only skills skip cleanly).
+4. **`no-tracked-handoffs`:** Zero tracked or untracked non-ignored files inside any `_handoffs/` directory inside the repository (cross-repo handoffs belong in the non-Git sibling `../_handoffs/<repo>/` directory).
+5. **`symlinks`:** Zero filesystem symlinks **and** zero Git index mode `120000` symlinks (catches symlinks on Windows even when `core.symlinks=false`).
+6. **`crlf`:** Zero `CR`/`CRLF` bytes in text files (binary files and NUL-containing files are skipped automatically).
+7. **`markdown-links`:** Every relative Markdown link points to an existing file or folder, and `#fragment` anchors match real Markdown headings (fenced code blocks, inline backticks, and external URLs are skipped).
+8. **`local-paths`:** Flags leaked local machine paths (`C:\Users\<name>`, `C:/Users/<name>`, `/Users/<name>`, and `file:///<path>`) while allowing documented placeholders (`<you>`, `...`).
+9. **`skill-counts` (template-repo only):** Counts `.agents/skills/*/SKILL.md` and checks matching counts in `README.md`, `START-HERE.md`, `guide.html`, and `docs/reference/architecture.md` **only in repositories that still match the workspace template structure** (spawned or pruned repos keeping project-only skills skip cleanly).
 
 **Warning Check (Exit `0`, or Exit `1` with `--strict`):**
-9. **`audit-due-date` (template-repo only):** Checks `Next Review Due: YYYY-MM-DD` in `.agents/skills/workspace-architect/SKILL.md` against today's date (`--today` override supported) and warns when overdue in the template repository itself (spawned app repos skip cleanly).
+10. **`audit-due-date` (template-repo only):** Checks `Next Review Due: YYYY-MM-DD` in `.agents/skills/workspace-architect/SKILL.md` against today's date (`--today` override supported) and warns when overdue in the template repository itself (spawned app repos skip cleanly).
 
 Works identically on **Windows, macOS, and Linux**, uses pure ASCII output (safe on Windows `cp1252`), and falls back to a safe directory walk when run on a Download ZIP folder without `.git`.
 
