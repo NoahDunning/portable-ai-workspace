@@ -377,6 +377,16 @@ class TestCheckHygiene(unittest.TestCase):
         code, out, err = run_cli(["--repo", str(self.repo), "--today", "2026-12-27"])
         self.assertEqual(code, 0, msg=f"stderr={err}\nstdout={out}")
 
+    def test_tracked_handoffs_dir_inside_repo_fails(self) -> None:
+        self._seed_clean_repo()
+        self._write("_handoffs/demo-repo/note.md", "# Stranded handoff\n")
+
+        code, out, _ = run_cli(["--repo", str(self.repo), "--today", "2026-12-27"])
+
+        self.assertEqual(code, 1)
+        self.assertIn("no-tracked-handoffs", out)
+        self.assertIn("_handoffs/demo-repo/note.md", out)
+
     def test_invalid_today_and_missing_repo_return_exit_2(self) -> None:
         self._seed_clean_repo()
 

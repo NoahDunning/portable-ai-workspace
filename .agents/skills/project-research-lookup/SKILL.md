@@ -20,7 +20,7 @@ Never hardcode personal filesystem paths, cloud drive locations, or playlist/sou
 2. Local gitignored config/workspace notes (for example, `personal/` or a pointer documented in the user's local machine/hub profile), or
 3. Optional local non-Git cross-repo handoff queue at sibling `../_handoffs/<repo>/` (for example, `<Projects>/_handoffs/<repo>/` alongside your repos) for upstream->downstream notices or open P0 blockers — **NEVER** inside a hub repo's own tracked Git directory (such as `<hub-repo>/_handoffs/`).
 
-If no inbox or `_handoffs/<slug>/` path exists on this machine, **stay silent** at chat start (do not nag or error). Only explain how to configure it if the user explicitly asks to check their research inbox.
+If no inbox or `../_handoffs/<repo>/` path exists on this machine, **stay silent** at chat start (do not nag or error). Only explain how to configure it if the user explicitly asks to check their research inbox.
 
 ### Expected Inbox Layout
 
@@ -35,7 +35,7 @@ If no inbox or `_handoffs/<slug>/` path exists on this machine, **stay silent** 
 ## 2. Quiet 2-Line Chat-Start "Updates Available" Notice
 
 When opening an existing project repository chat:
-1. Check `index.md`, `by-project/<slug>.md`, and optional `_handoffs/<slug>/` (if present) read-only for unread items matching the active repository, open P0 handoffs, or applicable global-standard notices.
+1. Check `index.md`, `by-project/<slug>.md`, and optional `../_handoffs/<repo>/` (if present) read-only for unread items matching the active repository, open P0 handoffs, or applicable global-standard notices.
 2. If **zero** unread items, handoffs, or applicable standard updates exist (or none are configured), stay completely silent.
 3. If updates apply, emit a compact **2-line notice** without interrupting the user's main request and **never auto-applying anything**:
    - Line 1: State what is available (e.g., *"Updates Available: `<N>` unread research card(s) for `<slug>` and/or newer global standard notices."*).
