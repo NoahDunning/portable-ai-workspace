@@ -9,14 +9,14 @@
 ### Hard Safety Boundaries
 1. **Never store application source code inside your Context Hub:** Draft and refine rough briefs inside `project-ideas/`, then spawn a fresh repo from `portable-ai-workspace` and paste the brief into a new chat as message #1.
 2. **Keep high-sensitivity data strictly outside Git (even private repos):** Never commit PII (SSNs, government IDs, street addresses, birthdates), passwords/API keys/tokens, exact financial/tax/account figures, medical records, or legal documents. Store those strictly in a non-Git encrypted folder, password manager, or private cloud vault.
-3. **Never place a live `.git/` folder inside OneDrive, Google Drive, or Dropbox:** Keep live Git repos in a normal local folder (e.g., `~/Projects/<your-context-hub>/`) backed up via a private GitHub repo (see [Cross-Harness Guide](../../docs/reference/cross-harness-guide.md)).
+3. **Never place a live `.git/` folder inside OneDrive, Google Drive, or Dropbox:** Keep live Git repos in a normal local folder (e.g., `~/Projects/<hub-repo>/`) backed up via a private GitHub repo (see [Cross-Harness Guide](../../docs/reference/cross-harness-guide.md)).
 
 ---
 
 ## 2. Minimal Starter Folder Map & `.gitignore`
 
 ```text
-<your-context-hub>/
+<hub-repo>/
 |-- AGENTS.md                    # Private-hub router (keep <= 100 lines)
 |-- CLAUDE.md                    # 1-line pointer: @AGENTS.md
 |-- .gitignore                   # Blocks raw exports, snapshots, and secrets
@@ -79,7 +79,7 @@ Summarize all Saved Info, Gem instructions, communication preferences, and recur
 ```
 
 ### Step 2 — Local Audit & Deduplication
-1. Open `<your-context-hub>/` in your local coding agent harness (Antigravity, Claude Code, Codex, or Cursor).
+1. Open `<hub-repo>/` in your local coding agent harness (Antigravity, Claude Code, Codex, or Cursor).
 2. Ask the agent to run `.agents/skills/context-hub-sync/SKILL.md` on the raw files in `inbox/migration/`.
 3. Review the conflict table before approving edits so every durable fact lands in one canonical home and any sensitive details stay outside Git.
 
@@ -93,6 +93,6 @@ Once your local canonical files are clean, ask `context-hub-sync` to prepare tri
 - **Plug In (Strictly Inside Your Private Context Hub):**
   1. Create a **private** Git repository and clone it into a normal local folder (outside OneDrive/Dropbox).
   2. Set up the starter folders and `.gitignore` above.
-  3. Copy [skills/context-hub-sync/SKILL.md](./skills/context-hub-sync/SKILL.md) strictly into `<your-context-hub>/.agents/skills/context-hub-sync/SKILL.md`.
+  3. Copy [skills/context-hub-sync/SKILL.md](./skills/context-hub-sync/SKILL.md) strictly into `<hub-repo>/.agents/skills/context-hub-sync/SKILL.md`.
   4. **Do not mirror `context-hub-sync` into global harness skill folders** (`~/.gemini/config/skills/`, `~/.claude/skills/`, `~/.agents/skills/`) — keep it scoped strictly to your private Context Hub so your global skill roster stays lean.
 - **Clean Unplug:** Delete `.agents/skills/context-hub-sync/` from your private hub (or ignore this folder in app repos). Zero impact on core `portable-ai-workspace` projects.

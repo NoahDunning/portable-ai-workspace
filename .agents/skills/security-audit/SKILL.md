@@ -30,6 +30,8 @@ Before alarming the user, re-inspect **every** Pass 1 finding from a skeptical v
 - Verify the exact line of code, reachable execution path, and real exploitability.
 - Drop speculative/hallucinated findings; rank confirmed issues strictly by severity (**Critical / High / Medium / Low**) with exact file paths, line numbers, and minimal fixes.
 
+> **Runtime Auth Guardrail:** Never dispatch an automated browser subagent to authenticated/password-protected local web apps (causes login walls and password-sharing risk) — give the user concise 3-step manual UI click instructions upfront instead.
+
 ## Workflow B: Mandatory Third-Party Skill & MCP Supply-Chain Audit
 
 Because AI skills and MCP servers inherit the broad file and terminal permissions of your coding harness, **NEVER install or run an external skill blindly**. Before adopting any third-party skill:

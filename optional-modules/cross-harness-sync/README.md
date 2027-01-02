@@ -36,7 +36,7 @@ Requires Python 3.10+ (`uv run --no-project python` on Windows/macOS/Linux, or `
 uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py verify-work
 uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py verify-work --diff
 uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --all
-uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --prefs ../<your-context-hub>/global-preferences.md
+uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --prefs ../<hub-repo>/global-preferences.md
 
 # macOS / Linux (standard python3):
 python3 optional-modules/cross-harness-sync/sync_mirrors.py --all
@@ -52,7 +52,7 @@ uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py v
 uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --all --targets antigravity,claude --apply
 
 # Sync a canonical global preferences file:
-uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --prefs ../<your-context-hub>/global-preferences.md --apply
+uv run --no-project python optional-modules/cross-harness-sync/sync_mirrors.py --prefs ../<hub-repo>/global-preferences.md --apply
 ```
 
 ### 3. Spawned-Repo Sync & Prune
