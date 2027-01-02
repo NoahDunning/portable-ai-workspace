@@ -558,12 +558,26 @@ def _check_audit_due_date(
         )
 
 
+def _check_no_tracked_handoffs(files: list[str], findings: list[Finding]) -> None:
+    for rel in files:
+        if "_handoffs" in Path(rel).parts:
+            findings.append(
+                Finding(
+                    "FAIL",
+                    "no-tracked-handoffs",
+                    rel,
+                    "Cross-repo handoffs must live in the non-Git sibling '../_handoffs/<repo>/' directory, never inside a repo's Git tree.",
+                )
+            )
+
+
 def run_checks(repo: Path, today: datetime.date) -> tuple[list[Finding], int]:
     files, git_symlinks = _discover_files(repo)
     findings: list[Finding] = []
     _check_agents_length(repo, findings)
     _check_claude_pointer(repo, findings)
     _check_gitignore_guardrails(repo, findings)
+    _check_no_tracked_handoffs(files, findings)
     _check_symlinks_and_crlf(repo, files, git_symlinks, findings)
     _check_markdown_links(repo, files, git_symlinks, findings)
     _check_local_paths(repo, files, git_symlinks, findings)
@@ -645,7 +659,7 @@ def main(argv: list[str] | None = None) -> int:
 
     print(
         f"{status}: scanned {file_count} file(s), "
-        f"9 checks ({len(fails)} fail(s), {len(warns)} warn(s))."
+        f"10 checks ({len(fails)} fail(s), {len(warns)} warn(s))."
     )
     return exit_code
 
