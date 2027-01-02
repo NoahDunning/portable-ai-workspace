@@ -32,7 +32,7 @@ Never edit or delete files during the audit pass. Inspect the repository read-on
    - Compare key docs and symbols against `docs/reference/GLOSSARY.md`.
    - Flag banned synonyms, inconsistent feature names, or conflicting labels.
 4. **Layer 4 — Repo Hygiene Basics:**
-   - **Deterministic Fast Path (Layer 0):** When `optional-modules/repo-hygiene/check_hygiene.py` is present, run it read-only first to verify `AGENTS.md` length, `CLAUDE.md` pointer, `.gitignore` basics, `LF`/symlinks, relative Markdown links, leaked local paths, skill counts, and `Next Review Due` deterministically before doing manual spot-checks.
+   - **Deterministic Fast Path (Layer 0):** When `optional-modules/repo-hygiene/check_hygiene.py` is present, run it read-only first to verify `AGENTS.md` length, `CLAUDE.md` pointer, `.gitignore` basics, no tracked `_handoffs/`, `LF`/symlinks, relative Markdown links, leaked local paths, skill counts, and `Next Review Due` deterministically before doing manual spot-checks.
    - Confirm root `AGENTS.md` stays <=120 lines (thin router, not a manual).
    - Check `docs/active/` for completed plans that should be stamped `ARCHIVED — DO NOT FOLLOW` and moved to `docs/archive/`.
    - Check for `CRLF` line endings on tracked text files, Windows symlinks, or obvious public-vs-private boundary slips (e.g., personal emails, local user paths, or real data outside `data/private/`).
